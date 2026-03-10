@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
+import { IconMapPin, IconMail, IconPhone, IconMessageCircle } from '@/components/Icons';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -65,27 +66,27 @@ function ContactClient() {
                             <h2>{t('info')}</h2>
                             <div className={styles.infoCards}>
                                 <div className={styles.infoCard}>
-                                    <span className={styles.infoIcon}>📍</span>
+                                    <span className={styles.infoIcon}><IconMapPin size={24} /></span>
                                     <div>
                                         <h4>{t('address')}</h4>
                                     </div>
                                 </div>
                                 <div className={styles.infoCard}>
-                                    <span className={styles.infoIcon}>📧</span>
+                                    <span className={styles.infoIcon}><IconMail size={24} /></span>
                                     <div>
                                         <h4>{t('emailLabel')}</h4>
                                         <p>info@fusionaitechnologies.com</p>
                                     </div>
                                 </div>
                                 <div className={styles.infoCard}>
-                                    <span className={styles.infoIcon}>📞</span>
+                                    <span className={styles.infoIcon}><IconPhone size={24} /></span>
                                     <div>
                                         <h4>{t('phoneLabel')}</h4>
                                         <p>+971-XX-XXXXXXX</p>
                                     </div>
                                 </div>
                                 <div className={styles.infoCard}>
-                                    <span className={styles.infoIcon}>💬</span>
+                                    <span className={styles.infoIcon}><IconMessageCircle size={24} /></span>
                                     <div>
                                         <h4>{t('whatsappLabel')}</h4>
                                         <p>+971-XX-XXXXXXX</p>

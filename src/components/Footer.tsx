@@ -58,21 +58,44 @@ export default function Footer() {
                         </ul>
                     </div>
 
+                    {/* Resources Column */}
+                    <div className={styles.linkCol}>
+                        <h4 className={styles.colTitle}>Resources</h4>
+                        <ul className={styles.linkList}>
+                            <li><Link href="/blog">Blog & Insights</Link></li>
+                            <li><Link href="/case-studies">Case Studies</Link></li>
+                            <li><Link href="/guides">CAFM Guides</Link></li>
+                            <li><Link href="/help">Help Center</Link></li>
+                            <li><Link href="/api">Developer API</Link></li>
+                            <li><Link href="/system-status">System Status</Link></li>
+                        </ul>
+                    </div>
+
                     {/* Company Column */}
                     <div className={styles.linkCol}>
                         <h4 className={styles.colTitle}>{t('company')}</h4>
                         <ul className={styles.linkList}>
                             <li><Link href="/about">{tNav('about')}</Link></li>
-                            <li><Link href="/contact">{tNav('contact')}</Link></li>
+                            <li><Link href="/careers">Careers</Link></li>
+                            <li><Link href="/partners">Partner Program</Link></li>
                             <li><Link href="/pricing">{tNav('pricing')}</Link></li>
                             <li><Link href="/book-demo">{tNav('bookDemo')}</Link></li>
-                            <li><Link href="/blog">{tNav('blog')}</Link></li>
                         </ul>
-                        <h4 className={styles.colTitle} style={{ marginTop: '1.5rem' }}>{t('locations')}</h4>
+                    </div>
+
+                    {/* Contact Column */}
+                    <div className={styles.linkCol}>
+                        <h4 className={styles.colTitle}>Contact Us</h4>
                         <ul className={styles.linkList}>
-                            <li><Link href="/uae">{t('uae')}</Link></li>
-                            <li><Link href="/saudi-arabia">{t('ksa')}</Link></li>
-                            <li><Link href="/qatar">{t('qatar')}</Link></li>
+                            <li><a href="tel:+971501234567">🇦🇪 UAE: +971 50 123 4567</a></li>
+                            <li><a href="tel:+966501234567">🇸🇦 KSA: +966 50 123 4567</a></li>
+                            <li><a href="mailto:sales@fusioneco.com">sales@fusioneco.com</a></li>
+                            <li><a href="mailto:support@fusioneco.com">support@fusioneco.com</a></li>
+                            <li style={{ marginTop: '0.5rem' }}>
+                                <a href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', fontWeight: 600 }}>
+                                    WhatsApp Sales
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>

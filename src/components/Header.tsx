@@ -4,7 +4,12 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import { useLocale } from 'next-intl';
 import { useState, useEffect, useRef } from 'react';
-import { IconHexagon, IconChevronDown } from './Icons';
+import {
+    IconHexagon, IconChevronDown, IconBuilding, IconWrench,
+    IconZap, IconPackage, IconUsers, IconCamera, IconCpu,
+    IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings,
+    IconGlobe
+} from './Icons';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -36,22 +41,22 @@ export default function Header() {
     const switchLocale = locale === 'en' ? 'ar' : 'en';
 
     const solutionLinks = [
-        { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: '🏢', desc: 'All-in-one facility platform' },
-        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: '🔧', desc: 'PPM scheduling & work orders' },
-        { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: '⚡', desc: 'Smart energy & HVAC control' },
-        { href: '/solutions/asset-management', label: tSolutions('asset'), icon: '📦', desc: 'Full lifecycle asset tracking' },
-        { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: '🤝', desc: 'Contractor dispatch & SLAs' },
-        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: '📷', desc: 'CCTV & NVR uptime alerts' },
-        { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: '🏗️', desc: 'BMS integration & IoT' },
+        { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: <IconBuilding size={20} />, desc: 'All-in-one facility platform' },
+        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: <IconWrench size={20} />, desc: 'PPM scheduling & work orders' },
+        { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: <IconZap size={20} />, desc: 'Smart energy & HVAC control' },
+        { href: '/solutions/asset-management', label: tSolutions('asset'), icon: <IconPackage size={20} />, desc: 'Full lifecycle asset tracking' },
+        { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: 'Contractor dispatch & SLAs' },
+        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: 'CCTV & NVR uptime alerts' },
+        { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: 'BMS integration & IoT' },
     ];
 
     const industryLinks = [
-        { href: '/industries/commercial-real-estate', label: tIndustries('realEstate'), icon: '🏙️' },
-        { href: '/industries/shopping-malls', label: tIndustries('malls'), icon: '🛒' },
-        { href: '/industries/hospitals-healthcare', label: tIndustries('healthcare'), icon: '🏥' },
-        { href: '/industries/hotels-hospitality', label: tIndustries('hospitality'), icon: '🏨' },
-        { href: '/industries/government-facilities', label: tIndustries('government'), icon: '🏛️' },
-        { href: '/industries/fm-companies', label: tIndustries('fmCompanies'), icon: '⚙️' },
+        { href: '/industries/commercial-real-estate', label: tIndustries('realEstate'), icon: <IconBuilding size={18} /> },
+        { href: '/industries/shopping-malls', label: tIndustries('malls'), icon: <IconShoppingBag size={18} /> },
+        { href: '/industries/hospitals-healthcare', label: tIndustries('healthcare'), icon: <IconHeart size={18} /> },
+        { href: '/industries/hotels-hospitality', label: tIndustries('hospitality'), icon: <IconHotel size={18} /> },
+        { href: '/industries/government-facilities', label: tIndustries('government'), icon: <IconLandmark size={18} /> },
+        { href: '/industries/fm-companies', label: tIndustries('fmCompanies'), icon: <IconSettings size={18} /> },
     ];
 
     return (
@@ -140,8 +145,9 @@ export default function Header() {
 
                 {/* Actions */}
                 <div className={styles.actions}>
-                    <Link href={pathname || '/'} locale={switchLocale} className={styles.langSwitch}>
-                        {locale === 'en' ? 'عربي' : 'EN'}
+                    <Link href={pathname || '/'} locale={switchLocale} className={styles.langSwitch} aria-label={locale === 'en' ? 'Switch to Arabic' : 'Switch to English'}>
+                        <IconGlobe size={16} />
+                        <span>{locale === 'en' ? 'عربي' : 'EN'}</span>
                     </Link>
                     <Link href="/book-demo" className={`${styles.demoBtn}`} id="header-cta">
                         <span className={styles.demoPulse} />

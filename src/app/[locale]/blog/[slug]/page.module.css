@@ -197,6 +197,40 @@
     margin-bottom: var(--space-2);
 }
 
+.articleContent :global(.inline-icon) {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: text-bottom;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.articleContent :global(.inline-icon.check) {
+    color: var(--color-primary);
+}
+
+.articleContent :global(.inline-icon.dollar) {
+    color: #f59e0b;
+}
+
+.articleContent :global(.inline-icon.chart) {
+    color: #3b82f6;
+}
+
+.articleContent :global(.inline-icon.warn) {
+    color: #f59e0b;
+}
+
+.articleContent :global(.inline-icon.x) {
+    color: #ef4444;
+}
+
+.articleContent :global(.inline-icon.zap) {
+    color: #8b5cf6;
+    fill: #8b5cf6;
+}
+
 .articleContent li::marker {
     color: var(--color-primary);
 }

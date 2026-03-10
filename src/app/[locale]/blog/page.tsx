@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blog-posts';
+import { IconArrowRight } from '@/components/Icons';
 import { CORE_CAFM_KEYWORDS } from '@/data/seo-keywords';
 import BlogCta from '@/components/BlogCta';
 import styles from './page.module.css';
@@ -83,7 +84,9 @@ export default function BlogPage() {
                                         <span className={styles.publishDate}>
                                             {new Date(post.publishDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                         </span>
-                                        <span className={styles.readMore}>Read Article →</span>
+                                        <span className={styles.readMore}>
+                                            Read Article <IconArrowRight size={16} />
+                                        </span>
                                     </div>
                                 </div>
                             </Link>

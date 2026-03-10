@@ -1339,7 +1339,7 @@ CAFM that grows with your client base:
 Real-time visibility transforms crisis management:
 
 ### Before: Crisis Discovery Flow
-1. Equipment fails ❌
+1. Equipment fails <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
 2. Tenant complains to building manager (hours later)
 3. Building manager contacts FM provider (next business day)
 4. FM provider creates work order (1-2 days after failure)
@@ -1347,7 +1347,7 @@ Real-time visibility transforms crisis management:
 6. **Total time to response: 3-5 days**
 
 ### After: Proactive Response Flow
-1. IoT sensor detects anomaly → automatic alert ⚡
+1. IoT sensor detects anomaly → automatic alert <svg class="inline-icon zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
 2. AI triaging classifies severity → work order auto-created (seconds)
 3. Nearest qualified technician auto-dispatched (minutes)
 4. Client notified of proactive action (immediate)
@@ -1417,20 +1417,20 @@ We evaluated 15+ CAFM platforms and narrowed it to the top 3 for GCC facility ma
 Planon is the market leader in enterprise IWMS/CAFM software, headquartered in the Netherlands. They offer the most comprehensive feature set — but at a premium price that puts them out of reach for most regional FM companies.
 
 **Strengths:**
-- ✅ Most comprehensive feature set (CAFM + IWMS + space management)
-- ✅ Global presence with regional support in UAE
-- ✅ Strong BIM integration and digital twin capabilities
-- ✅ Extensive reporting and analytics
-- ✅ ISO 41001 compliance tools
-- ✅ Sustainability and ESG reporting
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Most comprehensive feature set (CAFM + IWMS + space management)
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Global presence with regional support in UAE
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Strong BIM integration and digital twin capabilities
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Extensive reporting and analytics
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> ISO 41001 compliance tools
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Sustainability and ESG reporting
 
 **Weaknesses:**
-- ❌ **Extremely expensive** — starting from $150,000+/year for enterprise licenses
-- ❌ **Complex implementation** — 6-12 months typical deployment time
-- ❌ **Limited Arabic support** — partial RTL, not native
-- ❌ **Heavy customization costs** — every adaptation costs extra
-- ❌ **Overkill for mid-market** — feature bloat for teams that don't need global IWMS
-- ❌ **Slow to innovate** — enterprise software release cycles are lengthy
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Extremely expensive** — starting from $150,000+/year for enterprise licenses
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Complex implementation** — 6-12 months typical deployment time
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Limited Arabic support** — partial RTL, not native
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Heavy customization costs** — every adaptation costs extra
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Overkill for mid-market** — feature bloat for teams that don't need global IWMS
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Slow to innovate** — enterprise software release cycles are lengthy
 
 **Typical Total Cost of Ownership (3 years):**
 
@@ -1455,35 +1455,35 @@ Planon is the market leader in enterprise IWMS/CAFM software, headquartered in t
 **Why FusionEco Stands Out:**
 
 **🏗️ Complete CAFM Module Suite:**
-- ✅ [**Preventive Maintenance (PPM)**](/solutions/preventive-maintenance) — automated scheduling, digital checklists, mobile execution, SLA tracking, deviation-based work orders
-- ✅ [**Asset Management**](/solutions/asset-management) — full lifecycle tracking with QR codes, AMC/warranty management, depreciation, condition assessment
-- ✅ [**IoT & Energy Management**](/solutions/iot-energy-management) — real-time energy monitoring, HVAC automation, occupancy-based controls, weather-based pre-cooling
-- ✅ [**Vendor Management**](/solutions/vendor-management) — digital vendor portal, automated dispatch, SLA scorecards, penalty tracking
-- ✅ [**Smart Building Management**](/solutions/smart-building-management) — BMS integration, digital twin, AI-powered analytics, predictive maintenance
-- ✅ [**Camera Health Monitoring**](/solutions/camera-health-monitoring) — CCTV/NVR uptime tracking, automated alerts, security compliance
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**Preventive Maintenance (PPM)**](/solutions/preventive-maintenance) — automated scheduling, digital checklists, mobile execution, SLA tracking, deviation-based work orders
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**Asset Management**](/solutions/asset-management) — full lifecycle tracking with QR codes, AMC/warranty management, depreciation, condition assessment
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**IoT & Energy Management**](/solutions/iot-energy-management) — real-time energy monitoring, HVAC automation, occupancy-based controls, weather-based pre-cooling
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**Vendor Management**](/solutions/vendor-management) — digital vendor portal, automated dispatch, SLA scorecards, penalty tracking
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**Smart Building Management**](/solutions/smart-building-management) — BMS integration, digital twin, AI-powered analytics, predictive maintenance
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [**Camera Health Monitoring**](/solutions/camera-health-monitoring) — CCTV/NVR uptime tracking, automated alerts, security compliance
 
 **🌍 Built for the GCC:**
-- ✅ **Native Arabic interface** — full RTL support, Arabic workflows, Arabic reports
-- ✅ **GCC compliance built-in** — civil defense, municipality, Estidama, LEED checklists pre-configured
-- ✅ **Multi-currency support** — AED, SAR, QAR, KWD, BHD, OMR
-- ✅ **Regional data hosting** — GCC-based cloud infrastructure for data sovereignty
-- ✅ **Local support team** — UAE-based implementation and support team
-- ✅ **Islamic calendar support** — Hijri date tracking where required
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Native Arabic interface** — full RTL support, Arabic workflows, Arabic reports
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **GCC compliance built-in** — civil defense, municipality, Estidama, LEED checklists pre-configured
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Multi-currency support** — AED, SAR, QAR, KWD, BHD, OMR
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Regional data hosting** — GCC-based cloud infrastructure for data sovereignty
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Local support team** — UAE-based implementation and support team
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Islamic calendar support** — Hijri date tracking where required
 
-**💰 Pricing That Makes Sense:**
-- ✅ **Transparent pricing** — no hidden implementation fees
-- ✅ **Fast implementation** — 2-4 weeks vs. 6-12 months for Planon
-- ✅ **No customization charges** — platform adapts without expensive development
-- ✅ **Free demo and trial** — try before you buy
+**<svg class="inline-icon dollar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Pricing That Makes Sense:**
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Transparent pricing** — no hidden implementation fees
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Fast implementation** — 2-4 weeks vs. 6-12 months for Planon
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **No customization charges** — platform adapts without expensive development
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Free demo and trial** — try before you buy
 
 **📱 Modern Technology:**
-- ✅ **Mobile-first design** — offline-capable app for field technicians
-- ✅ **IoT-native** — direct integration with sensors, BMS, and smart systems
-- ✅ **AI-powered** — intelligent alarm triaging, predictive analytics, automated insights
-- ✅ **API-first** — integrates with ERP, HR, accounting, and other enterprise systems
-- ✅ **Cloud-native** — SaaS deployment with automatic updates
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Mobile-first design** — offline-capable app for field technicians
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **IoT-native** — direct integration with sensors, BMS, and smart systems
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **AI-powered** — intelligent alarm triaging, predictive analytics, automated insights
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **API-first** — integrates with ERP, HR, accounting, and other enterprise systems
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> **Cloud-native** — SaaS deployment with automatic updates
 
-**📊 Proven Results:**
+**<svg class="inline-icon chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Proven Results:**
 
 | Metric | Customer Average |
 |--------|-----------------|
@@ -1516,21 +1516,21 @@ Planon is the market leader in enterprise IWMS/CAFM software, headquartered in t
 Archibus (now part of Eptura) is one of the oldest CAFM platforms, with deep roots in space management and real estate portfolio management. While feature-rich, it shows its age in user experience and deployment flexibility.
 
 **Strengths:**
-- ✅ Mature platform with 35+ years of market presence
-- ✅ Strong space management and floor plan capabilities
-- ✅ BIM integration for architectural firms
-- ✅ Extensive capital project management
-- ✅ Large global installation base
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Mature platform with 35+ years of market presence
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Strong space management and floor plan capabilities
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> BIM integration for architectural firms
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Extensive capital project management
+- <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Large global installation base
 
 **Weaknesses:**
-- ❌ **Dated user interface** — desktop-era UX that frustrates modern users
-- ❌ **Complex licensing** — modular pricing makes true cost hard to predict
-- ❌ **Limited mobile capability** — mobile app is an afterthought, not mobile-first
-- ❌ **No IoT integration** — requires third-party middleware for sensor data
-- ❌ **Minimal Arabic support** — very limited RTL and Arabic localization
-- ❌ **Slow cloud transition** — still heavily on-premise focused
-- ❌ **Expensive customization** — per-module pricing adds up quickly
-- ❌ **No GCC-specific compliance** — civil defense and municipality templates not available
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Dated user interface** — desktop-era UX that frustrates modern users
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Complex licensing** — modular pricing makes true cost hard to predict
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Limited mobile capability** — mobile app is an afterthought, not mobile-first
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **No IoT integration** — requires third-party middleware for sensor data
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Minimal Arabic support** — very limited RTL and Arabic localization
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Slow cloud transition** — still heavily on-premise focused
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **Expensive customization** — per-module pricing adds up quickly
+- <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> **No GCC-specific compliance** — civil defense and municipality templates not available
 
 **Typical Total Cost of Ownership (3 years):**
 
@@ -1546,19 +1546,19 @@ Archibus (now part of Eptura) is one of the oldest CAFM platforms, with deep roo
 
 | Feature | Planon | FusionEco | Archibus |
 |---------|--------|-----------|----------|
-| **PPM / Work Orders** | ✅ Full | ✅ Full | ✅ Full |
-| **Asset Management** | ✅ Full | ✅ Full | ✅ Full |
-| **IoT & Energy** | ⚠️ Via partners | ✅ Native | ❌ No |
-| **Vendor Management** | ✅ Basic | ✅ Advanced | ⚠️ Basic |
-| **Smart Building** | ✅ Digital twin | ✅ AI + IoT | ⚠️ BIM only |
-| **Camera Monitoring** | ❌ No | ✅ Built-in | ❌ No |
-| **Arabic Interface** | ⚠️ Partial | ✅ Native | ❌ Minimal |
-| **GCC Compliance** | ⚠️ Manual | ✅ Pre-built | ❌ No |
-| **Mobile App** | ✅ Good | ✅ Offline-capable | ⚠️ Basic |
-| **AI Analytics** | ⚠️ Limited | ✅ Advanced | ❌ No |
+| **PPM / Work Orders** | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full |
+| **Asset Management** | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Full |
+| **IoT & Energy** | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Via partners | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Native | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No |
+| **Vendor Management** | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Basic | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Advanced | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Basic |
+| **Smart Building** | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Digital twin | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> AI + IoT | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> BIM only |
+| **Camera Monitoring** | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Built-in | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No |
+| **Arabic Interface** | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Partial | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Native | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Minimal |
+| **GCC Compliance** | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Manual | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Pre-built | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No |
+| **Mobile App** | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Good | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Offline-capable | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Basic |
+| **AI Analytics** | <svg class="inline-icon warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Limited | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Advanced | <svg class="inline-icon x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> No |
 | **Implementation Time** | 6-12 months | 2-4 weeks | 4-8 months |
 | **Starting Price** | $150,000+/yr | $12,000/yr | $60,000+/yr |
-| **Free Demo** | By request | ✅ [Book Now](/book-demo) | By request |
+| **Free Demo** | By request | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> [Book Now](/book-demo) | By request |
 
 ## Which CAFM Should You Choose?
 
@@ -1589,7 +1589,7 @@ Archibus (now part of Eptura) is one of the oldest CAFM platforms, with deep roo
 
 ![Smart building IoT architecture](/images/blog/smart-building-iot.png)
 
-✅ No commitment required | ✅ Personalized to your use case | ✅ See real customer data
+<svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> No commitment required | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Personalized to your use case | <svg class="inline-icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> See real customer data
 
 👉 **[Book Your Free Demo Now](/book-demo)** | 📧 [Contact Our Team](/contact)
 

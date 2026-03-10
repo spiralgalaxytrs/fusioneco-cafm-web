@@ -10,7 +10,8 @@ import {
     IconBuilding, IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings,
     IconArrowRight, IconPlay, IconCheckCircle, IconTarget, IconTrendingUp,
     IconShield, IconBarChart, IconCalendar, IconSmartphone, IconLink,
-    IconGlobe, IconHexagon, IconChevronDown, IconX, IconLayers
+    IconGlobe, IconHexagon, IconChevronDown, IconX, IconLayers,
+    IconLock, IconServer, IconActivity, IconFileCheck
 } from '@/components/Icons';
 import styles from './HomePageClient.module.css';
 
@@ -199,7 +200,7 @@ export default function HomePageClient() {
                         <div className={styles.proofCard}>
                             <div className={styles.proofIcon}><IconCheckCircle size={18} color="#10b981" /></div>
                             <div>
-                                <div className={styles.proofValue}>50+</div>
+                                <div className={styles.proofValue}>500+</div>
                                 <div className={styles.proofLabel}>Facilities Managed</div>
                             </div>
                         </div>
@@ -218,6 +219,21 @@ export default function HomePageClient() {
                             </div>
                         </div>
                     </div>
+
+                    {/* Dashboard Image Presentation */}
+                    <div className={styles.heroDashboardPreview}>
+                        <div className={styles.heroDashboardWrapper}>
+                            <Image
+                                src="/images/dashboard-hero.png"
+                                alt="FusionEco CAFM Dashboard"
+                                width={1200}
+                                height={750}
+                                className={styles.heroDashboardImg}
+                                priority
+                            />
+                            <div className={styles.heroDashboardOverlay} />
+                        </div>
+                    </div>
                 </div>
 
                 {/* Scroll Indicator */}
@@ -229,11 +245,20 @@ export default function HomePageClient() {
 
             {/* ===== LOGO TRUST BAR ===== */}
             <section className={styles.trustBar}>
-                <div className="container">
-                    <p className={styles.trustLabel}>Trusted by enterprise facility teams across the GCC</p>
-                    <div className={styles.trustLogos}>
-                        {['ISO 27001', 'LEED', 'Vision 2030', 'Estidama', 'WELL'].map((badge, i) => (
-                            <div key={i} className={styles.trustBadge}>{badge}</div>
+                <p className={styles.trustLabel}>Trusted by enterprise facility teams across the GCC</p>
+                <div className={styles.marqueeContainer}>
+                    <div className={styles.marqueeContent}>
+                        {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
+                            <div key={`b1-${i}`} className={styles.trustBadge}>
+                                <IconCheckCircle size={16} />
+                                {badge}
+                            </div>
+                        ))}
+                        {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
+                            <div key={`b2-${i}`} className={styles.trustBadge}>
+                                <IconCheckCircle size={16} />
+                                {badge}
+                            </div>
                         ))}
                     </div>
                 </div>
@@ -243,9 +268,71 @@ export default function HomePageClient() {
             <section className={styles.stats} id="stats" ref={statsReveal.ref}>
                 <div className="container">
                     <div className={`${styles.statsGrid} ${statsReveal.isVisible ? styles.revealed : ''}`}>
-                        <AnimatedStat end={50} suffix="+" label={t('stats.assetsLabel')} isVisible={statsReveal.isVisible} />
+                        <AnimatedStat end={500} suffix="+" label={t('stats.assetsLabel')} isVisible={statsReveal.isVisible} />
                         <AnimatedStat end={32} suffix="%" label={t('stats.energyLabel')} isVisible={statsReveal.isVisible} />
                         <AnimatedStat end={98} suffix="%" label={t('stats.complianceLabel')} isVisible={statsReveal.isVisible} />
+                    </div>
+                </div>
+            </section>
+
+            {/* ===== AI & iBMS COMBINED POWER ===== */}
+            <section className={`section section-light ${styles.aiSection}`} id="ai-power">
+                <div className="container">
+                    <div className={styles.aiLayout}>
+                        <div className={styles.aiContent}>
+                            <span className={styles.sectionTag}>
+                                <IconZap size={14} />
+                                Next-Gen Intelligence
+                            </span>
+                            <AnimatedH2 text="AI-Powered CAFM meets Smart iBMS" className={styles.aiTitle} />
+                            <AnimatedParagraph
+                                text="Don't settle for basic ticketing systems. FusionEco unifies your physical assets with IoT sensors and real-time building data, driving predictive maintenance powered by artificial intelligence."
+                                className={styles.aiSubtitle}
+                                delay={0.2}
+                            />
+
+                            <ul className={styles.aiFeatureList}>
+                                <li>
+                                    <div className={styles.aiFeatureIcon}><IconHexagon size={18} /></div>
+                                    <div>
+                                        <h4>Predictive Analytics</h4>
+                                        <p>AI algorithms detect equipment anomalies before they fail, reducing downtime by up to 40%.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div className={styles.aiFeatureIcon}><IconLink size={18} /></div>
+                                    <div>
+                                        <h4>Native iBMS Integration</h4>
+                                        <p>Connect directly to HVAC, BMS, and IoT sensors for automated work order generation based on live telemetry.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div className={styles.aiFeatureIcon}><IconSmartphone size={18} /></div>
+                                    <div>
+                                        <h4>Smart Energy Controls</h4>
+                                        <p>Machine learning optimizes chiller efficiency and lighting schedules based on real-time occupancy data.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div className={styles.aiVisual}>
+                            <div className={styles.aiVisualCard}>
+                                <div className={styles.aiVisualGlow} />
+                                <div className={styles.aiVisualContent}>
+                                    <Image
+                                        src="/images/modules/iot-energy.png"
+                                        alt="AI & iBMS Dashboard"
+                                        width={500}
+                                        height={450}
+                                        className={styles.aiImage}
+                                    />
+                                    <div className={styles.aiFloatingBadge}>
+                                        <IconZap size={16} color="#eab308" />
+                                        <span>AI Optimizing Efficiency...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -305,49 +392,99 @@ export default function HomePageClient() {
                         <AnimatedParagraph text={t('modules.subtitle')} className="section-subtitle" delay={0.2} />
                     </div>
 
-                    <div className={`${styles.modulesShowcase} ${modulesReveal.isVisible ? styles.revealed : ''}`}>
-                        {/* Tab Bar */}
-                        <div className={styles.modulesTabs}>
-                            {modules.map((mod, i) => (
-                                <button
-                                    key={mod.key}
-                                    className={`${styles.moduleTab} ${activeModule === i ? styles.activeTab : ''}`}
-                                    onClick={() => setActiveModule(i)}
-                                    style={activeModule === i ? { '--tab-color': mod.color } as React.CSSProperties : undefined}
-                                >
-                                    <span className={styles.moduleTabIcon} style={activeModule === i ? { backgroundColor: mod.color, color: '#fff' } : undefined}>
-                                        {mod.icon}
-                                    </span>
-                                    <span className={styles.moduleTabLabel}>{t(`modules.${mod.key}.title`)}</span>
-                                </button>
-                            ))}
-                        </div>
-
-                        {/* Content */}
-                        <div className={styles.moduleContent}>
-                            <div className={styles.moduleInfo}>
-                                <div className={styles.moduleIconLarge} style={{ backgroundColor: modules[activeModule].color }}>
-                                    {modules[activeModule].icon}
+                    <div className={`${styles.bentoGrid} ${modulesReveal.isVisible ? styles.revealed : ''}`}>
+                        {/* Main Large Feature */}
+                        <div className={`${styles.bentoCard} ${styles.bentoLarge}`}>
+                            <div className={styles.bentoContent}>
+                                <div className={styles.bentoIcon} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
+                                    <IconLayers size={24} />
                                 </div>
-                                <h3 className={styles.moduleTitle}>{t(`modules.${modules[activeModule].key}.title`)}</h3>
-                                <p className={styles.moduleDesc}>{t(`modules.${modules[activeModule].key}.desc`)}</p>
-                                <Link href={`/solutions/${activeModule === 0 ? 'cafm-software' : activeModule === 1 ? 'iot-energy-management' : activeModule === 2 ? 'asset-management' : activeModule === 3 ? 'vendor-management' : activeModule === 4 ? 'camera-health-monitoring' : 'cafm-software'}`} className={styles.moduleLink}>
-                                    Learn more <IconArrowRight size={16} />
+                                <h3>{t('modules.cafm.title')}</h3>
+                                <p>{t('modules.cafm.desc')}</p>
+                                <Link href="/solutions/cafm-software" className={styles.bentoLink}>
+                                    Explore Core CAFM <IconArrowRight size={14} />
                                 </Link>
                             </div>
-                            <div className={styles.modulePreview}>
-                                <div className={styles.previewImageWrapper}>
-                                    <Image
-                                        src={modules[activeModule].image}
-                                        alt={t(`modules.${modules[activeModule].key}.title`)}
-                                        width={560}
-                                        height={400}
-                                        className={styles.previewImage}
-                                        priority={activeModule === 0}
-                                    />
-                                    <div className={styles.previewOverlay} style={{ background: `${modules[activeModule].color}15` }} />
-                                </div>
+                            <div className={styles.bentoVisualLarge}>
+                                <Image src="/images/modules/cafm-ppm.png" alt="CAFM Software" fill style={{ objectFit: 'cover', objectPosition: 'left top' }} />
                             </div>
+                        </div>
+
+                        {/* Top Right Medium */}
+                        <div className={`${styles.bentoCard} ${styles.bentoMedium}`}>
+                            <div className={styles.bentoContent}>
+                                <div className={styles.bentoIcon} style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#0ea5e9' }}>
+                                    <IconSettings size={20} />
+                                </div>
+                                <h3>{t('modules.asset.title')}</h3>
+                                <p>{t('modules.asset.desc')}</p>
+                                <Link href="/solutions/asset-management" className={styles.bentoLink}>
+                                    View Asset Management <IconArrowRight size={14} />
+                                </Link>
+                            </div>
+                            <div className={styles.bentoVisualMedium}>
+                                <Image src="/images/modules/asset-management.png" alt="Asset Management" fill style={{ objectFit: 'cover' }} />
+                            </div>
+                        </div>
+
+                        {/* Bottom Right 1 */}
+                        <div className={`${styles.bentoCard} ${styles.bentoSmall}`}>
+                            <div className={styles.bentoContent}>
+                                <div className={styles.bentoIcon} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
+                                    <IconZap size={20} />
+                                </div>
+                                <h3>{t('modules.energy.title')}</h3>
+                                <Link href="/solutions/iot-energy-management" className={styles.bentoLink}>
+                                    View IoT & Energy <IconArrowRight size={14} />
+                                </Link>
+                            </div>
+                        </div>
+                        {/* Bottom Right 2 */}
+                        <div className={`${styles.bentoCard} ${styles.bentoSmall}`}>
+                            <div className={styles.bentoContent}>
+                                <div className={styles.bentoIcon} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+                                    <IconUsers size={20} />
+                                </div>
+                                <h3>{t('modules.vendor.title')}</h3>
+                                <Link href="/solutions/vendor-management" className={styles.bentoLink}>
+                                    View Vendors <IconArrowRight size={14} />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ===== WHY FUSIONECO ===== */}
+            <section className={`section ${styles.whySection}`} id="why-us">
+                <div className="container">
+                    <div className={styles.sectionHeader}>
+                        <span className={styles.sectionTag}><IconShield size={14} /> The FusionEco Advantage</span>
+                        <AnimatedH2 text="Why Middle Eastern Facilities Choose Us" className="section-title" />
+                        <AnimatedParagraph text="We are not a generic global product. FusionEco is purpose-built for the unique regulatory and operational requirements of the GCC market." className="section-subtitle" delay={0.2} />
+                    </div>
+
+                    <div className={styles.whyGrid}>
+                        <div className={styles.whyCard}>
+                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
+                                <IconGlobe size={24} />
+                            </div>
+                            <h3>Native Arabic & English Support</h3>
+                            <p>Fully bilingual interface and reporting system. Perfect for diverse teams and local regulatory compliance.</p>
+                        </div>
+                        <div className={styles.whyCard}>
+                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
+                                <IconShield size={24} />
+                            </div>
+                            <h3>GCC Compliance Ready</h3>
+                            <p>Built-in support for UAE VAT, KSA E-Invoicing, SIRA protocols, and Estidama environmental standards.</p>
+                        </div>
+                        <div className={styles.whyCard}>
+                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+                                <IconUsers size={24} />
+                            </div>
+                            <h3>Local Expertise & Hosting</h3>
+                            <p>Data hosted locally in the UAE and KSA ensures absolute data sovereignty. Support teams based in Dubai and Riyadh.</p>
                         </div>
                     </div>
                 </div>

@@ -7,18 +7,25 @@
 
 .footerGrid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: var(--space-10);
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr 1fr;
+    gap: var(--space-8);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
     .footerGrid {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-8);
+        grid-template-columns: 1.5fr 1fr 1fr;
+        row-gap: var(--space-12);
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    .footerGrid {
+        grid-template-columns: 1fr 1fr;
+        row-gap: var(--space-10);
+    }
+}
+
+@media (max-width: 480px) {
     .footerGrid {
         grid-template-columns: 1fr;
     }
@@ -77,8 +84,6 @@
 }
 
 /* Link Columns */
-.linkCol {}
-
 .colTitle {
     font-size: var(--text-sm);
     font-weight: 700;

@@ -334,7 +334,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 12px;
+    gap: 6px;
+    padding: 6px 14px;
     font-size: 13px;
     font-weight: 600;
     color: var(--color-text-secondary);
@@ -342,7 +343,6 @@
     border-radius: 999px;
     transition: all 0.2s ease;
     text-decoration: none;
-    min-width: 48px;
 }
 
 .header:not(.scrolled) .langSwitch {
