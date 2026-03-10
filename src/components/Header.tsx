@@ -1,0 +1,197 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { Link, usePathname } from '@/i18n/routing';
+import { useLocale } from 'next-intl';
+import { useState, useEffect, useRef } from 'react';
+import { IconHexagon, IconChevronDown } from './Icons';
+import styles from './Header.module.css';
+
+export default function Header() {
+    const t = useTranslations('nav');
+    const tSolutions = useTranslations('solutions');
+    const tIndustries = useTranslations('industries');
+    const locale = useLocale();
+    const pathname = usePathname();
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const handleMouseEnter = (key: string) => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        setActiveDropdown(key);
+    };
+
+    const handleMouseLeave = () => {
+        timeoutRef.current = setTimeout(() => setActiveDropdown(null), 150);
+    };
+
+    const switchLocale = locale === 'en' ? 'ar' : 'en';
+
+    const solutionLinks = [
+        { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: '🏢', desc: 'All-in-one facility platform' },
+        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: '🔧', desc: 'PPM scheduling & work orders' },
+        { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: '⚡', desc: 'Smart energy & HVAC control' },
+        { href: '/solutions/asset-management', label: tSolutions('asset'), icon: '📦', desc: 'Full lifecycle asset tracking' },
+        { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: '🤝', desc: 'Contractor dispatch & SLAs' },
+        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: '📷', desc: 'CCTV & NVR uptime alerts' },
+        { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: '🏗️', desc: 'BMS integration & IoT' },
+    ];
+
+    const industryLinks = [
+        { href: '/industries/commercial-real-estate', label: tIndustries('realEstate'), icon: '🏙️' },
+        { href: '/industries/shopping-malls', label: tIndustries('malls'), icon: '🛒' },
+        { href: '/industries/hospitals-healthcare', label: tIndustries('healthcare'), icon: '🏥' },
+        { href: '/industries/hotels-hospitality', label: tIndustries('hospitality'), icon: '🏨' },
+        { href: '/industries/government-facilities', label: tIndustries('government'), icon: '🏛️' },
+        { href: '/industries/fm-companies', label: tIndustries('fmCompanies'), icon: '⚙️' },
+    ];
+
+    return (
+        <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+            <div className={`container ${styles.headerInner}`}>
+                {/* Logo */}
+                <Link href="/" className={styles.logo}>
+                    <span className={styles.logoIcon}><IconHexagon size={22} /></span>
+                    <span className={styles.logoText}>Fusion<span className={styles.logoAccent}>Eco</span></span>
+                </Link>
+
+                {/* Desktop Navigation */}
+                <nav className={styles.nav} id="main-nav">
+                    {/* Solutions Mega-Dropdown */}
+                    <div
+                        className={styles.navItem}
+                        onMouseEnter={() => handleMouseEnter('solutions')}
+                        onMouseLeave={handleMouseLeave}
+                    >
+                        <button className={`${styles.navLink} ${activeDropdown === 'solutions' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'solutions'}>
+                            {t('solutions')}
+                            <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'solutions' ? styles.chevronOpen : ''}`} />
+                        </button>
+                        <div className={`${styles.megaDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
+                            <div className={styles.megaHeader}>
+                                <span className={styles.megaLabel}>Platform</span>
+                                <Link href="/solutions/cafm-software" className={styles.megaViewAll}>
+                                    View all →
+                                </Link>
+                            </div>
+                            <div className={styles.megaGrid}>
+                                {solutionLinks.map((link) => (
+                                    <Link key={link.href} href={link.href} className={styles.megaLink}>
+                                        <span className={styles.megaLinkIcon}>{link.icon}</span>
+                                        <div className={styles.megaLinkContent}>
+                                            <span className={styles.megaLinkTitle}>{link.label}</span>
+                                            <span className={styles.megaLinkDesc}>{link.desc}</span>
+                                        </div>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Industries Dropdown */}
+                    <div
+                        className={styles.navItem}
+                        onMouseEnter={() => handleMouseEnter('industries')}
+                        onMouseLeave={handleMouseLeave}
+                    >
+                        <button className={`${styles.navLink} ${activeDropdown === 'industries' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'industries'}>
+                            {t('industries')}
+                            <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'industries' ? styles.chevronOpen : ''}`} />
+                        </button>
+                        <div className={`${styles.megaDropdown} ${styles.industriesDropdown} ${activeDropdown === 'industries' ? styles.megaDropdownVisible : ''}`}>
+                            <div className={styles.megaHeader}>
+                                <span className={styles.megaLabel}>Industries</span>
+                            </div>
+                            <div className={styles.industryGrid}>
+                                {industryLinks.map((link) => (
+                                    <Link key={link.href} href={link.href} className={styles.industryLink}>
+                                        <span className={styles.industryIcon}>{link.icon}</span>
+                                        <span className={styles.industryLinkText}>{link.label}</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <Link href="/pricing" className={`${styles.navLink} ${pathname === '/pricing' ? styles.active : ''}`}>
+                        {t('pricing')}
+                    </Link>
+
+                    <Link href="/blog" className={`${styles.navLink} ${pathname?.startsWith('/blog') ? styles.active : ''}`}>
+                        Blog
+                    </Link>
+
+                    <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.active : ''}`}>
+                        {t('about')}
+                    </Link>
+
+                    <Link href="/contact" className={`${styles.navLink} ${pathname === '/contact' ? styles.active : ''}`}>
+                        {t('contact')}
+                    </Link>
+                </nav>
+
+                {/* Actions */}
+                <div className={styles.actions}>
+                    <Link href={pathname || '/'} locale={switchLocale} className={styles.langSwitch}>
+                        {locale === 'en' ? 'عربي' : 'EN'}
+                    </Link>
+                    <Link href="/book-demo" className={`${styles.demoBtn}`} id="header-cta">
+                        <span className={styles.demoPulse} />
+                        {t('bookDemo')}
+                    </Link>
+                    <button
+                        className={`${styles.hamburger} ${mobileOpen ? styles.hamburgerOpen : ''}`}
+                        onClick={() => setMobileOpen(!mobileOpen)}
+                        aria-label="Toggle menu"
+                        id="mobile-menu-toggle"
+                    >
+                        <span className={styles.hamburgerLine} />
+                        <span className={styles.hamburgerLine} />
+                        <span className={styles.hamburgerLine} />
+                    </button>
+                </div>
+            </div>
+
+            {/* Mobile Menu */}
+            <div className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`} id="mobile-menu">
+                <nav className={styles.mobileNav}>
+                    <div className={styles.mobileSection}>
+                        <p className={styles.mobileSectionTitle}>{t('solutions')}</p>
+                        {solutionLinks.map((link) => (
+                            <Link key={link.href} href={link.href} className={styles.mobileLink} onClick={() => setMobileOpen(false)}>
+                                <span className={styles.mobileLinkIcon}>{link.icon}</span>
+                                {link.label}
+                            </Link>
+                        ))}
+                    </div>
+                    <div className={styles.mobileSection}>
+                        <p className={styles.mobileSectionTitle}>{t('industries')}</p>
+                        {industryLinks.map((link) => (
+                            <Link key={link.href} href={link.href} className={styles.mobileLink} onClick={() => setMobileOpen(false)}>
+                                <span className={styles.mobileLinkIcon}>{link.icon}</span>
+                                {link.label}
+                            </Link>
+                        ))}
+                    </div>
+                    <div className={styles.mobileDivider} />
+                    <Link href="/pricing" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>💰 {t('pricing')}</Link>
+                    <Link href="/blog" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>📝 Blog</Link>
+                    <Link href="/about" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>ℹ️ {t('about')}</Link>
+                    <Link href="/contact" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>📧 {t('contact')}</Link>
+                    <div className={styles.mobileDivider} />
+                    <Link href="/book-demo" className={styles.mobileDemoBtn} onClick={() => setMobileOpen(false)}>
+                        {t('bookDemo')}
+                    </Link>
+                </nav>
+            </div>
+        </header>
+    );
+}

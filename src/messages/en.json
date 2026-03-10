@@ -1,0 +1,247 @@
+{
+  "brand": {
+    "name": "FusionEco",
+    "tagline": "Smart Facility Management"
+  },
+  "nav": {
+    "solutions": "Solutions",
+    "industries": "Industries",
+    "resources": "Resources",
+    "pricing": "Pricing",
+    "about": "About",
+    "contact": "Contact",
+    "bookDemo": "Book a Demo",
+    "blog": "Blog",
+    "caseStudies": "Case Studies",
+    "glossary": "Glossary"
+  },
+  "solutions": {
+    "cafm": "CAFM Software",
+    "maintenance": "Preventive Maintenance",
+    "energy": "IoT Energy Management",
+    "asset": "Asset Management",
+    "vendor": "Vendor Management",
+    "camera": "Camera Health Monitoring",
+    "smartBuilding": "Smart Building Management"
+  },
+  "industries": {
+    "realEstate": "Commercial Real Estate",
+    "malls": "Shopping Malls",
+    "healthcare": "Hospitals & Healthcare",
+    "hospitality": "Hotels & Hospitality",
+    "government": "Government Facilities",
+    "fmCompanies": "FM Companies"
+  },
+  "hero": {
+    "title": "The Smart CAFM & IoT Platform Built for Middle East Enterprise",
+    "subtitle": "Automate preventive maintenance, monitor energy, manage assets and vendors — all from one intelligent dashboard. Trusted by facility managers across UAE, KSA, and GCC.",
+    "cta": "Book a Free Demo",
+    "ctaSecondary": "Watch 2-Min Overview",
+    "trustBadges": "ISO Certified | LEED Compatible | Vision 2030 Aligned"
+  },
+  "stats": {
+    "assets": "500+",
+    "assetsLabel": "Assets Managed",
+    "energy": "40%",
+    "energyLabel": "Energy Savings Reported",
+    "compliance": "98%",
+    "complianceLabel": "PPM Compliance Rate"
+  },
+  "problem": {
+    "title": "Stop Managing Buildings with Spreadsheets",
+    "oldWay": "The Old Way",
+    "oldWayItems": [
+      "Spreadsheets and manual logs everywhere",
+      "WhatsApp groups for maintenance requests",
+      "Delayed response to equipment failures",
+      "No real-time visibility into operations",
+      "Manual vendor coordination and tracking"
+    ],
+    "newWay": "The FusionEco Way",
+    "newWayItems": [
+      "One unified digital platform",
+      "Automated work orders and dispatch",
+      "Real-time IoT monitoring and alerts",
+      "Live dashboards with actionable insights",
+      "Integrated vendor and SLA management"
+    ]
+  },
+  "modules": {
+    "title": "One Platform. Every Facility Need Covered.",
+    "subtitle": "From preventive maintenance to energy monitoring — manage your entire building portfolio from a single dashboard.",
+    "cafm": {
+      "title": "CAFM & PPM",
+      "desc": "Automate preventive maintenance scheduling, work orders, and compliance tracking across all your facilities."
+    },
+    "energy": {
+      "title": "IoT Energy Monitoring",
+      "desc": "Real-time energy dashboards, AC automation, and HVAC controls that cut building energy costs by up to 40%."
+    },
+    "asset": {
+      "title": "Asset Lifecycle Management",
+      "desc": "Track every asset from acquisition to disposal — AMC tracking, depreciation, maintenance history, and QR tagging."
+    },
+    "vendor": {
+      "title": "Vendor & Technician Management",
+      "desc": "Onboard vendors, assign work orders, track SLAs, and manage invoices — all in one place."
+    },
+    "camera": {
+      "title": "Camera & DVR Health Monitoring",
+      "desc": "Live status alerts, storage monitoring, and integration with your CCTV infrastructure for security compliance."
+    },
+    "complaint": {
+      "title": "Complaint & Reactive Maintenance",
+      "desc": "Capture, route, and resolve tenant complaints and reactive maintenance issues with full audit trails."
+    }
+  },
+  "industries_section": {
+    "title": "Built for Every Facility Type",
+    "subtitle": "Purpose-built solutions for the industries that power the Middle East economy."
+  },
+  "ctaBanner": {
+    "title": "Ready to See It Live?",
+    "subtitle": "Book your personalized 30-minute demo and see exactly how FusionEco solves your facility management challenges.",
+    "cta": "Book Your Free Demo"
+  },
+  "demoForm": {
+    "title": "Book Your Free 30-Minute Platform Demo",
+    "subtitle": "See exactly how FusionEco can solve your facility management challenges — personalized to your building type and portfolio.",
+    "name": "Full Name",
+    "jobTitle": "Job Title",
+    "company": "Company",
+    "email": "Work Email",
+    "phone": "WhatsApp Number",
+    "country": "Country",
+    "useCase": "What are you looking to solve?",
+    "useCaseOptions": ["PPM & Maintenance", "Energy Management", "Asset Tracking", "Vendor Management", "All of the Above"],
+    "submit": "Book My Demo",
+    "benefits": [
+      "Personalized walkthrough — not a generic pitch",
+      "See your exact use case demonstrated",
+      "Get a tailored pricing quote",
+      "No commitment required"
+    ],
+    "trust": "Trusted by 50+ facilities across GCC",
+    "whatsapp": "Prefer WhatsApp? Chat now →"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "What is CAFM software?",
+        "a": "CAFM software (Computer-Aided Facility Management) is a digital platform that centralizes the management of building operations — including preventive maintenance scheduling, asset tracking, vendor coordination, and energy monitoring — into one unified system, replacing spreadsheets and manual workflows."
+      },
+      {
+        "q": "What modules should a CAFM system include?",
+        "a": "A comprehensive CAFM system should include preventive maintenance management (PPM), asset lifecycle tracking, vendor and technician management, energy and IoT monitoring, complaint management, space management, and real-time reporting dashboards."
+      },
+      {
+        "q": "How much does CAFM software cost in UAE?",
+        "a": "CAFM software pricing in the UAE typically ranges from AED 2,000 to AED 15,000+ per month depending on portfolio size, number of users, and modules required. FusionEco offers customized pricing based on your specific facility management needs."
+      },
+      {
+        "q": "What is the difference between CAFM and CMMS?",
+        "a": "CAFM (Computer-Aided Facility Management) is a broader platform covering all facility operations including space management, vendor coordination, and energy monitoring. CMMS (Computerized Maintenance Management System) focuses primarily on maintenance activities. FusionEco combines both capabilities in one integrated platform."
+      },
+      {
+        "q": "Is CAFM software suitable for small facilities?",
+        "a": "Yes, modern CAFM platforms like FusionEco are scalable and suitable for facilities of all sizes. Whether you manage a single building or a portfolio of 100+ properties, the platform adapts to your needs with modular pricing."
+      },
+      {
+        "q": "How does IoT help in smart building management?",
+        "a": "IoT sensors provide real-time data on energy consumption, temperature, humidity, equipment status, and occupancy. This data enables predictive maintenance, automated AC scheduling, energy optimization, and instant alerts when equipment fails — reducing costs by 30-40%."
+      }
+    ]
+  },
+  "footer": {
+    "description": "FusionEco is the leading CAFM and IoT platform for enterprise facility management in the Middle East. Automate maintenance, monitor energy, and manage your entire building portfolio from one intelligent dashboard.",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "connect": "Connect With Us",
+    "rights": "All rights reserved.",
+    "locations": "Locations",
+    "uae": "UAE",
+    "ksa": "Saudi Arabia",
+    "qatar": "Qatar",
+    "gcc": "GCC & Middle East"
+  },
+  "about": {
+    "title": "About FusionEco",
+    "subtitle": "We're on a mission to digitize facility management across the Middle East — making buildings smarter, operations smoother, and teams more productive.",
+    "mission": "Our Mission",
+    "missionText": "To empower facility managers across the GCC with intelligent, IoT-driven technology that eliminates manual processes, reduces costs, and ensures compliance — enabling world-class building operations.",
+    "whyTitle": "Why FusionEco?",
+    "whyItems": [
+      {
+        "title": "Built for the Middle East",
+        "desc": "Designed from the ground up for GCC market requirements — VAT compliance, Estidama standards, Vision 2030 alignment, and bilingual Arabic/English support."
+      },
+      {
+        "title": "Enterprise-Grade Platform",
+        "desc": "Trusted by Fortune 500 companies and government entities. ISO certified, LEED compatible, and built for the scale of mega-projects."
+      },
+      {
+        "title": "IoT-First Architecture",
+        "desc": "Deep integration with IoT sensors, BMS systems, and smart building infrastructure for real-time monitoring and predictive maintenance."
+      },
+      {
+        "title": "Proven ROI",
+        "desc": "Our clients report 40% energy savings, 60% reduction in reactive maintenance, and 98% PPM compliance within the first year."
+      }
+    ],
+    "teamTitle": "Leadership Team",
+    "ctaTitle": "Ready to Transform Your Facility Operations?",
+    "ctaSubtitle": "Join 50+ facilities across the GCC that trust FusionEco.",
+    "cta": "Book a Demo"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Have a question or want to learn more? Our team is here to help.",
+    "formTitle": "Send us a message",
+    "name": "Your Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "message": "Your Message",
+    "submit": "Send Message",
+    "info": "Contact Information",
+    "address": "Dubai, United Arab Emirates",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone",
+    "whatsappLabel": "WhatsApp"
+  },
+  "pricing": {
+    "title": "Simple, Transparent Pricing",
+    "subtitle": "Choose the plan that fits your facility management needs. All plans include full onboarding and support.",
+    "cta": "Get Custom Quote",
+    "popular": "Most Popular",
+    "perMonth": "/month",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "Contact Us",
+        "desc": "For single facilities getting started with digital FM",
+        "features": ["Up to 500 assets", "PPM scheduling", "Work order management", "Mobile app access", "Email support", "Basic reporting"]
+      },
+      {
+        "name": "Professional",
+        "price": "Contact Us",
+        "desc": "For growing portfolios with advanced needs",
+        "features": ["Up to 5,000 assets", "Everything in Starter", "IoT energy monitoring", "Vendor management", "SLA tracking", "Advanced analytics", "Priority support"]
+      },
+      {
+        "name": "Enterprise",
+        "price": "Contact Us",
+        "desc": "For large-scale operations and government entities",
+        "features": ["Unlimited assets", "Everything in Professional", "Camera health monitoring", "Custom integrations", "Dedicated account manager", "On-premise option", "24/7 support", "SLA guarantee"]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "subtitle": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Go to Homepage",
+    "demo": "Book a Demo"
+  }
+}

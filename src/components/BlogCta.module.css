@@ -1,0 +1,160 @@
+.ctaSection {
+    padding: 0 0 var(--space-16);
+    background: #fff;
+}
+
+.ctaInner {
+    background: #0a0a0a;
+    border-radius: 24px;
+    padding: 56px 48px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.ctaTag {
+    display: inline-flex;
+    padding: 5px 14px;
+    background: rgba(13, 148, 136, 0.15);
+    color: #5eead4;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.ctaTitle {
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+    font-family: var(--font-heading);
+}
+
+.ctaSubtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 520px;
+}
+
+.ctaActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ctaPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 28px;
+    background: #f59e0b;
+    color: #000;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+}
+
+.ctaPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+}
+
+.ctaSecondary {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 24px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ctaSecondary:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* Stats */
+.ctaStats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ctaStatItem {
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    transition: all 0.2s;
+}
+
+.ctaStatItem:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.ctaStatValue {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    font-family: var(--font-heading);
+    margin-bottom: 2px;
+}
+
+.ctaStatLabel {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ctaInner {
+        grid-template-columns: 1fr;
+        padding: 36px 24px;
+        gap: 32px;
+    }
+
+    .ctaStats {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .ctaStatItem {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .ctaStatValue {
+        font-size: 1.2rem;
+    }
+
+    .ctaActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ctaPrimary,
+    .ctaSecondary {
+        justify-content: center;
+    }
+}

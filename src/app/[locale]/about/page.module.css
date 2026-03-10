@@ -1,0 +1,118 @@
+.aboutPage {}
+
+.aboutHero {
+    position: relative;
+    padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-16);
+    background: linear-gradient(160deg, #042f2e 0%, #0f766e 60%, #0d9488 100%);
+    overflow: hidden;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.heroContent {
+    position: relative;
+    text-align: center;
+}
+
+.heroContent h1 {
+    color: #fff;
+    font-size: var(--text-5xl);
+    margin-bottom: var(--space-4);
+}
+
+.heroSubtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-lg);
+    max-width: 640px;
+    margin-inline: auto;
+    line-height: 1.7;
+}
+
+.missionSection {}
+
+.missionCard {
+    max-width: 800px;
+    margin-inline: auto;
+    text-align: center;
+    padding: var(--space-12);
+    background: var(--color-primary-50);
+    border: 1px solid var(--color-primary-200);
+    border-radius: var(--radius-2xl);
+}
+
+.missionCard h2 {
+    margin-bottom: var(--space-4);
+    color: var(--color-primary-dark);
+}
+
+.missionCard p {
+    font-size: var(--text-lg);
+    line-height: 1.8;
+}
+
+.whyGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+}
+
+.whyCard {
+    padding: var(--space-8);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-base);
+}
+
+.whyCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light);
+}
+
+.whyNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--color-primary-100);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+}
+
+.whyCard h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+}
+
+.whyCard p {
+    font-size: var(--text-sm);
+    line-height: 1.7;
+}
+
+.aboutCta {
+    padding: var(--space-20) 0;
+    background: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #0d9488 100%);
+}
+
+@media (max-width: 768px) {
+    .whyGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .heroContent h1 {
+        font-size: var(--text-3xl);
+    }
+}

@@ -1,0 +1,27 @@
+# FusionEco — CAFM & Smart Building Software
+## Description
+FusionEco is an enterprise CAFM (Computer-Aided Facility Management) and IoT platform serving organizations across UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, and the wider GCC region. The platform automates preventive maintenance, IoT energy monitoring, asset lifecycle management, vendor management, camera health monitoring, and smart building operations.
+## Key Content
+- /: Homepage — overview of CAFM & IoT platform for Middle East enterprise
+- /solutions/cafm-software: Core CAFM platform overview, features, and FAQ
+- /solutions/preventive-maintenance: PPM scheduling and compliance automation
+- /solutions/iot-energy-management: IoT energy monitoring and AC automation
+- /solutions/asset-management: Asset lifecycle tracking and AMC management
+- /solutions/vendor-management: Vendor onboarding, SLA tracking, and dispatch
+- /solutions/camera-health-monitoring: CCTV and NVR/DVR health monitoring
+- /solutions/smart-building-management: Smart building IoT and BMS integration
+- /industries/commercial-real-estate: CAFM for commercial real estate
+- /industries/shopping-malls: CAFM for shopping malls
+- /industries/hospitals-healthcare: CAFM for hospitals and healthcare
+- /industries/hotels-hospitality: CAFM for hotels and hospitality
+- /industries/government-facilities: CAFM for government facilities
+- /industries/fm-companies: CAFM for FM companies
+- /uae: CAFM solutions in UAE
+- /saudi-arabia: CAFM solutions in Saudi Arabia
+- /qatar: CAFM solutions in Qatar
+- /about: About FusionEco and the team
+- /pricing: Pricing plans
+- /blog: Facility management guides, insights, and resources
+- /book-demo: Book a free 30-minute platform demo
+## Contact
+info@fusionaitechnologies.com | https://fusionaitechnologies.com

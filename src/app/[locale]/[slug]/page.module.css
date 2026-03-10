@@ -1,0 +1,92 @@
+.locationHero {
+    position: relative;
+    padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-16);
+    background: linear-gradient(160deg, #042f2e 0%, #0f766e 60%, #0d9488 100%);
+    overflow: hidden;
+    text-align: center;
+}
+
+.heroBg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.heroContent {
+    position: relative;
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+.flag {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.heroContent h1 {
+    color: #fff;
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-4);
+}
+
+.heroDesc {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    margin-bottom: var(--space-8);
+}
+
+.highlightsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.highlightCard {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-6);
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.highlightCard:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-md);
+}
+
+.highlightCheck {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-100);
+    color: var(--color-primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.locationCta {
+    padding: var(--space-20) 0;
+    background: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #0d9488 100%);
+}
+
+@media (max-width: 640px) {
+    .heroContent h1 {
+        font-size: var(--text-2xl);
+    }
+}
