@@ -48,6 +48,11 @@ export const metadata: Metadata = {
     'geo.region': 'AE',
     'geo.placename': 'Dubai, UAE',
   },
+  icons: {
+    icon: '/fusion-eco-icon.png',
+    shortcut: '/fusion-eco-icon.png',
+    apple: '/fusion-eco-icon.png',
+  },
   verification: {
     google: 'YOUR_GOOGLE_VERIFICATION_CODE',
   },
