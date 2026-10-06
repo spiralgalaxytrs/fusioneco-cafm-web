@@ -1,6 +1,6 @@
 # FusionEco — CAFM & Smart Building Software
 ## Description
-FusionEco is an enterprise CAFM (Computer-Aided Facility Management) and IoT platform serving organizations across UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, and the wider GCC region. The platform automates preventive maintenance, IoT energy monitoring, asset lifecycle management, vendor management, camera health monitoring, and smart building operations.
+FusionEco is an enterprise CAFM (Computer-Aided Facility Management) and IoT platform serving organizations across UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, and the wider GCC region. The platform automates preventive maintenance, IoT energy monitoring, asset lifecycle management, vendor management, camera health monitoring, and smart building operations. It also provides a 3D digital twin (BIM, photo twin, AR), AI agents and the NORA voice assistant, permit to work, procurement and inventory, construction-to-operations (C2O) handover, access control, live utility and HVAC monitoring, no-code workflow automation, custom reporting, and portals for technicians, clients, suppliers, and the public.
 ## Key Content
 - /: Homepage — overview of CAFM & IoT platform for Middle East enterprise
 - /solutions/cafm-software: Core CAFM platform overview, features, and FAQ
@@ -10,6 +10,12 @@ FusionEco is an enterprise CAFM (Computer-Aided Facility Management) and IoT pla
 - /solutions/vendor-management: Vendor onboarding, SLA tracking, and dispatch
 - /solutions/camera-health-monitoring: CCTV and NVR/DVR health monitoring
 - /solutions/smart-building-management: Smart building IoT and BMS integration
+- /solutions/digital-twin: 3D digital twin, BIM viewer, photo twin, AR markers, and AI impact simulation
+- /solutions/ai-agents: AI Flow Agents, NORA voice assistant, and predictive intelligence suite
+- /solutions/permit-to-work: Digital permit to work with approvals, isolations, and QR verification
+- /solutions/procurement-management: RFQ, quotes, purchase orders, AI invoice reading, inventory, and budgets
+- /solutions/construction-to-operations: C2O handover with QA/QC rule engine and COBie import
+- /solutions/access-control: Doors, access grants, alarms, and emergency muster
 - /industries/commercial-real-estate: CAFM for commercial real estate
 - /industries/shopping-malls: CAFM for shopping malls
 - /industries/hospitals-healthcare: CAFM for hospitals and healthcare

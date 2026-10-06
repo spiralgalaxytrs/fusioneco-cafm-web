@@ -22,7 +22,13 @@
     "asset": "Asset Management",
     "vendor": "Vendor Management",
     "camera": "Camera Health Monitoring",
-    "smartBuilding": "Smart Building Management"
+    "smartBuilding": "Smart Building Management",
+    "digitalTwin": "3D Digital Twin",
+    "ai": "AI Agents & Intelligence",
+    "ptw": "Permit to Work",
+    "procurement": "Procurement & Inventory",
+    "c2o": "Construction-to-Operations",
+    "accessControl": "Access Control"
   },
   "industries": {
     "realEstate": "Commercial Real Estate",
@@ -94,6 +100,36 @@
       "desc": "Capture, route, and resolve tenant complaints and reactive maintenance issues with full audit trails."
     }
   },
+  "capabilities": {
+    "tag": "Beyond CAFM",
+    "title": "See the Building. Act on It. Let AI Do the Routine.",
+    "subtitle": "FusionEco connects live building data and a 3D digital twin with maintenance, permits, and purchasing — and uses AI to speed up both.",
+    "explore": "Explore",
+    "digitalTwin": {
+      "title": "3D Digital Twin",
+      "desc": "Walk through your building in 3D with every asset pinned in place, live status colouring, 360° photo twin, and AI impact simulation."
+    },
+    "ai": {
+      "title": "AI Agents & NORA",
+      "desc": "Flow Agents handle routine work under human approval, NORA turns voice into work orders, and predictive tools flag failures early."
+    },
+    "ptw": {
+      "title": "Permit to Work",
+      "desc": "Digital permits for hot work, electrical, and work at height — with approvals, lock-out isolations, and QR verification on site."
+    },
+    "procurement": {
+      "title": "Procurement & Inventory",
+      "desc": "RFQ to quote, PO, and invoice in one traceable flow, with supplier public links, AI invoice reading, and budget tracking."
+    },
+    "c2o": {
+      "title": "Construction-to-Operations",
+      "desc": "Validate contractor handover data with a QA/QC rule engine and COBie import, so operations start with a clean asset register."
+    },
+    "accessControl": {
+      "title": "Access Control & Muster",
+      "desc": "Manage doors and access grants, monitor forced or held-open alarms, and run emergency headcounts across multiple vendors."
+    }
+  },
   "industries_section": {
     "title": "Built for Every Facility Type",
     "subtitle": "Purpose-built solutions for the industries that power the Middle East economy."
@@ -150,6 +186,14 @@
       {
         "q": "How does IoT help in smart building management?",
         "a": "IoT sensors provide real-time data on energy consumption, temperature, humidity, equipment status, and occupancy. This data enables predictive maintenance, automated AC scheduling, energy optimization, and instant alerts when equipment fails — reducing costs by 30-40%."
+      },
+      {
+        "q": "What is a digital twin in facility management?",
+        "a": "A digital twin is a live 3D copy of your building. In FusionEco, every pump, AC unit, and sensor is pinned to its real location in the model and coloured by live status, so teams can see where a fault is, simulate what else it affects, and raise a work order from the same screen."
+      },
+      {
+        "q": "How does FusionEco use AI agents?",
+        "a": "FusionEco Flow Agents carry out routine work — such as reminding technicians about overdue PPMs or writing shift handover summaries — under human control. Governance rules decide what agents may do alone, and important actions wait for approval. NORA, the voice assistant, turns spoken problems into work orders."
       }
     ]
   },

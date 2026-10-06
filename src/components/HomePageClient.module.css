@@ -959,6 +959,43 @@
     }
 }
 
+/* ===== EXPANDED CAPABILITIES ===== */
+.capabilitiesSection {
+    background: #fff;
+}
+
+.capabilitiesGrid {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.capabilitiesGrid.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.capabilityCard {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.capabilityCard p {
+    margin-bottom: var(--space-6);
+}
+
+.capabilityCard:hover .bentoLink {
+    gap: 10px;
+    color: var(--color-primary);
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .capabilitiesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* ===== INDUSTRIES ===== */
 .industriesSection {
     background: #fafbfc;

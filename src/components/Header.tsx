@@ -8,7 +8,8 @@ import {
     IconHexagon, IconChevronDown, IconBuilding, IconWrench,
     IconZap, IconPackage, IconUsers, IconCamera, IconCpu,
     IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings,
-    IconGlobe
+    IconGlobe, IconBox, IconSparkles, IconFileCheck, IconShoppingCart,
+    IconHardHat, IconKey
 } from './Icons';
 import styles from './Header.module.css';
 
@@ -48,6 +49,12 @@ export default function Header() {
         { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: 'Contractor dispatch & SLAs' },
         { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: 'CCTV & NVR uptime alerts' },
         { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: 'BMS integration & IoT' },
+        { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: 'Live 3D building & BIM view' },
+        { href: '/solutions/ai-agents', label: tSolutions('ai'), icon: <IconSparkles size={20} />, desc: 'Agents, NORA & predictions' },
+        { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: 'Permits, isolations & approvals' },
+        { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: 'RFQ, PO, invoices & stock' },
+        { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: 'Clean handover with COBie' },
+        { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: 'Doors, alarms & muster' },
     ];
 
     const industryLinks = [
@@ -80,14 +87,14 @@ export default function Header() {
                             {t('solutions')}
                             <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'solutions' ? styles.chevronOpen : ''}`} />
                         </button>
-                        <div className={`${styles.megaDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
+                        <div className={`${styles.megaDropdown} ${styles.solutionsDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
                                 <span className={styles.megaLabel}>Platform</span>
                                 <Link href="/solutions/cafm-software" className={styles.megaViewAll}>
                                     View all →
                                 </Link>
                             </div>
-                            <div className={styles.megaGrid}>
+                            <div className={`${styles.megaGrid} ${styles.megaGridTwoCol}`}>
                                 {solutionLinks.map((link) => (
                                     <Link key={link.href} href={link.href} className={styles.megaLink}>
                                         <span className={styles.megaLinkIcon}>{link.icon}</span>

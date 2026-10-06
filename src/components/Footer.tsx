@@ -42,6 +42,13 @@ export default function Footer() {
                             <li><Link href="/solutions/asset-management">{tSolutions('asset')}</Link></li>
                             <li><Link href="/solutions/vendor-management">{tSolutions('vendor')}</Link></li>
                             <li><Link href="/solutions/camera-health-monitoring">{tSolutions('camera')}</Link></li>
+                            <li><Link href="/solutions/smart-building-management">{tSolutions('smartBuilding')}</Link></li>
+                            <li><Link href="/solutions/digital-twin">{tSolutions('digitalTwin')}</Link></li>
+                            <li><Link href="/solutions/ai-agents">{tSolutions('ai')}</Link></li>
+                            <li><Link href="/solutions/permit-to-work">{tSolutions('ptw')}</Link></li>
+                            <li><Link href="/solutions/procurement-management">{tSolutions('procurement')}</Link></li>
+                            <li><Link href="/solutions/construction-to-operations">{tSolutions('c2o')}</Link></li>
+                            <li><Link href="/solutions/access-control">{tSolutions('accessControl')}</Link></li>
                         </ul>
                     </div>
 

@@ -11,7 +11,8 @@ import {
     IconArrowRight, IconPlay, IconCheckCircle, IconTarget, IconTrendingUp,
     IconShield, IconBarChart, IconCalendar, IconSmartphone, IconLink,
     IconGlobe, IconHexagon, IconChevronDown, IconX, IconLayers,
-    IconLock, IconServer, IconActivity, IconFileCheck
+    IconLock, IconServer, IconActivity, IconFileCheck,
+    IconBox, IconSparkles, IconShoppingCart, IconHardHat, IconKey
 } from '@/components/Icons';
 import styles from './HomePageClient.module.css';
 
@@ -113,6 +114,7 @@ export default function HomePageClient() {
     const [activeModule, setActiveModule] = useState(0);
     const statsReveal = useScrollReveal();
     const modulesReveal = useScrollReveal();
+    const capabilitiesReveal = useScrollReveal();
     const industriesReveal = useScrollReveal();
     const faqReveal = useScrollReveal();
 
@@ -122,6 +124,8 @@ export default function HomePageClient() {
         'Asset Tracking',
         'Vendor Management',
         'Smart Buildings',
+        'Digital Twins',
+        'AI Agents',
     ];
     const typedText = useTypewriter(typewriterWords, 70, 35, 1800);
 
@@ -132,6 +136,15 @@ export default function HomePageClient() {
         { key: 'vendor', icon: <IconUsers size={22} />, color: '#ec4899', image: '/images/modules/vendor-management.png' },
         { key: 'camera', icon: <IconCamera size={22} />, color: '#8b5cf6', image: '/images/modules/camera-monitoring.png' },
         { key: 'complaint', icon: <IconClipboard size={22} />, color: '#ef4444', image: '/images/modules/complaint-management.png' },
+    ];
+
+    const capabilities = [
+        { key: 'digitalTwin', icon: <IconBox size={24} />, color: '#0891b2', href: '/solutions/digital-twin' },
+        { key: 'ai', icon: <IconSparkles size={24} />, color: '#7c3aed', href: '/solutions/ai-agents' },
+        { key: 'ptw', icon: <IconFileCheck size={24} />, color: '#dc2626', href: '/solutions/permit-to-work' },
+        { key: 'procurement', icon: <IconShoppingCart size={24} />, color: '#ea580c', href: '/solutions/procurement-management' },
+        { key: 'c2o', icon: <IconHardHat size={24} />, color: '#ca8a04', href: '/solutions/construction-to-operations' },
+        { key: 'accessControl', icon: <IconKey size={24} />, color: '#475569', href: '/solutions/access-control' },
     ];
 
     const industries = [
@@ -451,6 +464,32 @@ export default function HomePageClient() {
                                 </Link>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ===== EXPANDED CAPABILITIES ===== */}
+            <section className={`section ${styles.capabilitiesSection}`} id="capabilities" ref={capabilitiesReveal.ref}>
+                <div className="container">
+                    <div className={styles.sectionHeader}>
+                        <span className={styles.sectionTag}><IconSparkles size={14} /> {t('capabilities.tag')}</span>
+                        <AnimatedH2 text={t('capabilities.title')} className="section-title" />
+                        <AnimatedParagraph text={t('capabilities.subtitle')} className="section-subtitle" delay={0.2} />
+                    </div>
+
+                    <div className={`${styles.whyGrid} ${styles.capabilitiesGrid} ${capabilitiesReveal.isVisible ? styles.revealed : ''}`}>
+                        {capabilities.map((cap) => (
+                            <Link key={cap.key} href={cap.href} className={`${styles.whyCard} ${styles.capabilityCard}`}>
+                                <div className={styles.whyIconWrapper} style={{ background: `${cap.color}26`, color: cap.color }}>
+                                    {cap.icon}
+                                </div>
+                                <h3>{t(`capabilities.${cap.key}.title`)}</h3>
+                                <p>{t(`capabilities.${cap.key}.desc`)}</p>
+                                <span className={styles.bentoLink}>
+                                    {t('capabilities.explore')} <IconArrowRight size={14} />
+                                </span>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
