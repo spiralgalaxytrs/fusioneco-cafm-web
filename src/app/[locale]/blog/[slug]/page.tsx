@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { blogPosts, getBlogPostBySlug, getAllBlogSlugs } from '@/data/blog-posts';
 import { getBlogKeywords } from '@/data/seo-keywords';
 import BlogCta from '@/components/BlogCta';
+import SplitWords from '@/components/SplitWords';
+import { IconArrowRight } from '@/components/Icons';
 import styles from './page.module.css';
 
 interface Props {
@@ -211,20 +213,20 @@ export default async function BlogPostPage({ params }: Props) {
 
             {/* Header */}
             <section className={styles.heroSection}>
-                <div className={styles.heroBackground} />
-                <div className={`container ${styles.heroContent}`}>
-                    <nav className={styles.breadcrumbs}>
+                <div className={styles.heroBackground} aria-hidden="true" />
+                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
+                    <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
                         <Link href="/">Home</Link>
-                        <span>/</span>
+                        <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
                         <Link href="/blog">Blog</Link>
-                        <span>/</span>
+                        <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
                         <span className={styles.breadcrumbCurrent}>{categoryLabels[post.category]}</span>
                     </nav>
                     <div className={styles.postMeta}>
                         <span className={styles.categoryTag}>{categoryLabels[post.category]}</span>
-                        <span className={styles.dot}>·</span>
+                        <span className={styles.dot} aria-hidden="true">·</span>
                         <span>{post.readTime} read</span>
-                        <span className={styles.dot}>·</span>
+                        <span className={styles.dot} aria-hidden="true">·</span>
                         <span>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                     </div>
                     <h1 className={styles.postTitle}>{post.title}</h1>
@@ -236,44 +238,53 @@ export default async function BlogPostPage({ params }: Props) {
             {post.heroImage && (
                 <div className={styles.heroImageSection}>
                     <div className="container">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={post.heroImage} alt={post.title} className={styles.heroImg} />
+                        <div className={styles.heroFrame}>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={post.heroImage} alt={post.title} className={styles.heroImg} data-parallax="float" data-anim="clip" />
+                        </div>
                     </div>
                 </div>
             )}
 
             {/* Content */}
             <article className={styles.articleSection}>
-                <div className={`container ${styles.articleContainer}`}>
-                    <div className={styles.articleContent} dangerouslySetInnerHTML={{ __html: renderContent(post.content) }} />
+                <div className={`container ${styles.articleLayout} ${post.relatedSolutions.length > 0 ? styles.withAside : ''}`}>
+                    <div className={styles.articleContent} data-anim-children dangerouslySetInnerHTML={{ __html: renderContent(post.content) }} />
 
                     {/* Solutions CTA */}
                     {post.relatedSolutions.length > 0 && (
-                        <div className={styles.solutionsCta}>
-                            <h3>Explore Related Solutions</h3>
-                            <div className={styles.solutionLinks}>
-                                {post.relatedSolutions.map((sol) => (
-                                    <Link key={sol} href={`/solutions/${sol}`} className={styles.solutionLink}>
-                                        {sol.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →
-                                    </Link>
-                                ))}
+                        <aside className={styles.articleAside}>
+                            <div className={styles.solutionsCta} data-anim="scale">
+                                <h3>Explore Related Solutions</h3>
+                                <div className={styles.solutionLinks} data-anim-stagger="pop">
+                                    {post.relatedSolutions.map((sol) => (
+                                        <Link key={sol} href={`/solutions/${sol}`} className={styles.solutionLink}>
+                                            {sol.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                        </aside>
                     )}
                 </div>
             </article>
 
             {/* Related Posts */}
             {relatedPosts.length > 0 && (
-                <section className={styles.relatedSection}>
+                <section className="section section-light">
                     <div className="container">
-                        <h2 className={styles.relatedTitle}>Related Articles</h2>
-                        <div className={styles.relatedGrid}>
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="words"><SplitWords text="Related Articles" /></h2>
+                        </div>
+                        <div className={styles.relatedGrid} data-anim-stagger="tilt">
                             {relatedPosts.map((rp) => rp && (
-                                <Link key={rp.slug} href={`/blog/${rp.slug}`} className={styles.relatedCard}>
+                                <Link key={rp.slug} href={`/blog/${rp.slug}`} className={`ui-card ${styles.relatedCard}`}>
                                     <span className={styles.relatedCategory}>{categoryLabels[rp.category]}</span>
                                     <h3>{rp.title}</h3>
-                                    <span className={styles.relatedRead}>{rp.readTime} read</span>
+                                    <span className={styles.relatedRead}>
+                                        {rp.readTime} read
+                                        <span className={styles.relatedArrow} aria-hidden="true"><IconArrowRight size={16} /></span>
+                                    </span>
                                 </Link>
                             ))}
                         </div>

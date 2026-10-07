@@ -7,6 +7,7 @@ import { localeDirection } from '@/i18n/config';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import LeadChat from '@/components/LeadChat';
+import ScrollAnimations from '@/components/ScrollAnimations';
 import type { Locale } from '@/i18n/config';
 
 const jakarta = Plus_Jakarta_Sans({
@@ -112,10 +113,14 @@ export default async function LocaleLayout({
             </head>
             <body className={`${jakarta.variable} ${outfit.variable} ${notoArabic.variable}`}>
                 <NextIntlClientProvider messages={messages}>
+                    <a href="#main-content" className="skip-link">
+                        {locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}
+                    </a>
                     <Header />
-                    <main>{children}</main>
+                    <main id="main-content" tabIndex={-1}>{children}</main>
                     <Footer />
                     <LeadChat />
+                    <ScrollAnimations />
                 </NextIntlClientProvider>
             </body>
         </html>

@@ -1,153 +1,172 @@
 .ctaSection {
-    padding: 0 0 var(--space-16);
-    background: #fff;
+    padding-block: clamp(3rem, 6vw, 5rem) var(--section-pad);
+    background: var(--color-bg);
 }
 
-.ctaInner {
-    background: #0a0a0a;
-    border-radius: 24px;
-    padding: 56px 48px;
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
-    align-items: center;
+/* Ink split band (base layout from global .cta-band): copy | actions, stats strip underneath */
+.ctaBand:global(.cta-band) {
+    row-gap: clamp(28px, 4vw, 48px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Decorative teal glow, drifts horizontally (data-parallax-x) */
+.ctaGlow {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -40%;
+    inset-inline-end: -15%;
+    width: min(560px, 90%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, transparent 65%);
+    filter: blur(40px);
+    pointer-events: none;
 }
 
 .ctaTag {
     display: inline-flex;
-    padding: 5px 14px;
-    background: rgba(13, 148, 136, 0.15);
-    color: #5eead4;
-    border-radius: 100px;
-    font-size: 11px;
-    font-weight: 700;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
+    color: var(--color-primary-200);
+    margin-bottom: 20px;
+}
+
+.ctaTag::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+[dir="rtl"] .ctaTag {
+    letter-spacing: 0;
 }
 
 .ctaTitle {
-    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-    font-weight: 800;
-    color: #fff;
-    line-height: 1.25;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-    font-family: var(--font-heading);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+}
+
+[dir="rtl"] .ctaTitle {
+    letter-spacing: 0;
 }
 
 .ctaSubtitle {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.45);
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     line-height: 1.7;
-    margin-bottom: 24px;
-    max-width: 520px;
 }
 
 .ctaActions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
 }
 
-.ctaPrimary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 14px 28px;
-    background: #f59e0b;
-    color: #000;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 14px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
-}
-
-.ctaPrimary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
-}
-
+.ctaPrimary,
 .ctaSecondary {
     display: inline-flex;
     align-items: center;
-    padding: 14px 24px;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
+    justify-content: center;
+    gap: 6px;
+    min-height: 52px;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--radius-full);
     font-weight: 600;
-    font-size: 14px;
+    font-size: 0.95rem;
     text-decoration: none;
-    transition: all 0.2s;
+    white-space: nowrap;
+    transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ctaPrimary {
+    background: var(--color-accent);
+    color: #1f1300;
+    box-shadow: 0 8px 22px -8px rgba(245, 158, 11, 0.6);
+}
+
+.ctaPrimary:hover {
+    background: var(--color-accent-light);
+    transform: translateY(-2px);
+}
+
+.ctaSecondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .ctaSecondary:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #fff;
-    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
 }
 
-/* Stats */
+.ctaPrimary:active,
+.ctaSecondary:active {
+    transform: scale(0.97);
+}
+
+/* Stats — one hairline-divided strip spanning the band */
 .ctaStats {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-width: 0;
+    border-block-start: 1px solid var(--color-ink-line);
 }
 
 .ctaStatItem {
-    padding: 16px 20px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 14px;
-    transition: all 0.2s;
+    min-width: 0;
+    padding-block: clamp(20px, 2.4vw, 28px) 0;
+    padding-inline: clamp(16px, 2.4vw, 32px);
 }
 
-.ctaStatItem:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.1);
+.ctaStatItem:first-child {
+    padding-inline-start: 0;
+}
+
+.ctaStatItem + .ctaStatItem {
+    border-inline-start: 1px solid var(--color-ink-line);
 }
 
 .ctaStatValue {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #fff;
     font-family: var(--font-heading);
-    margin-bottom: 2px;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 8px;
 }
 
 .ctaStatLabel {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
-    font-weight: 500;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-on-dark-muted);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .ctaInner {
-        grid-template-columns: 1fr;
-        padding: 36px 24px;
-        gap: 32px;
-    }
+[dir="rtl"] .ctaStatLabel {
+    letter-spacing: 0;
+}
 
-    .ctaStats {
+/* ≤899: band stacks (global); actions sit in a row */
+@media (max-width: 899px) {
+    .ctaActions {
         flex-direction: row;
-        gap: 10px;
+        align-items: center;
     }
+}
 
-    .ctaStatItem {
-        flex: 1;
-        text-align: center;
-        padding: 12px;
-    }
-
-    .ctaStatValue {
-        font-size: 1.2rem;
-    }
-
+@media (max-width: 560px) {
     .ctaActions {
         flex-direction: column;
         align-items: stretch;
@@ -155,6 +174,20 @@
 
     .ctaPrimary,
     .ctaSecondary {
-        justify-content: center;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .ctaStatItem {
+        padding-inline: 10px;
+    }
+
+    .ctaStatValue {
+        font-size: 1.5rem;
+    }
+
+    .ctaStatLabel {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
     }
 }

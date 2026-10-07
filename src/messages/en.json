@@ -100,6 +100,9 @@
       "desc": "Capture, route, and resolve tenant complaints and reactive maintenance issues with full audit trails."
     }
   },
+  "keyFeatures": {
+    "title": "Key Features"
+  },
   "capabilities": {
     "tag": "Beyond CAFM",
     "title": "See the Building. Act on It. Let AI Do the Routine.",

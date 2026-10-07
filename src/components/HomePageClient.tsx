@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, type CSSProperties, type KeyboardEvent } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
-import { useScrollReveal, useCountUp } from '@/hooks/useAnimations';
 import {
     IconWrench, IconZap, IconPackage, IconUsers, IconCamera, IconClipboard,
     IconBuilding, IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings,
@@ -14,6 +14,7 @@ import {
     IconLock, IconServer, IconActivity, IconFileCheck,
     IconBox, IconSparkles, IconShoppingCart, IconHardHat, IconKey
 } from '@/components/Icons';
+import SplitWords from '@/components/SplitWords';
 import styles from './HomePageClient.module.css';
 
 /* ---- Typewriter Hook ---- */
@@ -46,64 +47,27 @@ function useTypewriter(words: string[], typingSpeed = 80, deletingSpeed = 40, pa
     return text;
 }
 
-/* ---- Scroll Reveal for Sections ---- */
+/* ---- Section text (animated by components/ScrollAnimations) ---- */
 function AnimatedH2({ text, className }: { text: string; className?: string }) {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef<HTMLHeadingElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-            { threshold: 0.2 }
-        );
-        if (ref.current) observer.observe(ref.current);
-        return () => observer.disconnect();
-    }, []);
-
-    const words = text.split(' ');
     return (
-        <h2 ref={ref} className={`${className || ''} ${isVisible ? styles.titleVisible : ''}`}>
-            {words.map((word, i) => (
-                <span key={i} className={styles.titleWord} style={{ transitionDelay: `${i * 0.05}s` }}>
-                    {word}
-                </span>
-            ))}
+        <h2 data-anim="words" className={className}>
+            <SplitWords text={text} />
         </h2>
     );
 }
 
 function AnimatedParagraph({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef<HTMLParagraphElement>(null);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-            { threshold: 0.2 }
-        );
-        if (ref.current) observer.observe(ref.current);
-        return () => observer.disconnect();
-    }, []);
-
     return (
-        <p ref={ref} className={`${className || ''} ${styles.animatedParagraph} ${isVisible ? styles.paragraphVisible : ''}`} style={{ transitionDelay: `${delay}s` }}>
+        <p data-anim="fade-up" data-anim-delay={delay || undefined} className={className}>
             {text}
         </p>
     );
 }
 
-interface StatProps {
-    end: number;
-    suffix: string;
-    label: string;
-    isVisible: boolean;
-}
-
-function AnimatedStat({ end, suffix, label, isVisible }: StatProps) {
-    const count = useCountUp(end, 2000, isVisible);
+function AnimatedStat({ value, label }: { value: string; label: string }) {
     return (
         <div className={styles.statCard}>
-            <div className={styles.statValue}>{count}{suffix}</div>
+            <div className={styles.statValue} data-count>{value}</div>
             <div className={styles.statLabel}>{label}</div>
         </div>
     );
@@ -112,11 +76,7 @@ function AnimatedStat({ end, suffix, label, isVisible }: StatProps) {
 export default function HomePageClient() {
     const t = useTranslations();
     const [activeModule, setActiveModule] = useState(0);
-    const statsReveal = useScrollReveal();
-    const modulesReveal = useScrollReveal();
-    const capabilitiesReveal = useScrollReveal();
-    const industriesReveal = useScrollReveal();
-    const faqReveal = useScrollReveal();
+    const reduceMotion = useReducedMotion();
 
     const typewriterWords = [
         'Maintenance',
@@ -137,6 +97,23 @@ export default function HomePageClient() {
         { key: 'camera', icon: <IconCamera size={22} />, color: '#8b5cf6', image: '/images/modules/camera-monitoring.png' },
         { key: 'complaint', icon: <IconClipboard size={22} />, color: '#ef4444', image: '/images/modules/complaint-management.png' },
     ];
+
+    // Key Features: the platform modules whose descriptions aren't shown in the bento above
+    const keyFeatureHrefs: Record<string, string | undefined> = {
+        energy: '/solutions/iot-energy-management',
+        vendor: '/solutions/vendor-management',
+        camera: '/solutions/camera-health-monitoring',
+    };
+    const keyFeatures = modules.filter((m) => m.key !== 'cafm' && m.key !== 'asset');
+    const activeFeature = keyFeatures[Math.min(activeModule, keyFeatures.length - 1)];
+    const onFeatureKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+        const delta = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!delta) return;
+        e.preventDefault();
+        const next = (i + delta + keyFeatures.length) % keyFeatures.length;
+        setActiveModule(next);
+        document.getElementById(`kf-tab-${keyFeatures[next].key}`)?.focus();
+    };
 
     const capabilities = [
         { key: 'digitalTwin', icon: <IconBox size={24} />, color: '#0891b2', href: '/solutions/digital-twin' },
@@ -171,61 +148,63 @@ export default function HomePageClient() {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-            {/* ===== HERO — Full-width Centered with Typewriter ===== */}
+            {/* ===== HERO — editorial, start-aligned with typewriter ===== */}
             <section className={styles.hero} id="hero">
-                <div className={styles.heroBackground}>
+                <div className={styles.heroBackground} aria-hidden="true">
                     <div className={styles.heroGridPattern} />
                     <div className={styles.heroGlow1} />
                     <div className={styles.heroGlow2} />
                 </div>
 
-                <div className={`container ${styles.heroContent}`}>
-                    <div className={styles.heroBadge}>
-                        <span className={styles.heroBadgeDot} />
+                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
+                    <div className={styles.heroBadge} data-pt>
+                        <span className={styles.heroBadgeDot} aria-hidden="true" />
                         {t('hero.trustBadges')}
                     </div>
 
-                    <h1 className={styles.heroTitle}>
+                    <h1 className={styles.heroTitle} data-pt>
                         <span className={styles.heroTitleLine1}>One Platform for</span>
                         <span className={styles.heroTitleLine2}>
                             <span className={styles.typewriterText}>{typedText}</span>
-                            <span className={styles.typewriterCursor} />
+                            <span className={styles.typewriterCursor} aria-hidden="true" />
                         </span>
                     </h1>
 
-                    <p className={styles.heroSubtitle}>
-                        {t('hero.subtitle')}
-                    </p>
+                    <div className={styles.heroLead} data-pt>
+                        <p className={styles.heroSubtitle}>
+                            {t('hero.subtitle')}
+                        </p>
 
-                    <div className={styles.heroCtas}>
-                        <Link href="/book-demo" className={styles.heroCtaPrimary} id="hero-cta-primary">
-                            {t('hero.cta')}
-                            <IconArrowRight size={18} />
-                        </Link>
-                        <button className={styles.heroCtaSecondary}>
-                            <span className={styles.playIcon}><IconPlay size={14} color="#fff" /></span>
-                            {t('hero.ctaSecondary')}
-                        </button>
+                        <div className={styles.heroCtas}>
+                            <Link href="/book-demo" className={styles.heroCtaPrimary} id="hero-cta-primary">
+                                {t('hero.cta')}
+                                <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={18} /></span>
+                            </Link>
+                            <button type="button" className={styles.heroCtaSecondary}>
+                                <span className={styles.playIcon} aria-hidden="true"><IconPlay size={14} color="#fff" /></span>
+                                {t('hero.ctaSecondary')}
+                            </button>
+                        </div>
                     </div>
 
-                    {/* Floating Proof Cards */}
-                    <div className={styles.heroProofCards}>
+                    {/* Proof strip */}
+                    <div className={styles.heroProofCards} data-pt>
                         <div className={styles.proofCard}>
-                            <div className={styles.proofIcon}><IconCheckCircle size={18} color="#10b981" /></div>
+                            <div className={styles.proofIcon} aria-hidden="true"><IconCheckCircle size={18} color="#10b981" /></div>
                             <div>
                                 <div className={styles.proofValue}>500+</div>
                                 <div className={styles.proofLabel}>Facilities Managed</div>
                             </div>
                         </div>
                         <div className={styles.proofCard}>
-                            <div className={styles.proofIcon}><IconTrendingUp size={18} color="#f59e0b" /></div>
+                            <div className={styles.proofIcon} aria-hidden="true"><IconTrendingUp size={18} color="#f59e0b" /></div>
                             <div>
                                 <div className={styles.proofValue}>98%</div>
                                 <div className={styles.proofLabel}>PPM Compliance</div>
                             </div>
                         </div>
                         <div className={styles.proofCard}>
-                            <div className={styles.proofIcon}><IconZap size={18} color="#8b5cf6" /></div>
+                            <div className={styles.proofIcon} aria-hidden="true"><IconZap size={18} color="#8b5cf6" /></div>
                             <div>
                                 <div className={styles.proofValue}>-32%</div>
                                 <div className={styles.proofLabel}>Energy Savings</div>
@@ -234,8 +213,8 @@ export default function HomePageClient() {
                     </div>
 
                     {/* Dashboard Image Presentation */}
-                    <div className={styles.heroDashboardPreview}>
-                        <div className={styles.heroDashboardWrapper}>
+                    <div className={styles.heroDashboardPreview} data-hero-visual>
+                        <div className={styles.heroDashboardWrapper} data-parallax="0.06">
                             <Image
                                 src="/images/dashboard-hero.png"
                                 alt="FusionEco CAFM Dashboard"
@@ -244,13 +223,13 @@ export default function HomePageClient() {
                                 className={styles.heroDashboardImg}
                                 priority
                             />
-                            <div className={styles.heroDashboardOverlay} />
+                            <div className={styles.heroDashboardOverlay} aria-hidden="true" />
                         </div>
                     </div>
                 </div>
 
                 {/* Scroll Indicator */}
-                <div className={styles.scrollIndicator}>
+                <div className={styles.scrollIndicator} aria-hidden="true">
                     <div className={styles.scrollLine} />
                     <span className={styles.scrollText}>Scroll</span>
                 </div>
@@ -258,32 +237,34 @@ export default function HomePageClient() {
 
             {/* ===== LOGO TRUST BAR ===== */}
             <section className={styles.trustBar}>
-                <p className={styles.trustLabel}>Trusted by enterprise facility teams across the GCC</p>
-                <div className={styles.marqueeContainer}>
-                    <div className={styles.marqueeContent}>
-                        {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
-                            <div key={`b1-${i}`} className={styles.trustBadge}>
-                                <IconCheckCircle size={16} />
-                                {badge}
-                            </div>
-                        ))}
-                        {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
-                            <div key={`b2-${i}`} className={styles.trustBadge}>
-                                <IconCheckCircle size={16} />
-                                {badge}
-                            </div>
-                        ))}
+                <div className={`container ${styles.trustInner}`}>
+                    <p className={styles.trustLabel} data-anim="fade-in">Trusted by enterprise facility teams across the GCC</p>
+                    <div className={styles.marqueeContainer} data-anim="fade-in" data-anim-delay="0.15">
+                        <div className={styles.marqueeContent}>
+                            {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
+                                <div key={`b1-${i}`} className={styles.trustBadge}>
+                                    <span className={styles.trustBadgeIcon} aria-hidden="true"><IconCheckCircle size={16} /></span>
+                                    {badge}
+                                </div>
+                            ))}
+                            {['ISO 27001 Certified', 'LEED Compatible', 'Vision 2030 Aligned', 'Estidama Standard', 'SIRA Approved', 'NCA Compliant'].map((badge, i) => (
+                                <div key={`b2-${i}`} className={styles.trustBadge} aria-hidden="true">
+                                    <span className={styles.trustBadgeIcon} aria-hidden="true"><IconCheckCircle size={16} /></span>
+                                    {badge}
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* ===== STATS ===== */}
-            <section className={styles.stats} id="stats" ref={statsReveal.ref}>
+            {/* ===== STATS — single bordered strip ===== */}
+            <section className={styles.stats} id="stats">
                 <div className="container">
-                    <div className={`${styles.statsGrid} ${statsReveal.isVisible ? styles.revealed : ''}`}>
-                        <AnimatedStat end={500} suffix="+" label={t('stats.assetsLabel')} isVisible={statsReveal.isVisible} />
-                        <AnimatedStat end={32} suffix="%" label={t('stats.energyLabel')} isVisible={statsReveal.isVisible} />
-                        <AnimatedStat end={98} suffix="%" label={t('stats.complianceLabel')} isVisible={statsReveal.isVisible} />
+                    <div className={styles.statsGrid} data-anim-stagger="pop">
+                        <AnimatedStat value="500+" label={t('stats.assetsLabel')} />
+                        <AnimatedStat value="32%" label={t('stats.energyLabel')} />
+                        <AnimatedStat value="98%" label={t('stats.complianceLabel')} />
                     </div>
                 </div>
             </section>
@@ -291,46 +272,46 @@ export default function HomePageClient() {
             {/* ===== AI & iBMS COMBINED POWER ===== */}
             <section className={`section section-light ${styles.aiSection}`} id="ai-power">
                 <div className="container">
-                    <div className={styles.aiLayout}>
-                        <div className={styles.aiContent}>
-                            <span className={styles.sectionTag}>
-                                <IconZap size={14} />
-                                Next-Gen Intelligence
-                            </span>
-                            <AnimatedH2 text="AI-Powered CAFM meets Smart iBMS" className={styles.aiTitle} />
-                            <AnimatedParagraph
-                                text="Don't settle for basic ticketing systems. FusionEco unifies your physical assets with IoT sensors and real-time building data, driving predictive maintenance powered by artificial intelligence."
-                                className={styles.aiSubtitle}
-                                delay={0.2}
-                            />
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`} data-anim="slide-start">
+                            <span className={styles.tagIcon} aria-hidden="true"><IconZap size={14} /></span>
+                            Next-Gen Intelligence
+                        </span>
+                        <AnimatedH2 text="AI-Powered CAFM meets Smart iBMS" className="section-title" />
+                        <AnimatedParagraph
+                            text="Don't settle for basic ticketing systems. FusionEco unifies your physical assets with IoT sensors and real-time building data, driving predictive maintenance powered by artificial intelligence."
+                            className="section-subtitle"
+                            delay={0.2}
+                        />
+                    </div>
 
-                            <ul className={styles.aiFeatureList}>
-                                <li>
-                                    <div className={styles.aiFeatureIcon}><IconHexagon size={18} /></div>
-                                    <div>
-                                        <h4>Predictive Analytics</h4>
-                                        <p>AI algorithms detect equipment anomalies before they fail, reducing downtime by up to 40%.</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div className={styles.aiFeatureIcon}><IconLink size={18} /></div>
-                                    <div>
-                                        <h4>Native iBMS Integration</h4>
-                                        <p>Connect directly to HVAC, BMS, and IoT sensors for automated work order generation based on live telemetry.</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div className={styles.aiFeatureIcon}><IconSmartphone size={18} /></div>
-                                    <div>
-                                        <h4>Smart Energy Controls</h4>
-                                        <p>Machine learning optimizes chiller efficiency and lighting schedules based on real-time occupancy data.</p>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div className={styles.aiVisual}>
+                    <div className={styles.aiLayout}>
+                        <ul className={styles.aiFeatureList} data-anim-stagger="slide">
+                            <li>
+                                <div className={styles.aiFeatureIcon} aria-hidden="true"><IconHexagon size={18} /></div>
+                                <div>
+                                    <h4>Predictive Analytics</h4>
+                                    <p>AI algorithms detect equipment anomalies before they fail, reducing downtime by up to 40%.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div className={styles.aiFeatureIcon} aria-hidden="true"><IconLink size={18} /></div>
+                                <div>
+                                    <h4>Native iBMS Integration</h4>
+                                    <p>Connect directly to HVAC, BMS, and IoT sensors for automated work order generation based on live telemetry.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div className={styles.aiFeatureIcon} aria-hidden="true"><IconSmartphone size={18} /></div>
+                                <div>
+                                    <h4>Smart Energy Controls</h4>
+                                    <p>Machine learning optimizes chiller efficiency and lighting schedules based on real-time occupancy data.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <div className={styles.aiVisual} data-anim="slide-end">
                             <div className={styles.aiVisualCard}>
-                                <div className={styles.aiVisualGlow} />
+                                <div className={styles.aiVisualGlow} aria-hidden="true" />
                                 <div className={styles.aiVisualContent}>
                                     <Image
                                         src="/images/modules/iot-energy.png"
@@ -338,9 +319,10 @@ export default function HomePageClient() {
                                         width={500}
                                         height={450}
                                         className={styles.aiImage}
+                                        data-parallax="float"
                                     />
                                     <div className={styles.aiFloatingBadge}>
-                                        <IconZap size={16} color="#eab308" />
+                                        <span className={styles.aiBadgeIcon} aria-hidden="true"><IconZap size={16} color="#eab308" /></span>
                                         <span>AI Optimizing Efficiency...</span>
                                     </div>
                                 </div>
@@ -350,42 +332,42 @@ export default function HomePageClient() {
                 </div>
             </section>
 
-            {/* ===== PROBLEM/SOLUTION ===== */}
+            {/* ===== PROBLEM/SOLUTION — two contrasting columns ===== */}
             <section className={`section ${styles.problemSection}`} id="problem-solution">
                 <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}>
-                            <IconTarget size={14} />
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`}>
+                            <span className={styles.tagIcon} aria-hidden="true"><IconTarget size={14} /></span>
                             The Problem
                         </span>
                         <AnimatedH2 text={t('problem.title')} className="section-title" />
                         <AnimatedParagraph text="See how FusionEco replaces reactive chaos with proactive intelligence." className="section-subtitle" delay={0.2} />
                     </div>
-                    <div className={styles.comparisonGrid}>
+                    <div className={styles.comparisonGrid} data-anim-stagger="alt">
                         <div className={`${styles.comparisonCard} ${styles.oldWay}`}>
                             <div className={styles.comparisonHeader}>
-                                <div className={styles.comparisonIcon}>
+                                <div className={styles.comparisonIcon} aria-hidden="true">
                                     <IconX size={16} color="#ef4444" />
                                 </div>
                                 <h3>{t('problem.oldWay')}</h3>
                             </div>
                             <ul className={styles.comparisonList}>
                                 {(t.raw('problem.oldWayItems') as string[]).map((item: string, i: number) => (
-                                    <li key={i}><span className={styles.xMark}>&times;</span>{item}</li>
+                                    <li key={i}><span className={styles.xMark} aria-hidden="true">&times;</span>{item}</li>
                                 ))}
                             </ul>
                         </div>
-                        <div className={styles.vsCircle}>VS</div>
+                        <div className={styles.vsCircle} aria-hidden="true" data-anim="scale" data-anim-delay="0.25">VS</div>
                         <div className={`${styles.comparisonCard} ${styles.newWay}`}>
                             <div className={styles.comparisonHeader}>
-                                <div className={`${styles.comparisonIcon} ${styles.greenIcon}`}>
+                                <div className={`${styles.comparisonIcon} ${styles.greenIcon}`} aria-hidden="true">
                                     <IconCheckCircle size={16} color="#fff" />
                                 </div>
                                 <h3>{t('problem.newWay')}</h3>
                             </div>
                             <ul className={styles.comparisonList}>
                                 {(t.raw('problem.newWayItems') as string[]).map((item: string, i: number) => (
-                                    <li key={i}><span className={styles.checkMark}><IconCheckCircle size={14} color="var(--color-primary)" /></span>{item}</li>
+                                    <li key={i}><span className={styles.checkMark} aria-hidden="true"><IconCheckCircle size={14} color="var(--color-primary)" /></span>{item}</li>
                                 ))}
                             </ul>
                         </div>
@@ -393,74 +375,74 @@ export default function HomePageClient() {
                 </div>
             </section>
 
-            {/* ===== MODULES — Tabbed Showcase ===== */}
-            <section className={`section section-light ${styles.modulesSection}`} id="modules" ref={modulesReveal.ref}>
+            {/* ===== MODULES — Bento ===== */}
+            <section className={`section section-light ${styles.modulesSection}`} id="modules">
                 <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}>
-                            <IconLayers size={14} />
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`}>
+                            <span className={styles.tagIcon} aria-hidden="true"><IconLayers size={14} /></span>
                             Platform
                         </span>
                         <AnimatedH2 text={t('modules.title')} className="section-title" />
                         <AnimatedParagraph text={t('modules.subtitle')} className="section-subtitle" delay={0.2} />
                     </div>
 
-                    <div className={`${styles.bentoGrid} ${modulesReveal.isVisible ? styles.revealed : ''}`}>
+                    <div className={styles.bentoGrid} data-anim-stagger="tilt">
                         {/* Main Large Feature */}
                         <div className={`${styles.bentoCard} ${styles.bentoLarge}`}>
                             <div className={styles.bentoContent}>
-                                <div className={styles.bentoIcon} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
+                                <div aria-hidden="true" className={styles.bentoIcon} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
                                     <IconLayers size={24} />
                                 </div>
                                 <h3>{t('modules.cafm.title')}</h3>
                                 <p>{t('modules.cafm.desc')}</p>
                                 <Link href="/solutions/cafm-software" className={styles.bentoLink}>
-                                    Explore Core CAFM <IconArrowRight size={14} />
+                                    Explore Core CAFM <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
                                 </Link>
                             </div>
-                            <div className={styles.bentoVisualLarge}>
-                                <Image src="/images/modules/cafm-ppm.png" alt="CAFM Software" fill style={{ objectFit: 'cover', objectPosition: 'left top' }} />
+                            <div className={styles.bentoVisualLarge} data-anim="clip" data-anim-delay="0.15">
+                                <Image data-parallax src="/images/modules/cafm-ppm.png" alt="CAFM Software" fill style={{ objectFit: 'cover', objectPosition: 'left top' }} />
                             </div>
                         </div>
 
                         {/* Top Right Medium */}
                         <div className={`${styles.bentoCard} ${styles.bentoMedium}`}>
                             <div className={styles.bentoContent}>
-                                <div className={styles.bentoIcon} style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#0ea5e9' }}>
+                                <div aria-hidden="true" className={styles.bentoIcon} style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#0ea5e9' }}>
                                     <IconSettings size={20} />
                                 </div>
                                 <h3>{t('modules.asset.title')}</h3>
                                 <p>{t('modules.asset.desc')}</p>
                                 <Link href="/solutions/asset-management" className={styles.bentoLink}>
-                                    View Asset Management <IconArrowRight size={14} />
+                                    View Asset Management <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
                                 </Link>
                             </div>
-                            <div className={styles.bentoVisualMedium}>
-                                <Image src="/images/modules/asset-management.png" alt="Asset Management" fill style={{ objectFit: 'cover' }} />
+                            <div className={styles.bentoVisualMedium} data-anim="clip" data-anim-delay="0.25">
+                                <Image data-parallax src="/images/modules/asset-management.png" alt="Asset Management" fill style={{ objectFit: 'cover' }} />
                             </div>
                         </div>
 
                         {/* Bottom Right 1 */}
                         <div className={`${styles.bentoCard} ${styles.bentoSmall}`}>
                             <div className={styles.bentoContent}>
-                                <div className={styles.bentoIcon} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
+                                <div aria-hidden="true" className={styles.bentoIcon} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
                                     <IconZap size={20} />
                                 </div>
                                 <h3>{t('modules.energy.title')}</h3>
                                 <Link href="/solutions/iot-energy-management" className={styles.bentoLink}>
-                                    View IoT & Energy <IconArrowRight size={14} />
+                                    View IoT & Energy <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
                                 </Link>
                             </div>
                         </div>
                         {/* Bottom Right 2 */}
                         <div className={`${styles.bentoCard} ${styles.bentoSmall}`}>
                             <div className={styles.bentoContent}>
-                                <div className={styles.bentoIcon} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+                                <div aria-hidden="true" className={styles.bentoIcon} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
                                     <IconUsers size={20} />
                                 </div>
                                 <h3>{t('modules.vendor.title')}</h3>
                                 <Link href="/solutions/vendor-management" className={styles.bentoLink}>
-                                    View Vendors <IconArrowRight size={14} />
+                                    View Vendors <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
                                 </Link>
                             </div>
                         </div>
@@ -468,25 +450,98 @@ export default function HomePageClient() {
                 </div>
             </section>
 
-            {/* ===== EXPANDED CAPABILITIES ===== */}
-            <section className={`section ${styles.capabilitiesSection}`} id="capabilities" ref={capabilitiesReveal.ref}>
+            {/* ===== KEY FEATURES — tabs (start) + panel (end) ===== */}
+            <section className={`section ${styles.keyFeaturesSection}`} id="key-features">
                 <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}><IconSparkles size={14} /> {t('capabilities.tag')}</span>
+                    <div className="section-head">
+                        <AnimatedH2 text={t('keyFeatures.title')} className="section-title" />
+                    </div>
+
+                    <div className={styles.kfLayout}>
+                        <div className={styles.kfTabs} role="tablist" aria-orientation="vertical" aria-label={t('keyFeatures.title')} data-anim-stagger="slide">
+                            {keyFeatures.map((m, i) => {
+                                const selected = m.key === activeFeature.key;
+                                return (
+                                    <button
+                                        key={m.key}
+                                        type="button"
+                                        role="tab"
+                                        id={`kf-tab-${m.key}`}
+                                        aria-selected={selected}
+                                        aria-controls="kf-panel"
+                                        tabIndex={selected ? 0 : -1}
+                                        className={`${styles.kfTab} ${selected ? styles.kfTabActive : ''}`}
+                                        style={{ '--kf': m.color } as CSSProperties}
+                                        onClick={() => setActiveModule(i)}
+                                        onKeyDown={(e) => onFeatureKey(e, i)}
+                                    >
+                                        <span className={styles.kfTabIcon} aria-hidden="true">{m.icon}</span>
+                                        <span className={styles.kfTabTitle}>{t(`modules.${m.key}.title`)}</span>
+                                        <span className={styles.kfTabArrow} aria-hidden="true"><IconArrowRight size={16} /></span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+
+                        <div className={styles.kfPanelFrame} data-anim="clip">
+                            <AnimatePresence mode="wait" initial={false}>
+                                <motion.div
+                                    key={activeFeature.key}
+                                    id="kf-panel"
+                                    role="tabpanel"
+                                    aria-labelledby={`kf-tab-${activeFeature.key}`}
+                                    className={styles.kfPanel}
+                                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                                    transition={{ duration: reduceMotion ? 0.01 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                >
+                                    <motion.div
+                                        className={styles.kfVisual}
+                                        initial={reduceMotion ? false : { scale: 1.05 }}
+                                        animate={{ scale: 1 }}
+                                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                                    >
+                                        <Image src={activeFeature.image} alt={t(`modules.${activeFeature.key}.title`)} fill sizes="(max-width: 1023px) 100vw, 640px" style={{ objectFit: 'cover', objectPosition: 'left top' }} />
+                                    </motion.div>
+                                    <div className={styles.kfBody}>
+                                        <div aria-hidden="true" className={styles.bentoIcon} style={{ background: `${activeFeature.color}26`, color: activeFeature.color }}>
+                                            {activeFeature.icon}
+                                        </div>
+                                        <h3>{t(`modules.${activeFeature.key}.title`)}</h3>
+                                        <p>{t(`modules.${activeFeature.key}.desc`)}</p>
+                                        {keyFeatureHrefs[activeFeature.key] && (
+                                            <Link href={keyFeatureHrefs[activeFeature.key]!} className={styles.bentoLink}>
+                                                {t('capabilities.explore')} <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
+                                            </Link>
+                                        )}
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ===== EXPANDED CAPABILITIES — asymmetric bento ===== */}
+            <section className={`section ${styles.capabilitiesSection}`} id="capabilities">
+                <div className="container">
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`}><span className={styles.tagIcon} aria-hidden="true"><IconSparkles size={14} /></span> {t('capabilities.tag')}</span>
                         <AnimatedH2 text={t('capabilities.title')} className="section-title" />
                         <AnimatedParagraph text={t('capabilities.subtitle')} className="section-subtitle" delay={0.2} />
                     </div>
 
-                    <div className={`${styles.whyGrid} ${styles.capabilitiesGrid} ${capabilitiesReveal.isVisible ? styles.revealed : ''}`}>
+                    <div className="bento" data-anim-stagger="rise">
                         {capabilities.map((cap) => (
-                            <Link key={cap.key} href={cap.href} className={`${styles.whyCard} ${styles.capabilityCard}`}>
-                                <div className={styles.whyIconWrapper} style={{ background: `${cap.color}26`, color: cap.color }}>
+                            <Link key={cap.key} href={cap.href} className={`ui-card ${styles.capabilityCard}`}>
+                                <div aria-hidden="true" className={`icon-tile ${styles.tintTile}`} style={{ background: `${cap.color}1f`, color: cap.color }}>
                                     {cap.icon}
                                 </div>
                                 <h3>{t(`capabilities.${cap.key}.title`)}</h3>
                                 <p>{t(`capabilities.${cap.key}.desc`)}</p>
                                 <span className={styles.bentoLink}>
-                                    {t('capabilities.explore')} <IconArrowRight size={14} />
+                                    {t('capabilities.explore')} <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={14} /></span>
                                 </span>
                             </Link>
                         ))}
@@ -494,32 +549,32 @@ export default function HomePageClient() {
                 </div>
             </section>
 
-            {/* ===== WHY FUSIONECO ===== */}
+            {/* ===== WHY FUSIONECO — numbered cards ===== */}
             <section className={`section ${styles.whySection}`} id="why-us">
                 <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}><IconShield size={14} /> The FusionEco Advantage</span>
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`}><span className={styles.tagIcon} aria-hidden="true"><IconShield size={14} /></span> The FusionEco Advantage</span>
                         <AnimatedH2 text="Why Middle Eastern Facilities Choose Us" className="section-title" />
                         <AnimatedParagraph text="We are not a generic global product. FusionEco is purpose-built for the unique regulatory and operational requirements of the GCC market." className="section-subtitle" delay={0.2} />
                     </div>
 
-                    <div className={styles.whyGrid}>
-                        <div className={styles.whyCard}>
-                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
+                    <div className={styles.whyGrid} data-anim-stagger="pop">
+                        <div className={`ui-card ${styles.whyCard}`}>
+                            <div aria-hidden="true" className={`icon-tile ${styles.tintTile}`} style={{ background: 'rgba(13, 148, 136, 0.15)', color: '#0d9488' }}>
                                 <IconGlobe size={24} />
                             </div>
                             <h3>Native Arabic & English Support</h3>
                             <p>Fully bilingual interface and reporting system. Perfect for diverse teams and local regulatory compliance.</p>
                         </div>
-                        <div className={styles.whyCard}>
-                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
+                        <div className={`ui-card ${styles.whyCard}`}>
+                            <div aria-hidden="true" className={`icon-tile ${styles.tintTile}`} style={{ background: 'rgba(234, 179, 8, 0.15)', color: '#eab308' }}>
                                 <IconShield size={24} />
                             </div>
                             <h3>GCC Compliance Ready</h3>
                             <p>Built-in support for UAE VAT, KSA E-Invoicing, SIRA protocols, and Estidama environmental standards.</p>
                         </div>
-                        <div className={styles.whyCard}>
-                            <div className={styles.whyIconWrapper} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+                        <div className={`ui-card ${styles.whyCard}`}>
+                            <div aria-hidden="true" className={`icon-tile ${styles.tintTile}`} style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
                                 <IconUsers size={24} />
                             </div>
                             <h3>Local Expertise & Hosting</h3>
@@ -529,60 +584,68 @@ export default function HomePageClient() {
                 </div>
             </section>
 
-            {/* ===== INDUSTRIES ===== */}
-            <section className={`section ${styles.industriesSection}`} id="industries" ref={industriesReveal.ref}>
+            {/* ===== INDUSTRIES — list rows ===== */}
+            <section className={`section ${styles.industriesSection}`} id="industries">
                 <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}><IconGlobe size={14} /> Industries</span>
+                    <div className="section-head">
+                        <span className={`eyebrow ${styles.sectionTag}`}><span className={styles.tagIcon} aria-hidden="true"><IconGlobe size={14} /></span> Industries</span>
                         <AnimatedH2 text={t('industries_section.title')} className="section-title" />
                         <AnimatedParagraph text={t('industries_section.subtitle')} className="section-subtitle" delay={0.2} />
                     </div>
-                    <div className={`${styles.industriesGrid} ${industriesReveal.isVisible ? styles.revealed : ''}`}>
-                        {industries.map((ind, i) => (
-                            <Link key={ind.key} href={ind.href} className={styles.industryCard} style={{ animationDelay: `${i * 0.08}s` }}>
-                                <span className={styles.industryIcon}>{ind.icon}</span>
+                    <div className={styles.industriesGrid} data-anim-stagger="list">
+                        {industries.map((ind) => (
+                            <Link key={ind.key} href={ind.href} className={styles.industryCard}>
+                                <span className={styles.industryIcon} aria-hidden="true">{ind.icon}</span>
                                 <span className={styles.industryName}>{t(`industries.${ind.key}`)}</span>
-                                <IconArrowRight size={16} className={styles.industryArrow} />
+                                <span className={styles.industryArrow} aria-hidden="true"><IconArrowRight size={16} /></span>
                             </Link>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* ===== FAQ ===== */}
-            <section className={`section section-light ${styles.faqSection}`} id="faq" ref={faqReveal.ref}>
-                <div className="container">
-                    <div className={styles.sectionHeader}>
-                        <span className={styles.sectionTag}><IconShield size={14} /> FAQ</span>
-                        <AnimatedH2 text={t('faq.title')} className="section-title" />
-                        <AnimatedParagraph text="Everything you need to know about CAFM software and smart facility management." className="section-subtitle" delay={0.2} />
+            {/* ===== FAQ — sticky head + accordion ===== */}
+            <section className={`section section-light ${styles.faqSection}`} id="faq">
+                <div className="container split-layout">
+                    <div className="split-aside">
+                        <div className="section-head">
+                            <span className={`eyebrow ${styles.sectionTag}`}><span className={styles.tagIcon} aria-hidden="true"><IconShield size={14} /></span> FAQ</span>
+                            <AnimatedH2 text={t('faq.title')} className="section-title" />
+                            <AnimatedParagraph text="Everything you need to know about CAFM software and smart facility management." className="section-subtitle" delay={0.2} />
+                        </div>
                     </div>
-                    <div className={`${styles.faqGrid} ${faqReveal.isVisible ? styles.revealed : ''}`}>
-                        {(t.raw('faq.items') as Array<{ q: string; a: string }>).map((item, i) => (
-                            <details key={i} className={styles.faqItem} style={{ animationDelay: `${i * 0.06}s` }}>
-                                <summary className={styles.faqQuestion}>
-                                    <h3>{item.q}</h3>
-                                    <IconChevronDown size={16} className={styles.faqChevron} />
-                                </summary>
-                                <div className={styles.faqAnswer}><p>{item.a}</p></div>
-                            </details>
-                        ))}
+                    <div className="split-main">
+                        <div className={styles.faqGrid} data-anim-stagger="list">
+                            {(t.raw('faq.items') as Array<{ q: string; a: string }>).map((item, i) => (
+                                <details key={i} className={styles.faqItem}>
+                                    <summary className={styles.faqQuestion}>
+                                        <h3>{item.q}</h3>
+                                        <span className={styles.faqChevronWrap} aria-hidden="true"><IconChevronDown size={16} className={styles.faqChevron} /></span>
+                                    </summary>
+                                    <div className={styles.faqAnswer}><p>{item.a}</p></div>
+                                </details>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* ===== CTA BANNER ===== */}
+            {/* ===== CTA BANNER — ink split band ===== */}
             <section className={styles.ctaBanner} id="cta-banner">
-                <div className={styles.ctaBackground}>
-                    <div className={styles.ctaGlow} />
-                </div>
-                <div className={`container ${styles.ctaContent}`}>
-                    <h2 className={styles.ctaTitle}>{t('ctaBanner.title')}</h2>
-                    <p className={styles.ctaSubtitle}>{t('ctaBanner.subtitle')}</p>
-                    <Link href="/book-demo" className={styles.ctaBtn} id="cta-banner-button">
-                        {t('ctaBanner.cta')}
-                        <IconArrowRight size={18} />
-                    </Link>
+                <div className="container">
+                    <div className="cta-band" data-anim="panel">
+                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
+                        <div className="cta-band__copy">
+                            <h2 className={styles.ctaTitle} data-anim="fade-up">{t('ctaBanner.title')}</h2>
+                            <p className={styles.ctaSubtitle} data-anim="fade-up" data-anim-delay="0.1">{t('ctaBanner.subtitle')}</p>
+                        </div>
+                        <div className="cta-band__actions" data-anim="scale" data-anim-delay="0.2">
+                            <Link href="/book-demo" className={styles.ctaBtn} id="cta-banner-button">
+                                {t('ctaBanner.cta')}
+                                <span className={styles.arrowIcon} aria-hidden="true"><IconArrowRight size={18} /></span>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
         </>

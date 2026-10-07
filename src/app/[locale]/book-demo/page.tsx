@@ -50,73 +50,73 @@ function BookDemoClient() {
             />
             <section className={styles.demoPage} id="book-demo">
                 {/* Premium Background Elements */}
-                <div className={styles.premiumBg}>
+                <div className={styles.premiumBg} aria-hidden="true">
                     <div className={styles.glowTopRight} />
                     <div className={styles.glowBottomLeft} />
                     <div className={styles.gridOverlay} />
                 </div>
 
                 <div className={`container ${styles.demoContainer}`}>
-                    <div className={styles.headerSection}>
-                        <span className={styles.badge}><IconZap size={14} /> Live Platform Tour</span>
+                    <div className={styles.headerSection} data-hero-intro>
+                        <span className={styles.badge}><span className={styles.inlineIcon} aria-hidden="true"><IconZap size={14} /></span> Live Platform Tour</span>
                         <h1 className={styles.formTitle}>{t('title')}</h1>
                         <p className={styles.formSubtitle}>{t('subtitle')}</p>
                     </div>
 
                     <div className={styles.demoLayout}>
-                        {/* Benefits Side - Redesigned */}
-                        <div className={styles.infoSide}>
-                            <div className={styles.productShowcase}>
-                                <div className={styles.glassCard}>
-                                    <div className={styles.cardHeader}>
-                                        <div className={styles.dots}>
-                                            <span /><span /><span />
-                                        </div>
-                                    </div>
-                                    <div className={styles.featureGrid}>
-                                        <div className={styles.featureItem}>
-                                            <div className={styles.iconBox}><IconBarChart size={20} /></div>
-                                            <span>PPM Dashboard</span>
-                                        </div>
-                                        <div className={styles.featureItem}>
-                                            <div className={styles.iconBox}><IconZap size={20} /></div>
-                                            <span>Energy Monitor</span>
-                                        </div>
-                                        <div className={styles.featureItem}>
-                                            <div className={styles.iconBox}><IconWrench size={20} /></div>
-                                            <span>Work Orders</span>
-                                        </div>
-                                        <div className={styles.featureItem}>
-                                            <div className={styles.iconBox}><IconPackage size={20} /></div>
-                                            <span>Asset Tracker</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                        {/* Info side (start column) */}
+                        <div className={styles.infoSide} data-anim="slide-start">
                             <div className={styles.benefitsWrapper}>
                                 <h3>What you&apos;ll get from the demo:</h3>
-                                <ul className={styles.benefitsList}>
+                                <ul className={styles.benefitsList} data-anim-stagger="slide">
                                     {(t.raw('benefits') as string[]).map((benefit: string, i: number) => (
                                         <li key={i} className={styles.benefitItem}>
-                                            <IconCheckCircle size={20} className={styles.checkIcon} />
+                                            <span className={styles.checkIcon} aria-hidden="true"><IconCheckCircle size={20} /></span>
                                             <span>{benefit}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
-                            <div className={styles.trustBanner}>
+                            <div className={styles.productShowcase}>
+                                <div className={styles.glassCard}>
+                                    <div className={styles.cardHeader}>
+                                        <div className={styles.dots} aria-hidden="true">
+                                            <span /><span /><span />
+                                        </div>
+                                    </div>
+                                    <div className={styles.featureGrid} data-anim-stagger="pop">
+                                        <div className={styles.featureItem}>
+                                            <div className={styles.iconBox} aria-hidden="true"><IconBarChart size={20} /></div>
+                                            <span>PPM Dashboard</span>
+                                        </div>
+                                        <div className={styles.featureItem}>
+                                            <div className={styles.iconBox} aria-hidden="true"><IconZap size={20} /></div>
+                                            <span>Energy Monitor</span>
+                                        </div>
+                                        <div className={styles.featureItem}>
+                                            <div className={styles.iconBox} aria-hidden="true"><IconWrench size={20} /></div>
+                                            <span>Work Orders</span>
+                                        </div>
+                                        <div className={styles.featureItem}>
+                                            <div className={styles.iconBox} aria-hidden="true"><IconPackage size={20} /></div>
+                                            <span>Asset Tracker</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className={styles.trustBanner} data-anim-stagger="pop">
                                 <div className={styles.trustItem}>
-                                    <IconUsers size={24} className={styles.trustIcon} />
-                                    <div>
+                                    <span className={styles.trustIcon} aria-hidden="true"><IconUsers size={24} /></span>
+                                    <div className={styles.trustText}>
                                         <strong>500+</strong>
                                         <span>Facilities Managed</span>
                                     </div>
                                 </div>
                                 <div className={styles.trustItem}>
-                                    <IconShield size={24} className={styles.trustIcon} />
-                                    <div>
+                                    <span className={styles.trustIcon} aria-hidden="true"><IconShield size={24} /></span>
+                                    <div className={styles.trustText}>
                                         <strong>Enterprise</strong>
                                         <span>Grade Security</span>
                                     </div>
@@ -124,8 +124,8 @@ function BookDemoClient() {
                             </div>
                         </div>
 
-                        {/* Form Side - Enhanced */}
-                        <div className={styles.formSide}>
+                        {/* Form side (end column, elevated card) */}
+                        <div className={styles.formSide} data-anim="slide-end">
                             <div className={styles.formContainer}>
                                 <div className={styles.formHeader}>
                                     <h2>Request your demo</h2>
@@ -189,7 +189,7 @@ function BookDemoClient() {
                                     </div>
 
                                     <button type="submit" className={styles.submitBtn} id="demo-submit">
-                                        {t('submit')} <IconCheckCircle size={18} />
+                                        {t('submit')} <span className={styles.inlineIcon} aria-hidden="true"><IconCheckCircle size={18} /></span>
                                     </button>
                                 </form>
 
@@ -202,7 +202,7 @@ function BookDemoClient() {
                                         className={styles.whatsappBtn}
                                         id="demo-whatsapp"
                                     >
-                                        <IconMessageCircle size={18} /> {t('whatsapp')}
+                                        <span className={styles.inlineIcon} aria-hidden="true"><IconMessageCircle size={18} /></span> {t('whatsapp')}
                                     </a>
                                 </div>
                             </div>

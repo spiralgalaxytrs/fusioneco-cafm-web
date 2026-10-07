@@ -1,77 +1,139 @@
+/* ===== Hero (ink, start-aligned) ===== */
 .locationHero {
     position: relative;
-    padding: calc(var(--header-height) + var(--space-12)) 0 var(--space-16);
-    background: linear-gradient(160deg, #042f2e 0%, #0f766e 60%, #0d9488 100%);
+    padding-block: calc(var(--header-height) + clamp(48px, 8vw, 104px)) clamp(56px, 8vw, 104px);
+    background: var(--color-ink);
+    border-bottom: 1px solid var(--color-ink-line);
     overflow: hidden;
-    text-align: center;
+    isolation: isolate;
 }
 
 .heroBg {
     position: absolute;
     inset: 0;
+    z-index: -1;
     background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 30%, #000 25%, transparent 80%);
+    mask-image: radial-gradient(ellipse 70% 80% at 80% 30%, #000 25%, transparent 80%);
+}
+
+.heroGlow {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -20%;
+    inset-inline-end: -10%;
+    width: min(640px, 90vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, transparent 65%);
+    filter: blur(40px);
+    pointer-events: none;
+}
+
+.heroGlow::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 120%;
+    inset-inline-end: 110%;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, transparent 65%);
 }
 
 .heroContent {
     position: relative;
-    max-width: 700px;
-    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: start;
 }
 
 .flag {
-    font-size: 4rem;
-    display: block;
-    margin-bottom: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(204, 251, 241, 0.18);
+    font-size: 1.9rem;
+    line-height: 1;
+    margin-bottom: var(--space-6);
 }
 
 .heroContent h1 {
     color: #fff;
-    font-size: var(--text-4xl);
-    margin-bottom: var(--space-4);
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+    margin-bottom: var(--space-6);
+}
+
+[dir='rtl'] .heroContent h1 {
+    letter-spacing: 0;
+    line-height: 1.3;
 }
 
 .heroDesc {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: var(--text-lg);
+    color: var(--color-text-on-dark-muted);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
     line-height: 1.7;
+    max-width: 60ch;
     margin-bottom: var(--space-8);
 }
 
+/* ===== Highlights: check rows with hairlines ===== */
 .highlightsGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-4);
-    max-width: 800px;
-    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    border-top: var(--hairline);
+    counter-reset: highlight;
 }
 
 .highlightCard {
+    counter-increment: highlight;
     display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-5) var(--space-6);
-    background: #fff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    font-size: var(--text-sm);
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding-block: clamp(18px, 2.2vw, 24px);
+    padding-inline: 4px;
+    border-bottom: var(--hairline);
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
     font-weight: 500;
-    transition: all var(--transition-fast);
+    line-height: 1.55;
+    color: var(--color-text);
+    transition: background-color var(--transition-fast), padding var(--transition-base);
+}
+
+.highlightCard::after {
+    content: counter(highlight, decimal-leading-zero) / "";
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+    line-height: 1.9;
 }
 
 .highlightCard:hover {
-    border-color: var(--color-primary-light);
-    box-shadow: var(--shadow-md);
+    background: var(--color-primary-50);
+    padding-inline: 14px;
 }
 
 .highlightCheck {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: var(--radius-full);
     background: var(--color-primary-100);
     color: var(--color-primary-dark);
@@ -80,13 +142,31 @@
     flex-shrink: 0;
 }
 
-.locationCta {
-    padding: var(--space-20) 0;
-    background: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #0d9488 100%);
+.highlightText {
+    min-width: 0;
 }
 
-@media (max-width: 640px) {
-    .heroContent h1 {
-        font-size: var(--text-2xl);
+/* ===== CTA ===== */
+.locationCta {
+    padding-block: var(--section-pad);
+}
+
+.ctaGlow {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -60%;
+    inset-inline-end: -15%;
+    width: min(640px, 110%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, transparent 62%);
+    filter: blur(30px);
+    pointer-events: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 639px) {
+    .heroContent > :global(.btn) {
+        width: 100%;
     }
 }

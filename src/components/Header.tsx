@@ -11,6 +11,7 @@ import {
     IconGlobe, IconBox, IconSparkles, IconFileCheck, IconShoppingCart,
     IconHardHat, IconKey
 } from './Icons';
+import ScrollProgress from './ScrollProgress';
 import styles from './Header.module.css';
 
 export default function Header() {
@@ -29,6 +30,26 @@ export default function Header() {
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setActiveDropdown(null);
+                setMobileOpen(false);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, []);
+
+    useEffect(() => {
+        document.body.style.overflow = mobileOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [mobileOpen]);
+
+    const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActiveDropdown(null);
+    };
 
     const handleMouseEnter = (key: string) => {
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -67,36 +88,37 @@ export default function Header() {
     ];
 
     return (
-        <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
+        <header className={`${styles.header} ${isScrolled || mobileOpen ? styles.scrolled : ''}`}>
             <div className={`container ${styles.headerInner}`}>
                 {/* Logo */}
-                <Link href="/" className={styles.logo}>
+                <Link href="/" className={styles.logo} aria-label="FusionEco home">
                     <span className={styles.logoIcon}><IconHexagon size={22} /></span>
                     <span className={styles.logoText}>Fusion<span className={styles.logoAccent}>Eco</span></span>
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className={styles.nav} id="main-nav">
+                <nav className={styles.nav} id="main-nav" aria-label="Main">
                     {/* Solutions Mega-Dropdown */}
                     <div
                         className={styles.navItem}
                         onMouseEnter={() => handleMouseEnter('solutions')}
                         onMouseLeave={handleMouseLeave}
+                        onBlur={handleBlur}
                     >
-                        <button className={`${styles.navLink} ${activeDropdown === 'solutions' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'solutions'}>
+                        <button className={`${styles.navLink} ${activeDropdown === 'solutions' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'solutions'} aria-haspopup="true" aria-controls="solutions-menu" onClick={() => setActiveDropdown(activeDropdown === 'solutions' ? null : 'solutions')}>
                             {t('solutions')}
                             <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'solutions' ? styles.chevronOpen : ''}`} />
                         </button>
-                        <div className={`${styles.megaDropdown} ${styles.solutionsDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
+                        <div id="solutions-menu" className={`${styles.megaDropdown} ${styles.solutionsDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
                                 <span className={styles.megaLabel}>Platform</span>
-                                <Link href="/solutions/cafm-software" className={styles.megaViewAll}>
+                                <Link href="/solutions/cafm-software" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
                                     View all →
                                 </Link>
                             </div>
                             <div className={`${styles.megaGrid} ${styles.megaGridTwoCol}`}>
                                 {solutionLinks.map((link) => (
-                                    <Link key={link.href} href={link.href} className={styles.megaLink}>
+                                    <Link key={link.href} href={link.href} className={styles.megaLink} onClick={() => setActiveDropdown(null)}>
                                         <span className={styles.megaLinkIcon}>{link.icon}</span>
                                         <div className={styles.megaLinkContent}>
                                             <span className={styles.megaLinkTitle}>{link.label}</span>
@@ -113,18 +135,19 @@ export default function Header() {
                         className={styles.navItem}
                         onMouseEnter={() => handleMouseEnter('industries')}
                         onMouseLeave={handleMouseLeave}
+                        onBlur={handleBlur}
                     >
-                        <button className={`${styles.navLink} ${activeDropdown === 'industries' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'industries'}>
+                        <button className={`${styles.navLink} ${activeDropdown === 'industries' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'industries'} aria-haspopup="true" aria-controls="industries-menu" onClick={() => setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')}>
                             {t('industries')}
                             <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'industries' ? styles.chevronOpen : ''}`} />
                         </button>
-                        <div className={`${styles.megaDropdown} ${styles.industriesDropdown} ${activeDropdown === 'industries' ? styles.megaDropdownVisible : ''}`}>
+                        <div id="industries-menu" className={`${styles.megaDropdown} ${styles.industriesDropdown} ${activeDropdown === 'industries' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
                                 <span className={styles.megaLabel}>Industries</span>
                             </div>
                             <div className={styles.industryGrid}>
                                 {industryLinks.map((link) => (
-                                    <Link key={link.href} href={link.href} className={styles.industryLink}>
+                                    <Link key={link.href} href={link.href} className={styles.industryLink} onClick={() => setActiveDropdown(null)}>
                                         <span className={styles.industryIcon}>{link.icon}</span>
                                         <span className={styles.industryLinkText}>{link.label}</span>
                                     </Link>
@@ -133,19 +156,19 @@ export default function Header() {
                         </div>
                     </div>
 
-                    <Link href="/pricing" className={`${styles.navLink} ${pathname === '/pricing' ? styles.active : ''}`}>
+                    <Link href="/pricing" className={`${styles.navLink} ${pathname === '/pricing' ? styles.active : ''}`} aria-current={pathname === '/pricing' ? 'page' : undefined}>
                         {t('pricing')}
                     </Link>
 
-                    <Link href="/blog" className={`${styles.navLink} ${pathname?.startsWith('/blog') ? styles.active : ''}`}>
+                    <Link href="/blog" className={`${styles.navLink} ${pathname?.startsWith('/blog') ? styles.active : ''}`} aria-current={pathname?.startsWith('/blog') ? 'page' : undefined}>
                         Blog
                     </Link>
 
-                    <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.active : ''}`}>
+                    <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.active : ''}`} aria-current={pathname === '/about' ? 'page' : undefined}>
                         {t('about')}
                     </Link>
 
-                    <Link href="/contact" className={`${styles.navLink} ${pathname === '/contact' ? styles.active : ''}`}>
+                    <Link href="/contact" className={`${styles.navLink} ${pathname === '/contact' ? styles.active : ''}`} aria-current={pathname === '/contact' ? 'page' : undefined}>
                         {t('contact')}
                     </Link>
                 </nav>
@@ -163,7 +186,9 @@ export default function Header() {
                     <button
                         className={`${styles.hamburger} ${mobileOpen ? styles.hamburgerOpen : ''}`}
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        aria-label="Toggle menu"
+                        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-menu"
                         id="mobile-menu-toggle"
                     >
                         <span className={styles.hamburgerLine} />
@@ -174,8 +199,8 @@ export default function Header() {
             </div>
 
             {/* Mobile Menu */}
-            <div className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`} id="mobile-menu">
-                <nav className={styles.mobileNav}>
+            <div className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`} id="mobile-menu" aria-hidden={!mobileOpen} inert={!mobileOpen}>
+                <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
                     <div className={styles.mobileSection}>
                         <p className={styles.mobileSectionTitle}>{t('solutions')}</p>
                         {solutionLinks.map((link) => (
@@ -195,16 +220,21 @@ export default function Header() {
                         ))}
                     </div>
                     <div className={styles.mobileDivider} />
-                    <Link href="/pricing" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>💰 {t('pricing')}</Link>
-                    <Link href="/blog" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>📝 Blog</Link>
-                    <Link href="/about" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>ℹ️ {t('about')}</Link>
-                    <Link href="/contact" className={styles.mobileLink} onClick={() => setMobileOpen(false)}>📧 {t('contact')}</Link>
+                    <Link href="/pricing" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('pricing')}</Link>
+                    <Link href="/blog" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>Blog</Link>
+                    <Link href="/about" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('about')}</Link>
+                    <Link href="/contact" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('contact')}</Link>
+                    <Link href={pathname || '/'} locale={switchLocale} className={styles.mobileLangLink} onClick={() => setMobileOpen(false)}>
+                        <IconGlobe size={16} />
+                        {locale === 'en' ? 'عربي' : 'English'}
+                    </Link>
                     <div className={styles.mobileDivider} />
                     <Link href="/book-demo" className={styles.mobileDemoBtn} onClick={() => setMobileOpen(false)}>
                         {t('bookDemo')}
                     </Link>
                 </nav>
             </div>
+            <ScrollProgress />
         </header>
     );
 }

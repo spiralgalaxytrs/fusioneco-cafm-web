@@ -30,8 +30,9 @@ function PricingClient() {
     return (
         <div className={styles.pricingPage}>
             <section className={styles.pricingHero}>
-                <div className={styles.heroBg} />
-                <div className={`container ${styles.heroContent}`}>
+                <div className={styles.heroBg} aria-hidden="true" />
+                <div className={styles.heroGlow} aria-hidden="true" />
+                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
                     <h1>{t('title')}</h1>
                     <p className={styles.heroSubtitle}>{t('subtitle')}</p>
                 </div>
@@ -39,7 +40,7 @@ function PricingClient() {
 
             <section className={styles.pricingCards}>
                 <div className="container">
-                    <div className={styles.plansGrid}>
+                    <div className={styles.plansGrid} data-anim-stagger="rise">
                         {plans.map((plan, i) => (
                             <div
                                 key={i}
@@ -47,6 +48,7 @@ function PricingClient() {
                             >
                                 {i === 1 && <div className={styles.popularBadge}>{t('popular')}</div>}
                                 <div className={styles.planHeader}>
+                                    <span className={styles.planIndex} aria-hidden="true">0{i + 1}</span>
                                     <h3 className={styles.planName}>{plan.name}</h3>
                                     <div className={styles.planPrice}>{plan.price}</div>
                                     <p className={styles.planDesc}>{plan.desc}</p>
@@ -54,14 +56,16 @@ function PricingClient() {
                                 <ul className={styles.featuresList}>
                                     {plan.features.map((feature: string, fi: number) => (
                                         <li key={fi}>
-                                            <span className={styles.featureCheck}>✓</span>
-                                            {feature}
+                                            <span className={styles.featureCheck} aria-hidden="true">✓</span>
+                                            <span className={styles.featureText}>{feature}</span>
                                         </li>
                                     ))}
                                 </ul>
-                                <Link href="/book-demo" className={`btn ${i === 1 ? 'btn-accent' : 'btn-primary'} btn-lg w-full`}>
-                                    {t('cta')}
-                                </Link>
+                                <div className={styles.planFoot}>
+                                    <Link href="/book-demo" className={`btn ${i === 1 ? 'btn-accent' : 'btn-primary'} btn-lg w-full ${styles.planCta}`}>
+                                        {t('cta')}
+                                    </Link>
+                                </div>
                             </div>
                         ))}
                     </div>

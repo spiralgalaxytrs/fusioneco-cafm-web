@@ -6,6 +6,8 @@ import { getIndustryBySlug, getAllIndustrySlugs } from '@/data/industries';
 import { getIndustryKeywords } from '@/data/seo-keywords';
 import { getIcon } from '@/utils/iconMap';
 import { IconX, IconCheckCircle } from '@/components/Icons';
+import { IndustryScene, StatGauge, TransformDiagram, ModuleIcon } from '@/components/visuals/IndustryVisuals';
+import SplitWords from '@/components/SplitWords';
 import styles from './page.module.css';
 
 export function generateStaticParams() {
@@ -47,29 +49,38 @@ export default async function IndustryPage({ params }: Props) {
 
             {/* Hero */}
             <section className={styles.industryHero}>
-                <div className={styles.heroBg} />
-                <div className={`container ${styles.heroContent}`}>
-                    <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-                        <Link href="/">Home</Link><span>/</span>
-                        <span>Industries</span><span>/</span>
-                        <span>{industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}</span>
-                    </nav>
-                    <span className={styles.heroIcon}>{getIcon(industry.icon, 48, '#fff')}</span>
-                    <h1>{industry.h1}</h1>
-                    <p className={styles.heroDesc}>{industry.description}</p>
-                    <Link href="/book-demo" className="btn btn-accent btn-lg">
-                        Get a Demo for {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}
-                    </Link>
+                <div className={styles.heroBg} aria-hidden="true" />
+                <div className={styles.heroGlow} aria-hidden="true" />
+                <div className={`container ${styles.heroLayout}`}>
+                    <div className={styles.heroContent} data-anim-hero data-hero-intro>
+                        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+                            <Link href="/">Home</Link><span className={styles.crumbSep} aria-hidden="true">/</span>
+                            <span>Industries</span><span className={styles.crumbSep} aria-hidden="true">/</span>
+                            <span className={styles.crumbCurrent} aria-current="page">{industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}</span>
+                        </nav>
+                        <span className={styles.heroIcon} aria-hidden="true">{getIcon(industry.icon, 28, '#fff')}</span>
+                        <h1>{industry.h1}</h1>
+                        <p className={styles.heroDesc}>{industry.description}</p>
+                        <div className={styles.heroCtas}>
+                            <Link href="/book-demo" className="btn btn-accent btn-lg">
+                                Get a Demo for {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}
+                            </Link>
+                        </div>
+                    </div>
+                    <div className={styles.heroVisual}>
+                        <IndustryScene industry={industry} />
+                    </div>
                 </div>
             </section>
 
             {/* Stats */}
-            <section className={styles.statsSection}>
+            <section className={styles.statsSection} data-play-on-view>
                 <div className="container">
-                    <div className={styles.statsGrid}>
+                    <div className={styles.statsStrip} data-anim-stagger="pop">
                         {industry.stats.map((stat, i) => (
-                            <div key={i} className={styles.statCard}>
-                                <div className={styles.statValue}>{stat.value}</div>
+                            <div key={i} className={styles.statCell}>
+                                <StatGauge value={stat.value} />
+                                <div className={styles.statValue} data-count>{stat.value}</div>
                                 <div className={styles.statLabel}>{stat.label}</div>
                             </div>
                         ))}
@@ -80,24 +91,29 @@ export default async function IndustryPage({ params }: Props) {
             {/* Pain Points & Solutions */}
             <section className="section">
                 <div className="container">
-                    <h2 className="section-title">Challenges We Solve</h2>
-                    <div className={styles.comparisonGrid}>
+                    <div className="section-head">
+                        <h2 className="section-title" data-anim="words"><SplitWords text="Challenges We Solve" /></h2>
+                    </div>
+                    <div className={styles.diagram} data-anim="scale" data-play-on-view>
+                        <TransformDiagram />
+                    </div>
+                    <div className={styles.comparisonGrid} data-anim-stagger="alt">
                         <div className={styles.painCol}>
-                            <h3 className={styles.colTitle}><IconX size={14} color="#ef4444" /> Industry Pain Points</h3>
-                            <ul>
+                            <h3 className={styles.colTitle}><span className={styles.colIcon} aria-hidden="true"><IconX size={14} color="#ef4444" /></span> Industry Pain Points</h3>
+                            <ul className={styles.rowList}>
                                 {industry.painPoints.map((p, i) => (
                                     <li key={i} className={styles.painItem}>
-                                        <span className={styles.xMark}>✕</span>{p}
+                                        <span className={styles.xMark} aria-hidden="true">✕</span>{p}
                                     </li>
                                 ))}
                             </ul>
                         </div>
                         <div className={styles.solutionCol}>
-                            <h3 className={styles.colTitle}><IconCheckCircle size={14} color="#10b981" /> How FusionEco Solves It</h3>
-                            <ul>
+                            <h3 className={styles.colTitle}><span className={styles.colIcon} aria-hidden="true"><IconCheckCircle size={14} color="#10b981" /></span> How FusionEco Solves It</h3>
+                            <ul className={styles.rowList}>
                                 {industry.solutions.map((s, i) => (
                                     <li key={i} className={styles.solutionItem}>
-                                        <span className={styles.checkMark}>✓</span>{s}
+                                        <span className={styles.checkMark} aria-hidden="true">✓</span>{s}
                                     </li>
                                 ))}
                             </ul>
@@ -109,11 +125,14 @@ export default async function IndustryPage({ params }: Props) {
             {/* Modules */}
             <section className="section section-light">
                 <div className="container">
-                    <h2 className="section-title">Modules for {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}</h2>
-                    <div className={styles.modulesGrid}>
+                    <div className="section-head">
+                        <h2 className="section-title" data-anim="words"><SplitWords text={`Modules for ${industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}`} /></h2>
+                    </div>
+                    <div className={styles.modulesGrid} data-anim-stagger="pop">
                         {industry.modules.map((mod, i) => (
-                            <div key={i} className={styles.moduleChip}>
-                                {mod}
+                            <div key={i} className={`ui-card ${styles.moduleTile}`}>
+                                <ModuleIcon name={mod} />
+                                <span className={styles.moduleName}>{mod}</span>
                             </div>
                         ))}
                     </div>
@@ -122,14 +141,21 @@ export default async function IndustryPage({ params }: Props) {
 
             {/* CTA */}
             <section className={styles.industryCta}>
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <h2 style={{ color: '#fff', marginBottom: '1rem' }}>
-                        Ready to Transform Your {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')} Operations?
-                    </h2>
-                    <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '2rem', maxWidth: 500, marginInline: 'auto' }}>
-                        Book a personalized demo and see FusionEco in action for your industry.
-                    </p>
-                    <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
+                <div className="container">
+                    <div className="cta-band" data-anim="panel">
+                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
+                        <div className="cta-band__copy">
+                            <h2>
+                                Ready to Transform Your {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')} Operations?
+                            </h2>
+                            <p>
+                                Book a personalized demo and see FusionEco in action for your industry.
+                            </p>
+                        </div>
+                        <div className="cta-band__actions">
+                            <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
+                        </div>
+                    </div>
                 </div>
             </section>
         </>

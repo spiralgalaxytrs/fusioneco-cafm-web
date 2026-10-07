@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { useScrollReveal, useCountUp } from '@/hooks/useAnimations';
+import React from 'react';
 import { Link } from '@/i18n/routing';
 import { getIcon } from '@/utils/iconMap';
 import {
     IconChevronDown, IconAlertCircle, IconCheckCircle, IconArrowRight
 } from '@/components/Icons';
+import SplitWords from '@/components/SplitWords';
 import styles from './DynamicPageLayout.module.css';
 
 export interface DynamicPageProps {
@@ -60,30 +60,27 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
         relatedTitle = "Explore More", relatedLinks
     } = props;
 
-    // Animation Hooks
-    const splitReveal = useScrollReveal({ threshold: 0.1 });
-    const statsReveal = useScrollReveal({ threshold: 0.2 });
-    const featuresReveal = useScrollReveal({ threshold: 0.1 });
-    const stepsReveal = useScrollReveal({ threshold: 0.1 });
-
     return (
-        <main className={styles.main}>
+        <div className={styles.main}>
             {/* 1. Hero Section */}
             <section className={styles.heroSection}>
-                <div className={styles.heroBg} />
-                <div className={styles.heroGlow} style={{ background: gradient }} />
+                <div className={styles.heroBg} aria-hidden="true" />
+                <div className={styles.heroGlow} style={{ background: gradient }} aria-hidden="true" data-parallax="0.2" />
+                <div className={styles.heroGlowTeal} aria-hidden="true" />
 
-                <div className={`container ${styles.heroContent}`}>
+                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
                     <nav className={styles.breadcrumb} aria-label="Breadcrumb">
                         {breadcrumbs.map((crumb, idx) => (
                             <React.Fragment key={idx}>
-                                {crumb.href ? <Link href={crumb.href}>{crumb.label}</Link> : <span>{crumb.label}</span>}
-                                {idx < breadcrumbs.length - 1 && <span className={styles.breadcrumbDivider}>/</span>}
+                                {crumb.href
+                                    ? <Link href={crumb.href} aria-current={idx === breadcrumbs.length - 1 ? 'page' : undefined}>{crumb.label}</Link>
+                                    : <span className={idx === breadcrumbs.length - 1 ? styles.breadcrumbCurrent : undefined} aria-current={idx === breadcrumbs.length - 1 ? 'page' : undefined}>{crumb.label}</span>}
+                                {idx < breadcrumbs.length - 1 && <span className={styles.breadcrumbDivider} aria-hidden="true">/</span>}
                             </React.Fragment>
                         ))}
                     </nav>
 
-                    <div className={styles.heroIconWrapper} style={{ background: gradient }}>
+                    <div className={styles.heroIconWrapper} style={{ background: gradient }} aria-hidden="true">
                         {getIcon(icon, 32, '#fff')}
                     </div>
 
@@ -91,7 +88,7 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
                     <p className={styles.heroDesc}>{description}</p>
 
                     <div className={styles.heroActions}>
-                        <Link href="/book-demo" className={styles.heroBtnPrimary}>
+                        <Link href="/book-demo" className="btn btn-accent btn-lg">
                             Book a Live Demo
                         </Link>
                     </div>
@@ -100,12 +97,12 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 2. Stats / ROI Bar (Optional) */}
             {stats && stats.length > 0 && (
-                <section className={styles.statsSection} ref={statsReveal.ref}>
+                <section className={styles.statsSection}>
                     <div className="container">
-                        <div className={`${styles.statsGrid} ${statsReveal.isVisible ? styles.revealed : ''}`}>
+                        <div className={styles.statsGrid} data-anim-stagger="pop">
                             {stats.map((stat, i) => (
-                                <div key={i} className={styles.statCard} style={{ animationDelay: `${i * 0.1}s` }}>
-                                    <h3 className={styles.statValue}>{stat.value}</h3>
+                                <div key={i} className={styles.statCard}>
+                                    <h3 className={styles.statValue} data-count>{stat.value}</h3>
                                     <p className={styles.statLabel}>{stat.label}</p>
                                 </div>
                             ))}
@@ -116,21 +113,21 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 3. The Problem vs The Solution (Optional) */}
             {(problems || solutions) && (
-                <section className={`section ${styles.splitSection}`} ref={splitReveal.ref}>
+                <section className={`section ${styles.splitSection}`}>
                     <div className="container">
-                        <div className={`${styles.splitGrid} ${splitReveal.isVisible ? styles.revealed : ''}`}>
+                        <div className={styles.splitGrid} data-anim-stagger="alt">
 
                             {/* Problems Side */}
                             {problems && problems.length > 0 && (
                                 <div className={styles.problemSide}>
                                     <div className={styles.splitHeader}>
-                                        <div className={styles.splitIconBad}><IconAlertCircle size={24} /></div>
+                                        <div className={styles.splitIconBad} aria-hidden="true"><IconAlertCircle size={22} /></div>
                                         <h2>{problemTitle}</h2>
                                     </div>
                                     <ul className={styles.splitList}>
                                         {problems.map((p, i) => (
                                             <li key={i}>
-                                                <span className={styles.listBulletBad}></span>
+                                                <span className={styles.listBulletBad} aria-hidden="true"></span>
                                                 {p}
                                             </li>
                                         ))}
@@ -142,13 +139,13 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
                             {solutions && solutions.length > 0 && (
                                 <div className={styles.solutionSide}>
                                     <div className={styles.splitHeader}>
-                                        <div className={styles.splitIconGood}><IconCheckCircle size={24} /></div>
+                                        <div className={styles.splitIconGood} aria-hidden="true"><IconCheckCircle size={22} /></div>
                                         <h2>{solutionTitle}</h2>
                                     </div>
                                     <ul className={styles.splitList}>
                                         {solutions.map((s, i) => (
                                             <li key={i}>
-                                                <span className={styles.listBulletGood}></span>
+                                                <span className={styles.listBulletGood} aria-hidden="true"></span>
                                                 {s}
                                             </li>
                                         ))}
@@ -163,20 +160,20 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 4. Core Features (Optional) */}
             {features && features.length > 0 && (
-                <section className={`section section-light ${styles.featuresSection}`} ref={featuresReveal.ref}>
+                <section className="section section-light">
                     <div className="container">
-                        <div className={styles.sectionHeaderCentered}>
-                            <h2 className="section-title">{featuresTitle}</h2>
-                            {featuresSubtitle && <p className="section-subtitle">{featuresSubtitle}</p>}
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="words"><SplitWords text={featuresTitle} /></h2>
+                            {featuresSubtitle && <p className="section-subtitle" data-anim="fade-up">{featuresSubtitle}</p>}
                         </div>
-                        <div className={`${styles.featuresGrid} ${featuresReveal.isVisible ? styles.revealed : ''}`}>
+                        <div className={features.length >= 5 ? 'bento' : styles.cardGrid} data-anim-stagger="tilt">
                             {features.map((feature, i) => (
-                                <div key={i} className={styles.featureCard} style={{ animationDelay: `${i * 0.05}s` }}>
-                                    <div className={styles.featureIconContainer}>
-                                        {getIcon(feature.icon, 24, 'var(--color-primary)')}
+                                <div key={i} className={`ui-card ${styles.featureCard}`}>
+                                    <div className="icon-tile" aria-hidden="true">
+                                        {getIcon(feature.icon, 22, 'var(--color-primary)')}
                                     </div>
-                                    <h3 className={styles.featureTitle}>{feature.title}</h3>
-                                    <p className={styles.featureDesc}>{feature.desc}</p>
+                                    <h3>{feature.title}</h3>
+                                    <p>{feature.desc}</p>
                                 </div>
                             ))}
                         </div>
@@ -186,20 +183,26 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 5. How It Works (Optional) */}
             {howItWorks && howItWorks.length > 0 && (
-                <section className={`section ${styles.stepsSection}`} ref={stepsReveal.ref}>
+                <section className="section">
                     <div className="container">
-                        <div className={styles.sectionHeaderCentered}>
-                            <h2 className="section-title">{howItWorksTitle}</h2>
-                        </div>
-                        <div className={`${styles.stepsGrid} ${stepsReveal.isVisible ? styles.revealed : ''}`}>
-                            {howItWorks.map((step, i) => (
-                                <div key={i} className={styles.stepCard} style={{ animationDelay: `${i * 0.05}s` }}>
-                                    <div className={styles.stepNumber}>{step.step}</div>
-                                    <h3 className={styles.stepTitle}>{step.title}</h3>
-                                    <p className={styles.stepDesc}>{step.desc}</p>
-                                    {i !== howItWorks.length - 1 && <div className={styles.stepConnector} />}
+                        <div className="split-layout">
+                            <div className="split-aside">
+                                <div className="section-head">
+                                    <h2 className="section-title" data-anim="words"><SplitWords text={howItWorksTitle} /></h2>
                                 </div>
-                            ))}
+                            </div>
+                            <ol className={`split-main ${styles.stepsList}`} data-anim-stagger="rise">
+                                {howItWorks.map((step, i) => (
+                                    <li key={i} className={styles.stepRow}>
+                                        <div className={styles.stepNumber}>{step.step}</div>
+                                        <div className={styles.stepBody}>
+                                            <h3 className={styles.stepTitle}>{step.title}</h3>
+                                            <p className={styles.stepDesc}>{step.desc}</p>
+                                        </div>
+                                        {i !== howItWorks.length - 1 && <div className={styles.stepConnector} aria-hidden="true" data-anim="draw" data-anim-delay="0.3" />}
+                                    </li>
+                                ))}
+                            </ol>
                         </div>
                     </div>
                 </section>
@@ -207,12 +210,12 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* Modules / Chips (Optional) */}
             {chips && chips.length > 0 && (
-                <section className={`section section-light ${styles.chipsSection}`}>
+                <section className="section section-light">
                     <div className="container">
-                        <div className={styles.sectionHeaderCentered}>
-                            <h2 className="section-title">{chipsTitle}</h2>
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="fade-up">{chipsTitle}</h2>
                         </div>
-                        <div className={styles.chipsWrapper}>
+                        <div className={styles.chipsWrapper} data-anim-stagger="pop">
                             {chips.map((chip, i) => (
                                 <div key={i} className={styles.chip}>
                                     {chip}
@@ -225,23 +228,27 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 6. FAQs (Optional) */}
             {faqs && faqs.length > 0 && (
-                <section className={`section section-light ${styles.faqSection}`}>
+                <section className="section section-light">
                     <div className="container">
-                        <div className={styles.sectionHeaderCentered}>
-                            <h2 className="section-title">{faqsTitle}</h2>
-                        </div>
-                        <div className={styles.faqWrapper}>
-                            {faqs.map((faq, i) => (
-                                <details key={i} className={styles.faqItem}>
-                                    <summary className={styles.faqQuestion}>
-                                        <h3>{faq.q}</h3>
-                                        <IconChevronDown size={18} className={styles.faqChevron} />
-                                    </summary>
-                                    <div className={styles.faqAnswer}>
-                                        <p>{faq.a}</p>
-                                    </div>
-                                </details>
-                            ))}
+                        <div className="split-layout">
+                            <div className="split-aside">
+                                <div className="section-head">
+                                    <h2 className="section-title" data-anim="words"><SplitWords text={faqsTitle} /></h2>
+                                </div>
+                            </div>
+                            <div className={`split-main ${styles.faqWrapper}`} data-anim-stagger="list">
+                                {faqs.map((faq, i) => (
+                                    <details key={i} className={styles.faqItem}>
+                                        <summary className={styles.faqQuestion}>
+                                            <h3>{faq.q}</h3>
+                                            <span className={styles.faqChevron} aria-hidden="true"><IconChevronDown size={14} /></span>
+                                        </summary>
+                                        <div className={styles.faqAnswer}>
+                                            <p>{faq.a}</p>
+                                        </div>
+                                    </details>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -249,22 +256,20 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 7. Related Solutions/Industries (Optional) */}
             {relatedLinks && relatedLinks.length > 0 && (
-                <section className={`section ${styles.relatedSection}`}>
+                <section className="section">
                     <div className="container">
-                        <div className={styles.sectionHeaderCentered}>
-                            <h2 className="section-title">{relatedTitle}</h2>
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="words"><SplitWords text={relatedTitle} /></h2>
                         </div>
-                        <div className={styles.relatedGrid}>
+                        <div className={styles.cardGrid} data-anim-stagger="pop">
                             {relatedLinks.map((rel, i) => (
-                                <Link key={i} href={rel.href} className={styles.relatedCard}>
-                                    <div className={styles.relatedIcon} style={{ background: rel.gradient }}>
+                                <Link key={i} href={rel.href} className={`ui-card ${styles.relatedCard}`}>
+                                    <div className={`icon-tile ${styles.relatedIcon}`} style={{ background: rel.gradient }} aria-hidden="true">
                                         {getIcon(rel.icon, 20, '#fff')}
                                     </div>
-                                    <div className={styles.relatedContent}>
-                                        <h3>{rel.title}</h3>
-                                        <p>{rel.desc}</p>
-                                    </div>
-                                    <IconArrowRight size={20} className={styles.relatedArrow} />
+                                    <h3>{rel.title}</h3>
+                                    <p>{rel.desc}</p>
+                                    <span className={styles.relatedArrow} aria-hidden="true"><IconArrowRight size={16} /></span>
                                 </Link>
                             ))}
                         </div>
@@ -274,18 +279,24 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
 
             {/* 8. Universal CTA */}
             <section className={styles.ctaSection}>
-                <div className={styles.ctaBg}></div>
-                <div className={`container ${styles.ctaContainer}`}>
-                    <h2 className={styles.ctaTitle}>Ready to modernize your operations?</h2>
-                    <p className={styles.ctaSubtitle}>
-                        Join the leading enterprises in the Middle East transforming their facilities with FusionEco.
-                    </p>
-                    <Link href="/book-demo" className={styles.ctaButton}>
-                        Book Your Free Demo
-                        <IconArrowRight size={18} />
-                    </Link>
+                <div className="container">
+                    <div className="cta-band" data-anim="panel">
+                        <div className={styles.ctaBg} aria-hidden="true" data-parallax-x></div>
+                        <div className="cta-band__copy">
+                            <h2 data-anim="words"><SplitWords text="Ready to modernize your operations?" /></h2>
+                            <p>
+                                Join the leading enterprises in the Middle East transforming their facilities with FusionEco.
+                            </p>
+                        </div>
+                        <div className="cta-band__actions">
+                            <Link href="/book-demo" className="btn btn-accent btn-lg">
+                                Book Your Free Demo
+                                <span className={styles.ctaArrow} aria-hidden="true"><IconArrowRight size={18} /></span>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </section>
-        </main>
+        </div>
     );
 }

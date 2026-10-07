@@ -63,25 +63,25 @@ export default function LeadChat() {
     return (
         <div className={styles.chatContainer}>
             {isOpen && (
-                <div className={styles.chatWindow}>
+                <div className={styles.chatWindow} role="dialog" aria-label="FusionEco chat">
                     {/* Header */}
                     <div className={styles.chatHeader}>
                         <div className={styles.chatHeaderInfo}>
                             <div className={styles.chatAvatarGroup}>
-                                <div className={styles.chatAvatar}>
+                                <div className={styles.chatAvatar} aria-hidden="true">
                                     <IconMessageCircle size={16} color="#fff" />
                                 </div>
-                                <div className={styles.chatAvatarStatus} />
+                                <div className={styles.chatAvatarStatus} aria-hidden="true" />
                             </div>
                             <div>
                                 <div className={styles.chatName}>FusionEco</div>
                                 <div className={styles.chatStatus}>
-                                    <span className={styles.statusDot} />
+                                    <span className={styles.statusDot} aria-hidden="true" />
                                     Online now
                                 </div>
                             </div>
                         </div>
-                        <button className={styles.closeBtn} onClick={() => setIsOpen(false)} aria-label="Close chat">
+                        <button type="button" className={styles.closeBtn} onClick={() => setIsOpen(false)} aria-label="Close chat">
                             <IconX size={18} />
                         </button>
                     </div>
@@ -96,17 +96,18 @@ export default function LeadChat() {
                             <div className={styles.requirementGrid}>
                                 {REQUIREMENT_OPTIONS.map((opt) => (
                                     <button
+                                        type="button"
                                         key={opt.label}
                                         className={styles.requirementBtn}
                                         onClick={() => handleRequirementSelect(opt.label)}
                                     >
-                                        <span className={styles.requirementIcon}>{opt.icon}</span>
+                                        <span className={styles.requirementIcon} aria-hidden="true">{opt.icon}</span>
                                         <span className={styles.requirementLabel}>{opt.label}</span>
                                     </button>
                                 ))}
                             </div>
                             <div className={styles.welcomeFooter}>
-                                <span className={styles.replyDot} />
+                                <span className={styles.replyDot} aria-hidden="true" />
                                 We typically respond in a few minutes
                             </div>
                         </div>
@@ -116,7 +117,7 @@ export default function LeadChat() {
                     {step === 'contact' && (
                         <div className={styles.contactScreen}>
                             <div className={styles.contactHeader}>
-                                <button className={styles.backBtn} onClick={handleBack} aria-label="Go back">
+                                <button type="button" className={styles.backBtn} onClick={handleBack} aria-label="Go back">
                                     ← Back
                                 </button>
                                 <div className={styles.selectedBadge}>{selectedRequirement}</div>
@@ -135,6 +136,7 @@ export default function LeadChat() {
                                             onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                                             required
                                             autoFocus
+                                            aria-label="Your name"
                                             className={styles.formInput}
                                         />
                                     </div>
@@ -145,6 +147,7 @@ export default function LeadChat() {
                                             value={formData.email}
                                             onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                                             required
+                                            aria-label="Work email"
                                             className={styles.formInput}
                                         />
                                     </div>
@@ -154,6 +157,7 @@ export default function LeadChat() {
                                             placeholder="Phone / WhatsApp (optional)"
                                             value={formData.phone}
                                             onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+                                            aria-label="Phone / WhatsApp (optional)"
                                             className={styles.formInput}
                                         />
                                     </div>
@@ -174,7 +178,7 @@ export default function LeadChat() {
                     {step === 'thankyou' && (
                         <div className={styles.thankYouScreen}>
                             <div className={styles.thankYouContent}>
-                                <div className={styles.thankYouEmoji}>🎉</div>
+                                <div className={styles.thankYouEmoji} aria-hidden="true">🎉</div>
                                 <h3 className={styles.thankYouTitle}>You&apos;re all set!</h3>
                                 <p className={styles.thankYouSubtitle}>
                                     Our team will reach out within 24 hours with a personalized <strong>{selectedRequirement}</strong> demo.
@@ -202,10 +206,10 @@ export default function LeadChat() {
                     {showBubble && (
                         <div className={styles.chatBubble} onClick={handleOpen}>
                             <p>Need help choosing the right CAFM solution?</p>
-                            <button className={styles.bubbleCta}>Chat with us →</button>
+                            <button type="button" className={styles.bubbleCta}>Chat with us →</button>
                         </div>
                     )}
-                    <button className={styles.floatBtn} onClick={handleOpen} aria-label="Open chat" id="lead-chat-trigger">
+                    <button type="button" className={styles.floatBtn} onClick={handleOpen} aria-label="Open chat" id="lead-chat-trigger">
                         <IconMessageCircle size={24} color="#fff" />
                     </button>
                 </div>

@@ -5,7 +5,9 @@ import type { Metadata } from 'next';
 import { solutions, getSolutionBySlug, getAllSolutionSlugs } from '@/data/solutions';
 import { getSolutionKeywords } from '@/data/seo-keywords';
 import { getIcon } from '@/utils/iconMap';
-import { IconChevronDown } from '@/components/Icons';
+import { IconChevronDown, IconArrowRight } from '@/components/Icons';
+import { SolutionSchematic, StepGlyph } from '@/components/visuals/SolutionVisuals';
+import SplitWords from '@/components/SplitWords';
 import styles from './page.module.css';
 
 export function generateStaticParams() {
@@ -79,24 +81,30 @@ export default async function SolutionPage({ params }: Props) {
 
             {/* Hero */}
             <section className={styles.solutionHero}>
-                <div className={styles.heroBg} />
-                <div className={`container ${styles.heroContent}`}>
-                    <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-                        <Link href="/">Home</Link>
-                        <span>/</span>
-                        <span>Solutions</span>
-                        <span>/</span>
-                        <span>{solution.h1.split('—')[0].trim()}</span>
-                    </nav>
-                    <div className={styles.heroIcon} style={{ background: solution.gradient }}>
-                        {getIcon(solution.icon, 28, '#fff')}
+                <div className={styles.heroBg} aria-hidden="true" />
+                <div className={styles.heroGlow} aria-hidden="true" />
+                <div className={`container ${styles.heroLayout}`}>
+                    <div className={styles.heroContent} data-anim-hero data-hero-intro>
+                        <nav className={styles.breadcrumb} aria-label="Breadcrumb" data-pt>
+                            <Link href="/">Home</Link>
+                            <span className={styles.crumbSep} aria-hidden="true">/</span>
+                            <span>Solutions</span>
+                            <span className={styles.crumbSep} aria-hidden="true">/</span>
+                            <span className={styles.crumbCurrent} aria-current="page">{solution.h1.split('—')[0].trim()}</span>
+                        </nav>
+                        <div className={styles.heroIcon} style={{ background: solution.gradient }} aria-hidden="true" data-pt>
+                            {getIcon(solution.icon, 28, '#fff')}
+                        </div>
+                        <h1 data-pt>{solution.h1}</h1>
+                        <p className={styles.heroDesc} data-pt>{solution.description}</p>
+                        <div className={styles.heroCtas} data-pt>
+                            <Link href="/book-demo" className="btn btn-accent btn-lg">
+                                See It In Action — Book Demo
+                            </Link>
+                        </div>
                     </div>
-                    <h1>{solution.h1}</h1>
-                    <p className={styles.heroDesc}>{solution.description}</p>
-                    <div className={styles.heroCtas}>
-                        <Link href="/book-demo" className="btn btn-accent btn-lg">
-                            See It In Action — Book Demo
-                        </Link>
+                    <div className={styles.heroVisual} data-pt data-hero-visual>
+                        <SolutionSchematic solution={solution} />
                     </div>
                 </div>
             </section>
@@ -104,12 +112,14 @@ export default async function SolutionPage({ params }: Props) {
             {/* Features */}
             <section className="section" id="features">
                 <div className="container">
-                    <h2 className="section-title">Key Features</h2>
-                    <p className="section-subtitle">Everything you need for {solution.h1.split('—')[0].trim().toLowerCase()}.</p>
-                    <div className={styles.featuresGrid}>
+                    <div className="section-head">
+                        <h2 className="section-title" data-anim="words"><SplitWords text="Key Features" /></h2>
+                        <p className="section-subtitle">Everything you need for {solution.h1.split('—')[0].trim().toLowerCase()}.</p>
+                    </div>
+                    <div className={`bento ${styles.featuresGrid}`} data-anim-stagger="tilt">
                         {solution.features.map((feature, i) => (
-                            <div key={i} className={styles.featureCard}>
-                                <span className={styles.featureIcon}>{getIcon(feature.icon, 22, 'var(--color-primary)')}</span>
+                            <div key={i} className={`ui-card ${styles.featureCard}`}>
+                                <span className="icon-tile" aria-hidden="true">{getIcon(feature.icon, 22, 'var(--color-primary)')}</span>
                                 <h3>{feature.title}</h3>
                                 <p>{feature.desc}</p>
                             </div>
@@ -120,16 +130,25 @@ export default async function SolutionPage({ params }: Props) {
 
             {/* How It Works */}
             <section className="section section-light" id="how-it-works">
-                <div className="container">
-                    <h2 className="section-title">How It Works</h2>
-                    <p className="section-subtitle">Get started with FusionEco in four simple steps.</p>
-                    <div className={styles.stepsGrid}>
+                <div className="container split-layout">
+                    <div className="split-aside">
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="words"><SplitWords text="How It Works" /></h2>
+                            <p className="section-subtitle">Get started with FusionEco in four simple steps.</p>
+                        </div>
+                    </div>
+                    <div className={`split-main ${styles.steps}`} data-anim-stagger="rise">
                         {solution.howItWorks.map((step, i) => (
-                            <div key={i} className={styles.stepCard}>
-                                <div className={styles.stepNumber}>{step.step}</div>
-                                <h3>{step.title}</h3>
-                                <p>{step.desc}</p>
-                                {i < solution.howItWorks.length - 1 && <div className={styles.stepConnector} />}
+                            <div key={i} className={styles.step}>
+                                <div className={styles.stepMarker}>
+                                    <StepGlyph title={step.title} />
+                                    <div className={styles.stepNumber}>{step.step}</div>
+                                </div>
+                                <div className={styles.stepBody}>
+                                    <h3>{step.title}</h3>
+                                    <p>{step.desc}</p>
+                                </div>
+                                {i < solution.howItWorks.length - 1 && <div className={styles.stepConnector} aria-hidden="true" data-anim="draw" data-anim-delay="0.3" />}
                             </div>
                         ))}
                     </div>
@@ -138,14 +157,18 @@ export default async function SolutionPage({ params }: Props) {
 
             {/* FAQ */}
             <section className="section" id="faq">
-                <div className="container">
-                    <h2 className="section-title">Frequently Asked Questions</h2>
-                    <div className={styles.faqGrid}>
+                <div className="container split-layout">
+                    <div className="split-aside">
+                        <div className="section-head">
+                            <h2 className="section-title" data-anim="words"><SplitWords text="Frequently Asked Questions" /></h2>
+                        </div>
+                    </div>
+                    <div className={`split-main ${styles.faqList}`} data-anim-stagger="list">
                         {solution.faqs.map((faq, i) => (
                             <details key={i} className={styles.faqItem}>
                                 <summary className={styles.faqQuestion}>
                                     <h3>{faq.q}</h3>
-                                    <IconChevronDown className={styles.faqChevron} />
+                                    <span className={styles.faqChevron} aria-hidden="true"><IconChevronDown size={14} /></span>
                                 </summary>
                                 <div className={styles.faqAnswer}>
                                     <p>{faq.a}</p>
@@ -159,15 +182,18 @@ export default async function SolutionPage({ params }: Props) {
             {/* Related Solutions */}
             <section className="section section-light" id="related">
                 <div className="container">
-                    <h2 className="section-title">Related Solutions</h2>
-                    <div className={styles.relatedGrid}>
+                    <div className="section-head">
+                        <h2 className="section-title" data-anim="words"><SplitWords text="Related Solutions" /></h2>
+                    </div>
+                    <div className={styles.relatedGrid} data-anim-stagger="slide">
                         {relatedSolutionData.map((rel) => rel && (
-                            <Link key={rel.slug} href={`/solutions/${rel.slug}`} className={styles.relatedCard}>
-                                <span className={styles.relatedIcon} style={{ background: rel.gradient }}>{getIcon(rel.icon, 20, '#fff')}</span>
-                                <div>
+                            <Link key={rel.slug} href={`/solutions/${rel.slug}`} className={`ui-card ${styles.relatedCard}`}>
+                                <span className={styles.relatedIcon} style={{ background: rel.gradient }} aria-hidden="true">{getIcon(rel.icon, 20, '#fff')}</span>
+                                <div className={styles.relatedBody}>
                                     <h3>{rel.h1.split('—')[0].trim()}</h3>
                                     <p>{rel.description.substring(0, 100)}...</p>
                                 </div>
+                                <span className={styles.relatedArrow} aria-hidden="true"><IconArrowRight size={18} /></span>
                             </Link>
                         ))}
                     </div>
@@ -176,12 +202,19 @@ export default async function SolutionPage({ params }: Props) {
 
             {/* CTA */}
             <section className={styles.solutionCta}>
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <h2 style={{ color: '#fff', marginBottom: '1rem' }}>Ready to Get Started?</h2>
-                    <p style={{ color: 'rgba(255,255,255,0.8)', marginBottom: '2rem', maxWidth: 500, marginInline: 'auto' }}>
-                        Book a 30-minute demo and see how FusionEco transforms your facility operations.
-                    </p>
-                    <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
+                <div className="container">
+                    <div className="cta-band" data-anim="panel">
+                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
+                        <div className="cta-band__copy">
+                            <h2 data-anim="words"><SplitWords text="Ready to Get Started?" /></h2>
+                            <p>
+                                Book a 30-minute demo and see how FusionEco transforms your facility operations.
+                            </p>
+                        </div>
+                        <div className="cta-band__actions">
+                            <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
+                        </div>
+                    </div>
                 </div>
             </section>
         </>
