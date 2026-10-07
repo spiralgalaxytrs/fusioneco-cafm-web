@@ -197,7 +197,8 @@
 
 /* Tablet (2 columns): only let the first card go full width when that leaves even pairs */
 @media (min-width: 600px) and (max-width: 1023px) {
-    .featuresGrid:has(> :last-child:nth-child(even)) > :nth-child(1) {
+    .featuresGrid:has(> :last-child:nth-child(even)) > :nth-child(1),
+    .featuresGrid:has(> :last-child:nth-child(even)) > :last-child {
         grid-column: span 1;
     }
 }

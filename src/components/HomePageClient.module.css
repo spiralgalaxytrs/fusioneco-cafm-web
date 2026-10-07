@@ -1180,12 +1180,23 @@
     gap: 12px;
 }
 
-.capabilityCard:nth-child(-n + 2) {
+/* the wide bento cells (1st and 4th on desktop, 1st on tablet) get more room */
+.capabilityCard:nth-child(1) {
     padding: clamp(26px, 3vw, 40px);
 }
 
-.capabilityCard:nth-child(-n + 2) h3 {
+.capabilityCard:nth-child(1) h3 {
     font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+}
+
+@media (min-width: 1024px) {
+    .capabilityCard:nth-child(4) {
+        padding: clamp(26px, 3vw, 40px);
+    }
+
+    .capabilityCard:nth-child(4) h3 {
+        font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+    }
 }
 
 .capabilityCard p {

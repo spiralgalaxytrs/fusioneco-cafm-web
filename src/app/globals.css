@@ -817,6 +817,35 @@ main {
   grid-column: span 3;
 }
 
+@media (min-width: 1024px) {
+  /* no orphans: after the two wide items the rest run in rows of three;
+     a leftover single spans the row, a leftover pair splits it */
+  .bento > :nth-child(3n + 3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .bento > :nth-child(3n + 4):last-child,
+  .bento > :nth-child(3n + 3):nth-last-child(2) {
+    grid-column: span 3;
+  }
+
+  /* exactly six: 4·2 / 2·4 / 3·3 */
+  .bento:has(> :nth-child(6):last-child) > :nth-child(1),
+  .bento:has(> :nth-child(6):last-child) > :nth-child(4) {
+    grid-column: span 4;
+  }
+
+  .bento:has(> :nth-child(6):last-child) > :nth-child(2),
+  .bento:has(> :nth-child(6):last-child) > :nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .bento:has(> :nth-child(6):last-child) > :nth-child(5),
+  .bento:has(> :nth-child(6):last-child) > :nth-child(6) {
+    grid-column: span 3;
+  }
+}
+
 @media (max-width: 1023px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -828,7 +857,8 @@ main {
     grid-column: span 1;
   }
 
-  .bento > :nth-child(1) {
+  .bento > :nth-child(1),
+  .bento > :nth-child(2n):last-child {
     grid-column: 1 / -1;
   }
 }
@@ -1263,6 +1293,17 @@ main {
 
 [data-anim-word] {
   display: inline-block;
+}
+
+/* Word spans are inline-blocks; in an RTL page an English heading would lay them out
+   right-to-left (reversed word order). Let each heading take its direction from its own text. */
+[dir="rtl"] [data-anim="words"] {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+[dir="rtl"] .section-head--center [data-anim="words"] {
+  text-align: center;
 }
 
 @media print {
