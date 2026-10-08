@@ -256,7 +256,7 @@ export const IconArrowRight: React.FC<IconProps> = ({ size = 24, color = 'curren
 );
 
 export const IconPlay: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} stroke="none" className={className}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
         <path d="M8 5v14l11-7z" />
     </svg>
 );
@@ -340,7 +340,7 @@ export const IconMessageCircle: React.FC<IconProps> = ({ size = 24, color = 'cur
 );
 
 export const IconX: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
         <line x1="18" y1="6" x2="6" y2="18" />
         <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
@@ -459,5 +459,18 @@ export const IconHardHat: React.FC<IconProps> = ({ size = 24, color = 'currentCo
         <path d="M10 7V5a2 2 0 0 1 4 0v2" />
         <path d="M10 10v4" />
         <path d="M14 10v4" />
+    </svg>
+);
+
+export const IconCheck: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="20 6 9 17 4 12" />
+    </svg>
+);
+
+export const IconLeaf: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
     </svg>
 );

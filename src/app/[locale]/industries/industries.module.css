@@ -1,0 +1,131 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    padding: clamp(16px, 2vw, 24px);
+    border-radius: 16px;
+    border: var(--hairline);
+    border-top: 3px solid var(--tone);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.row:nth-child(even) .rowShot {
+    order: 2;
+}
+
+.rowShot {
+    min-width: 0;
+}
+
+.rowBody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.rowHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rowIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.35);
+}
+
+.rowIndex {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.rowBody h3 {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    margin: 0;
+}
+
+.rowBody > p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pair > div {
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.pair dt {
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.pair dd {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-text);
+}
+
+.pairProblem {
+    background: #fff7f7;
+    border: 1px solid #fecdd3;
+}
+
+.pairProblem dt {
+    color: var(--tone-rose);
+}
+
+.pairSolution {
+    background: var(--tone-soft);
+}
+
+.pairSolution dt {
+    color: var(--tone);
+}
+
+.rowCta {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+@media (max-width: 959px) {
+    .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .row:nth-child(even) .rowShot {
+        order: 0;
+    }
+}
+
+@media (max-width: 559px) {
+    .pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

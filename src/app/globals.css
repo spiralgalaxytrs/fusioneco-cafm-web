@@ -42,16 +42,48 @@
   --color-border-light: #f1f5f9;
   --hairline: 1px solid var(--color-border);
 
+  /* Controlled accent palette — each tone has a text/icon colour (AA on white and on its
+     soft tint) and a soft tint. Teal + amber are the brand; the rest are supporting accents.
+     Violet is reserved for AI (as in the product UI); rose for safety and alerts. */
+  --tone-teal: #0f766e;
+  --tone-teal-soft: #ccfbf1;
+  --tone-sky: #0369a1;
+  --tone-sky-soft: #e0f2fe;
+  --tone-indigo: #4338ca;
+  --tone-indigo-soft: #e0e7ff;
+  --tone-amber: #b45309;
+  --tone-amber-soft: #fef3c7;
+  --tone-emerald: #047857;
+  --tone-emerald-soft: #d1fae5;
+  --tone-violet: #6d28d9;
+  --tone-violet-soft: #ede9fe;
+  --tone-rose: #be123c;
+  --tone-rose-soft: #ffe4e6;
+
+  /* Brand gradient — teal (brand) → sky → indigo, all from the palette above.
+     Every stop keeps white text at AA contrast; text gradients use the same stops. */
+  --gradient-brand: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #4f46e5 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #115e59 0%, #075985 55%, #4338ca 100%);
+  --gradient-text: linear-gradient(90deg, #0f766e 0%, #0369a1 50%, #4f46e5 100%);
+  --gradient-text-dark: linear-gradient(90deg, #5eead4 0%, #7dd3fc 50%, #c4b5fd 100%);
+  /* Light surfaces: never flat white — a faint teal / sky / lavender wash */
+  --surface-page: #f6f9fb;
+  --surface-a: linear-gradient(180deg, #f7fbfb 0%, #f5f8fd 100%);
+  --surface-b:
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(13, 148, 136, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(79, 70, 229, 0.07), transparent 70%),
+    #f3f6fd;
+
   /* Status */
   --color-success: #10b981;
   --color-error: #ef4444;
   --color-warning: #f59e0b;
 
-  /* Typography — next/font injects --font-body / --font-heading / --font-arabic on <body> */
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-sans: var(--font-body, 'Plus Jakarta Sans'), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-arabic: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Typography — Inter everywhere (next/font injects --font-inter on <body>); Arabic falls back to Noto Sans Arabic */
+  --font-stack: var(--font-inter, 'Inter'), 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-stack);
+  --font-sans: var(--font-stack);
+  --font-mono: var(--font-stack);
 
   /* Font Sizes */
   --text-xs: 0.75rem;
@@ -106,6 +138,7 @@
 
   /* Layout */
   --container-max: 1240px;
+  --radius-panel: 14px;
   --header-height: 76px;
   --focus-ring: 0 0 0 3px rgba(20, 184, 166, 0.45);
 }
@@ -128,9 +161,10 @@ html {
 body {
   font-family: var(--font-sans);
   color: var(--color-text);
-  background-color: var(--color-bg);
-  line-height: 1.7;
+  background-color: var(--surface-page);
+  line-height: 1.65;
   font-size: var(--text-base);
+  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -245,9 +279,10 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 h2 {
@@ -257,12 +292,14 @@ h2 {
 }
 
 h3 {
-  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
 h4 {
   font-size: var(--text-xl);
+  font-weight: 600;
 }
 
 p {
@@ -335,7 +372,8 @@ p {
   min-height: 48px;
   padding: 0.75rem 1.5rem;
   font-weight: 600;
-  font-size: var(--text-base);
+  font-size: 0.97rem;
+  letter-spacing: -0.005em;
   border-radius: var(--radius-full);
   transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
   white-space: nowrap;
@@ -348,38 +386,39 @@ p {
   transform: scale(0.97);
 }
 
-.btn-primary {
-  background: var(--color-primary);
-  color: var(--color-text-on-primary);
-  box-shadow: 0 8px 22px -8px rgba(13, 148, 136, 0.55);
-}
-
-.btn-primary:hover {
-  background: var(--color-primary-dark);
-  transform: translateY(-2px);
-}
-
+.btn-primary,
 .btn-accent {
-  background: var(--color-accent);
-  color: #1f1300;
-  box-shadow: 0 8px 22px -8px rgba(245, 158, 11, 0.6);
+  background: var(--gradient-brand);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(3, 105, 161, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
+.btn-primary:hover,
 .btn-accent:hover {
-  background: var(--color-accent-light);
+  background: var(--gradient-brand-hover);
   transform: translateY(-2px);
+  box-shadow: 0 16px 30px -12px rgba(67, 56, 202, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
+/* Secondary: light surface + brand border */
 .btn-outline {
-  border-color: var(--color-border);
-  color: var(--color-text);
-  background: #fff;
+  border-color: rgba(13, 148, 136, 0.4);
+  color: var(--color-primary-darker);
+  background: #f0fdfa;
 }
 
 .btn-outline:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: #fff;
+  color: var(--color-primary-dark);
   transform: translateY(-2px);
+}
+
+@media (max-width: 479px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .btn-ghost {
@@ -1328,4 +1367,32 @@ main {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- Tone utility: sets --tone / --tone-soft for any component ---- */
+.tone-teal { --tone: var(--tone-teal); --tone-soft: var(--tone-teal-soft); }
+.tone-sky { --tone: var(--tone-sky); --tone-soft: var(--tone-sky-soft); }
+.tone-indigo { --tone: var(--tone-indigo); --tone-soft: var(--tone-indigo-soft); }
+.tone-amber { --tone: var(--tone-amber); --tone-soft: var(--tone-amber-soft); }
+.tone-emerald { --tone: var(--tone-emerald); --tone-soft: var(--tone-emerald-soft); }
+.tone-violet { --tone: var(--tone-violet); --tone-soft: var(--tone-violet-soft); }
+.tone-rose { --tone: var(--tone-rose); --tone-soft: var(--tone-rose-soft); }
+
+/* Visible focus on dark bands */
+.on-dark :focus-visible {
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.7);
+}
+
+/* Page data is English on /ar too: let each text block take its direction from its own
+   content, so English sentences keep their punctuation order inside the RTL layout. */
+[dir="rtl"] :is(h1, h2, h3, h4, p, li, dt, dd, blockquote) {
+  unicode-bidi: plaintext;
+}
+
+/* Gradient text — reserved for marketing emphasis (heading accents, hero) */
+.text-brand-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

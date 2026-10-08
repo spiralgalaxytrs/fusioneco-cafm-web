@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Plus_Jakarta_Sans, Outfit, Noto_Sans_Arabic } from 'next/font/google';
+import { Inter, Noto_Sans_Arabic } from 'next/font/google';
 import { routing } from '@/i18n/routing';
 import { localeDirection } from '@/i18n/config';
 import Header from '@/components/Header';
@@ -9,19 +9,13 @@ import Footer from '@/components/Footer';
 import LeadChat from '@/components/LeadChat';
 import ScrollAnimations from '@/components/ScrollAnimations';
 import type { Locale } from '@/i18n/config';
+import { SITE_URL } from '@/lib/seo';
 
-const jakarta = Plus_Jakarta_Sans({
+// One typeface across the site: Inter (variable, so every weight is one file).
+const inter = Inter({
     subsets: ['latin'],
-    variable: '--font-body',
+    variable: '--font-inter',
     display: 'swap',
-    weight: ['400', '500', '600', '700', '800'],
-});
-
-const outfit = Outfit({
-    subsets: ['latin'],
-    variable: '--font-heading',
-    display: 'swap',
-    weight: ['400', '500', '600', '700', '800', '900'],
 });
 
 const notoArabic = Noto_Sans_Arabic({
@@ -53,65 +47,63 @@ export default async function LocaleLayout({
     const messages = await getMessages();
     const dir = localeDirection[locale as Locale] || 'ltr';
 
-    // Organization JSON-LD Schema
+    // Organization + WebSite + SoftwareApplication JSON-LD. Only facts stated on the site —
+    // no ratings, prices or contact numbers that are not real.
     const organizationSchema = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: 'FusionEco',
         legalName: 'Fusion AI Technologies',
-        url: 'https://fusionaitechnologies.com',
-        logo: 'https://fusionaitechnologies.com/logo.png',
+        url: SITE_URL,
+        logo: `${SITE_URL}/fusion-eco.png`,
         description: 'Enterprise CAFM and IoT facility management platform for the Middle East',
-        contactPoint: {
-            '@type': 'ContactPoint',
-            telephone: '+971-XX-XXXXXXX',
-            contactType: 'sales',
-            availableLanguage: ['English', 'Arabic'],
-        },
+        email: 'info@fusionaitechnologies.com',
         areaServed: ['AE', 'SA', 'QA', 'KW', 'BH', 'OM'],
-        sameAs: [
-            'https://linkedin.com/company/fusioneco',
-        ],
+        sameAs: ['https://linkedin.com/company/fusioneco'],
     };
 
-    // SoftwareApplication Schema
+    const websiteSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: 'FusionEco',
+        url: SITE_URL,
+        inLanguage: ['en', 'ar'],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+    };
+
     const softwareSchema = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
-        name: 'FusionEco CAFM Software',
+        name: 'FusionEco CAFM Platform',
         applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web, iOS, Android',
-        offers: {
-            '@type': 'Offer',
-            priceCurrency: 'AED',
-            availability: 'https://schema.org/InStock',
-        },
-        description: 'Enterprise CAFM and IoT facility management platform for the Middle East — preventive maintenance, asset management, energy monitoring, vendor management.',
-        aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.8',
-            reviewCount: '47',
-        },
+        applicationSubCategory: 'Computer-aided facility management (CAFM)',
+        operatingSystem: 'Web',
+        url: SITE_URL,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        description: 'CAFM and smart building platform with five connected parts: facility utilities (BMS), facility management, 3D digital twin, asset tagging and construction-to-operations handover.',
+        featureList: [
+            'Live BMS readings for energy, water, HVAC, fire, security and indoor air',
+            'Asset register and Asset 360',
+            'Service requests, work orders and preventive maintenance',
+            'Permit to work and isolation register',
+            'Inventory, purchasing and invoices',
+            '3D digital twin from BIM models',
+            'Asset-to-device tagging',
+            'Construction-to-operations handover with readiness scoring',
+        ],
     };
 
     return (
         <html lang={locale} dir={dir}>
             <head>
-                <link rel="alternate" hrefLang="en" href="https://fusionaitechnologies.com/" />
-                <link rel="alternate" hrefLang="ar" href="https://fusionaitechnologies.com/ar/" />
-                <link rel="alternate" hrefLang="x-default" href="https://fusionaitechnologies.com/" />
-                <meta name="geo.region" content="AE" />
-                <meta name="geo.placename" content="Dubai, UAE" />
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema, softwareSchema]) }}
                 />
             </head>
-            <body className={`${jakarta.variable} ${outfit.variable} ${notoArabic.variable}`}>
+            <body className={`${inter.variable} ${notoArabic.variable}`}>
                 <NextIntlClientProvider messages={messages}>
                     <a href="#main-content" className="skip-link">
                         {locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}

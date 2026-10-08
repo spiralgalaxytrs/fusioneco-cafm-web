@@ -34,8 +34,8 @@ export default function Footer() {
                         <nav className={`${styles.linkCol} ${styles.contactCol}`} aria-label={'Contact Us'}>
                             <h2 className={styles.colTitle}>Contact Us</h2>
                             <ul className={styles.linkList}>
-                                <li><a href="tel:+971501234567">🇦🇪 UAE: +971 50 123 4567</a></li>
-                                <li><a href="tel:+966501234567">🇸🇦 KSA: +966 50 123 4567</a></li>
+                                <li><a href="tel:+971501234567">UAE: +971 50 123 4567</a></li>
+                                <li><a href="tel:+966501234567">KSA: +966 50 123 4567</a></li>
                                 <li><a href="mailto:sales@fusioneco.com">sales@fusioneco.com</a></li>
                                 <li><a href="mailto:support@fusioneco.com">support@fusioneco.com</a></li>
                                 <li>
@@ -85,11 +85,13 @@ export default function Footer() {
                         <h2 className={styles.colTitle}>Resources</h2>
                         <ul className={styles.linkList}>
                             <li><Link href="/blog">Blog & Insights</Link></li>
-                            <li><Link href="/case-studies">Case Studies</Link></li>
-                            <li><Link href="/guides">CAFM Guides</Link></li>
-                            <li><Link href="/help">Help Center</Link></li>
-                            <li><Link href="/api">Developer API</Link></li>
-                            <li><Link href="/system-status">System Status</Link></li>
+                            <li><Link href="/blog/what-is-cafm-software-complete-guide">CAFM Guide</Link></li>
+                            <li><Link href="/solutions">All Solutions</Link></li>
+                            <li><Link href="/industries">All Industries</Link></li>
+                            <li><Link href="/uae">{t('uae')}</Link></li>
+                            <li><Link href="/saudi-arabia">{t('ksa')}</Link></li>
+                            <li><Link href="/qatar">{t('qatar')}</Link></li>
+                            <li><Link href="/gcc-middle-east">{t('gcc')}</Link></li>
                         </ul>
                     </nav>
 
@@ -97,9 +99,8 @@ export default function Footer() {
                         <h2 className={styles.colTitle}>{t('company')}</h2>
                         <ul className={styles.linkList}>
                             <li><Link href="/about">{tNav('about')}</Link></li>
-                            <li><Link href="/careers">Careers</Link></li>
-                            <li><Link href="/partners">Partner Program</Link></li>
                             <li><Link href="/pricing">{tNav('pricing')}</Link></li>
+                            <li><Link href="/contact">{tNav('contact')}</Link></li>
                             <li><Link href="/book-demo">{tNav('bookDemo')}</Link></li>
                         </ul>
                     </nav>
@@ -115,10 +116,6 @@ export default function Footer() {
                     <p className={styles.copyright}>
                         © {currentYear} FusionEco by Fusion AI Technologies. {t('rights')}
                     </p>
-                    <nav className={styles.legalLinks} aria-label={t('legal')}>
-                        <Link href="/privacy">{t('privacy')}</Link>
-                        <Link href="/terms">{t('terms')}</Link>
-                    </nav>
                 </div>
             </div>
         </footer>

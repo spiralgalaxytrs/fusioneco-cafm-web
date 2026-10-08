@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off Node (CommonJS) maintenance script, not app code.
+    "replace-emojis.js",
+    "test-results/**",
+    "qa-screenshots/**",
   ]),
 ]);
 

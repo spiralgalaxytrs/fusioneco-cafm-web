@@ -1,9 +1,11 @@
+import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Link } from '@/i18n/routing';
 import { blogPosts, getBlogPostBySlug, getAllBlogSlugs } from '@/data/blog-posts';
 import { getBlogKeywords } from '@/data/seo-keywords';
-import BlogCta from '@/components/BlogCta';
+import { PageHero, CtaBand } from '@/components/site';
+import { buildMetadata, absoluteUrl, SITE_URL } from '@/lib/seo';
 import SplitWords from '@/components/SplitWords';
 import { IconArrowRight } from '@/components/Icons';
 import styles from './page.module.css';
@@ -12,32 +14,32 @@ interface Props {
     params: Promise<{ slug: string; locale: string }>;
 }
 
+/** Unknown slugs get a real 404 status instead of a streamed not-found page. */
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     return getAllBlogSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { slug } = await params;
+    const { slug, locale } = await params;
     const post = getBlogPostBySlug(slug);
     if (!post) return { title: 'Not Found' };
-
-    const allKeywords = getBlogKeywords(slug);
-
-    return {
+    const meta = buildMetadata({
+        path: `/blog/${slug}`,
+        locale,
         title: post.metaTitle,
         description: post.metaDescription,
-        keywords: allKeywords,
-        openGraph: {
-            title: post.metaTitle,
-            description: post.metaDescription,
-            type: 'article',
-            publishedTime: post.publishDate,
-        },
-    };
+        keywords: getBlogKeywords(slug),
+        type: 'article',
+        ...(post.heroImage ? { image: { url: post.heroImage, width: 640, height: 640, alt: post.title } } : {}),
+    });
+    return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.publishDate } };
 }
 
 export default async function BlogPostPage({ params }: Props) {
-    const { slug } = await params;
+    const { slug, locale } = await params;
+    setRequestLocale(locale);
     const post = getBlogPostBySlug(slug);
 
     if (!post) return notFound();
@@ -62,21 +64,23 @@ export default async function BlogPostPage({ params }: Props) {
             description: post.metaDescription,
             datePublished: post.publishDate,
             author: { '@type': 'Organization', name: 'FusionEco' },
+            image: post.heroImage ? `${SITE_URL}${post.heroImage}` : `${SITE_URL}/og-image.jpg`,
             publisher: {
                 '@type': 'Organization',
                 name: 'FusionEco',
-                url: 'https://fusioneco.com',
+                url: SITE_URL,
+                logo: { '@type': 'ImageObject', url: `${SITE_URL}/fusion-eco.png` },
             },
-            mainEntityOfPage: `https://fusioneco.com/blog/${post.slug}`,
+            mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`, locale),
             keywords: getBlogKeywords(slug).join(', '),
         },
         {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusioneco.com' },
-                { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://fusioneco.com/blog' },
-                { '@type': 'ListItem', position: 3, name: post.title, item: `https://fusioneco.com/blog/${post.slug}` },
+                { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', locale) },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog', locale) },
+                { '@type': 'ListItem', position: 3, name: post.title, item: absoluteUrl(`/blog/${post.slug}`, locale) },
             ],
         },
     ];
@@ -211,28 +215,22 @@ export default async function BlogPostPage({ params }: Props) {
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
 
-            {/* Header */}
-            <section className={styles.heroSection}>
-                <div className={styles.heroBackground} aria-hidden="true" />
-                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
+            {/* Header — breadcrumb trail is visual only; BreadcrumbList is in the schemas above */}
+            <PageHero
+                locale={locale}
+                eyebrow={`${categoryLabels[post.category]} · ${post.readTime} read · ${new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
+                title={post.title}
+                lead={post.excerpt}
+                extra={
                     <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
                         <Link href="/">Home</Link>
                         <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
                         <Link href="/blog">Blog</Link>
                         <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
-                        <span className={styles.breadcrumbCurrent}>{categoryLabels[post.category]}</span>
+                        <span className={styles.breadcrumbCurrent} aria-current="page">{categoryLabels[post.category]}</span>
                     </nav>
-                    <div className={styles.postMeta}>
-                        <span className={styles.categoryTag}>{categoryLabels[post.category]}</span>
-                        <span className={styles.dot} aria-hidden="true">·</span>
-                        <span>{post.readTime} read</span>
-                        <span className={styles.dot} aria-hidden="true">·</span>
-                        <span>{new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-                    </div>
-                    <h1 className={styles.postTitle}>{post.title}</h1>
-                    <p className={styles.postExcerpt}>{post.excerpt}</p>
-                </div>
-            </section>
+                }
+            />
 
             {/* Hero Image */}
             {post.heroImage && (
@@ -240,7 +238,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <div className="container">
                         <div className={styles.heroFrame}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={post.heroImage} alt={post.title} className={styles.heroImg} data-parallax="float" data-anim="clip" />
+                            <img src={post.heroImage} alt={post.title} className={styles.heroImg} width={640} height={640} data-anim="clip" />
                         </div>
                     </div>
                 </div>
@@ -276,7 +274,7 @@ export default async function BlogPostPage({ params }: Props) {
                         <div className="section-head">
                             <h2 className="section-title" data-anim="words"><SplitWords text="Related Articles" /></h2>
                         </div>
-                        <div className={styles.relatedGrid} data-anim-stagger="tilt">
+                        <div className={styles.relatedGrid} data-anim-stagger="rise">
                             {relatedPosts.map((rp) => rp && (
                                 <Link key={rp.slug} href={`/blog/${rp.slug}`} className={`ui-card ${styles.relatedCard}`}>
                                     <span className={styles.relatedCategory}>{categoryLabels[rp.category]}</span>
@@ -292,7 +290,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </section>
             )}
 
-            <BlogCta />
+            <CtaBand title="See how FusionEco solves this in your buildings" sub="Book a personalized 30-minute demo of the FusionEco CAFM platform." />
         </>
     );
 }

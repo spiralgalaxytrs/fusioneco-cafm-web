@@ -8,7 +8,7 @@ import {
     IconRefreshCw, IconTarget, IconShield, IconCpu, IconGlobe, IconTrendingUp,
     IconLayers, IconHexagon, IconAward, IconTrendingDown,
     IconLock, IconServer, IconFileCheck, IconBox, IconSparkles, IconKey,
-    IconShoppingCart, IconHardHat, IconSend,
+    IconShoppingCart, IconHardHat, IconSend, IconCheck, IconMessageCircle, IconMapPin, IconLeaf,
 } from '@/components/Icons';
 
 // Map string keys to icon components
@@ -59,6 +59,10 @@ const iconMap: Record<string, React.FC<{ size?: number; color?: string; classNam
     'shopping-cart': IconShoppingCart,
     'hard-hat': IconHardHat,
     send: IconSend,
+    check: IconCheck,
+    leaf: IconLeaf,
+    message: IconMessageCircle,
+    'map-pin': IconMapPin,
 };
 
 export function getIcon(key: string, size = 20, color?: string): React.ReactNode {

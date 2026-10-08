@@ -1,76 +1,81 @@
-import { useTranslations } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import type { Metadata } from 'next';
+import { buildMetadata } from '@/lib/seo';
+import { PLATFORM_PARTS } from '@/data/platform';
+import { PageHero, HeroActions, Section, SectionHeading, FeatureCard, CtaBand, siteStyles as s } from '@/components/site';
+import { getIcon } from '@/utils/iconMap';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-    title: 'Pricing | FusionEco CAFM & IoT Platform',
-    description: 'Explore FusionEco CAFM pricing plans — Starter, Professional, and Enterprise. Get a custom quote tailored to your facility management needs in UAE, KSA, and GCC.',
-};
-
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    return buildMetadata({
+        path: '/pricing',
+        locale,
+        title: 'Pricing | FusionEco CAFM & IoT Platform',
+        description: 'Explore FusionEco CAFM pricing plans — Starter, Professional, and Enterprise. Get a custom quote tailored to your facility management needs in UAE, KSA, and GCC.',
+    });
+}
 
 export default async function PricingPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
-    return <PricingClient />;
-}
-
-function PricingClient() {
-    const t = useTranslations('pricing');
-
-    const plans = t.raw('plans') as Array<{
-        name: string;
-        price: string;
-        desc: string;
-        features: string[];
-    }>;
+    const t = await getTranslations('pricing');
+    const plans = t.raw('plans') as { name: string; price: string; desc: string; features: string[] }[];
 
     return (
-        <div className={styles.pricingPage}>
-            <section className={styles.pricingHero}>
-                <div className={styles.heroBg} aria-hidden="true" />
-                <div className={styles.heroGlow} aria-hidden="true" />
-                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
-                    <h1>{t('title')}</h1>
-                    <p className={styles.heroSubtitle}>{t('subtitle')}</p>
-                </div>
-            </section>
+        <>
+            <PageHero
+                locale={locale}
+                crumbs={[{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }]}
+                eyebrow="Plans & pricing"
+                title={t('title')}
+                lead={t('subtitle')}
+                actions={<HeroActions primary={{ href: '/book-demo', label: t('cta') }} secondary={{ href: '#plans', label: 'Compare plans' }} />}
+            />
 
-            <section className={styles.pricingCards}>
-                <div className="container">
-                    <div className={styles.plansGrid} data-anim-stagger="rise">
-                        {plans.map((plan, i) => (
-                            <div
-                                key={i}
-                                className={`${styles.planCard} ${i === 1 ? styles.popular : ''}`}
-                            >
-                                {i === 1 && <div className={styles.popularBadge}>{t('popular')}</div>}
-                                <div className={styles.planHeader}>
-                                    <span className={styles.planIndex} aria-hidden="true">0{i + 1}</span>
-                                    <h3 className={styles.planName}>{plan.name}</h3>
-                                    <div className={styles.planPrice}>{plan.price}</div>
-                                    <p className={styles.planDesc}>{plan.desc}</p>
-                                </div>
-                                <ul className={styles.featuresList}>
-                                    {plan.features.map((feature: string, fi: number) => (
-                                        <li key={fi}>
-                                            <span className={styles.featureCheck} aria-hidden="true">✓</span>
-                                            <span className={styles.featureText}>{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                                <div className={styles.planFoot}>
-                                    <Link href="/book-demo" className={`btn ${i === 1 ? 'btn-accent' : 'btn-primary'} btn-lg w-full ${styles.planCta}`}>
-                                        {t('cta')}
-                                    </Link>
-                                </div>
+            <Section id="plans" labelledBy="plans-title">
+                <SectionHeading id="plans-title" eyebrow="Choose a plan" title="Plans that grow with" accent="your portfolio" sub="Every plan is priced to your buildings, users and modules. Talk to us for a tailored quote." />
+                <div className={styles.plansGrid} data-anim-stagger="rise">
+                    {plans.map((plan, i) => (
+                        <div key={plan.name} className={`${styles.planCard} ${i === 1 ? styles.popular : ''}`}>
+                            {i === 1 && <div className={styles.popularBadge}>{t('popular')}</div>}
+                            <div className={styles.planHeader}>
+                                <span className={styles.planIndex} aria-hidden="true">0{i + 1}</span>
+                                <h3 className={styles.planName}>{plan.name}</h3>
+                                <div className={styles.planPrice}>{plan.price}</div>
+                                <p className={styles.planDesc}>{plan.desc}</p>
                             </div>
-                        ))}
-                    </div>
+                            <ul className={styles.featuresList}>
+                                {plan.features.map((feature) => (
+                                    <li key={feature}>
+                                        <span className={styles.featureCheck} aria-hidden="true">{getIcon('check', 14)}</span>
+                                        <span className={styles.featureText}>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className={styles.planFoot}>
+                                <Link href="/book-demo" className={`btn ${i === 1 ? 'btn-accent' : 'btn-primary'} btn-lg w-full ${styles.planCta}`}>
+                                    {t('cta')}
+                                </Link>
+                            </div>
+                        </div>
+                    ))}
                 </div>
-            </section>
-        </div>
+            </Section>
+
+            <Section tint="light" id="whats-included" labelledBy="included-title">
+                <SectionHeading id="included-title" eyebrow="The platform" title="Start with what you need." accent="Add parts later." sub="All parts share one building record, so adding a module never means moving data." />
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {PLATFORM_PARTS.map((p) => (
+                        <FeatureCard key={p.key} href={p.href} icon={p.icon} tone={p.tone} title={p.title} desc={p.summary} linkLabel="See what it includes" inline />
+                    ))}
+                </div>
+            </Section>
+
+            <CtaBand title="Get a quote for your portfolio" sub="Book a personalized walkthrough and receive a tailored pricing quote." primary={{ href: '/book-demo', label: t('cta') }} />
+        </>
     );
 }

@@ -1,17 +1,26 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/routing';
 import { blogPosts } from '@/data/blog-posts';
 import { IconArrowRight } from '@/components/Icons';
 import { CORE_CAFM_KEYWORDS } from '@/data/seo-keywords';
-import BlogCta from '@/components/BlogCta';
+import { PageHero, CtaBand } from '@/components/site';
+import { buildMetadata, absoluteUrl } from '@/lib/seo';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-    title: 'CAFM Blog — Facility Management Insights, Guides & Case Studies | FusionEco',
-    description: 'Expert insights on CAFM software, preventive maintenance, IoT energy management, and smart building operations for facility managers in UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and GCC.',
-    keywords: [...CORE_CAFM_KEYWORDS, 'cafm blog', 'facility management blog', 'cafm software guide', 'preventive maintenance guide', 'smart building insights', 'facility management UAE blog', 'FM industry news', 'cafm case studies', 'facility management tips', 'CAFM best practices'],
-};
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    return buildMetadata({
+        path: '/blog',
+        locale,
+        title: 'CAFM Blog — Facility Management Insights, Guides & Case Studies | FusionEco',
+        description: 'Expert insights on CAFM software, preventive maintenance, IoT energy management, and smart building operations for facility managers in UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and GCC.',
+        keywords: [...CORE_CAFM_KEYWORDS, 'cafm blog', 'facility management blog', 'cafm software guide', 'preventive maintenance guide', 'smart building insights', 'facility management UAE blog', 'FM industry news', 'cafm case studies', 'facility management tips', 'CAFM best practices'],
+    });
+}
 
 const categoryLabels: Record<string, string> = {
     guide: 'Guide',
@@ -35,7 +44,7 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
             {post.heroImage && (
                 <div className={styles.cardImage} data-anim="clip" data-anim-delay="0.1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.heroImage} alt={post.title} loading="lazy" data-parallax />
+                    <img src={post.heroImage} alt={post.title} loading="lazy" width={640} height={640} data-parallax />
                 </div>
             )}
             <div className={styles.cardContent}>
@@ -60,7 +69,9 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
     );
 }
 
-export default function BlogPage() {
+export default async function BlogPage({ params }: Props) {
+    const { locale } = await params;
+    setRequestLocale(locale);
     const [featuredPost, ...otherPosts] = blogPosts;
 
     return (
@@ -73,7 +84,7 @@ export default function BlogPage() {
                         '@type': 'Blog',
                         name: 'FusionEco CAFM Blog',
                         description: 'Expert insights on CAFM software, facility management, and smart buildings.',
-                        url: 'https://fusioneco.com/blog',
+                        url: absoluteUrl('/blog', locale),
                         publisher: {
                             '@type': 'Organization',
                             name: 'FusionEco',
@@ -82,19 +93,13 @@ export default function BlogPage() {
                 }}
             />
 
-            <section className={styles.heroSection}>
-                <div className={styles.heroBackground} aria-hidden="true">
-                    <div className={styles.heroGrid} />
-                    <div className={styles.heroGlow} />
-                </div>
-                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
-                    <span className={styles.badge}>Blog & Resources</span>
-                    <h1 className={styles.heroTitle}>Insights for Modern Facility Management</h1>
-                    <p className={styles.heroSubtitle}>
-                        Guides, case studies, and expert analysis to help you optimize building operations across the GCC.
-                    </p>
-                </div>
-            </section>
+            <PageHero
+                locale={locale}
+                crumbs={[{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]}
+                eyebrow="Blog & Resources"
+                title="Insights for Modern Facility Management"
+                lead="Guides, case studies, and expert analysis to help you optimize building operations across the GCC."
+            />
 
             <section className={`section ${styles.blogSection}`}>
                 <div className="container">
@@ -113,7 +118,7 @@ export default function BlogPage() {
                 </div>
             </section>
 
-            <BlogCta />
+            <CtaBand title="Put these ideas to work in your buildings" sub="Book a personalized demo and see how FusionEco solves your facility management challenges." />
         </>
     );
 }

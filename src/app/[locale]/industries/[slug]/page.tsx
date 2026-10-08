@@ -2,13 +2,24 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { getIndustryBySlug, getAllIndustrySlugs } from '@/data/industries';
+import { industries, getIndustryBySlug, getAllIndustrySlugs } from '@/data/industries';
 import { getIndustryKeywords } from '@/data/seo-keywords';
-import { getIcon } from '@/utils/iconMap';
-import { IconX, IconCheckCircle } from '@/components/Icons';
-import { IndustryScene, StatGauge, TransformDiagram, ModuleIcon } from '@/components/visuals/IndustryVisuals';
-import SplitWords from '@/components/SplitWords';
+import { KEY_POINTS, SHOTS, type Tone } from '@/data/platform';
+import { INDUSTRY_STORIES, SOLUTION_STORIES, MODULE_LINKS } from '@/data/stories';
+import { ENERGY_STEPS, INDUSTRY_ENERGY } from '@/data/energy';
+import Pictogram, { INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
+import { buildMetadata } from '@/lib/seo';
+import {
+    SolutionCard, PageHero, HeroActions, Section, SectionHeading, FeatureCard, ProductShot, FlowChain, Checklist,
+    InPractice, CtaBand, StepChain, siteStyles as s,
+} from '@/components/site';
+import { IconArrowRight } from '@/components/Icons';
 import styles from './page.module.css';
+
+const PAIR_TONES: Tone[] = ['teal', 'sky', 'indigo', 'amber'];
+
+/** Unknown slugs get a real 404 status instead of a streamed not-found page. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return getAllIndustrySlugs().flatMap((slug) => [
@@ -17,14 +28,22 @@ export function generateStaticParams() {
     ]);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-    const { slug } = await params;
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale, slug } = await params;
     const industry = getIndustryBySlug(slug);
     if (!industry) return {};
-    return { title: industry.metaTitle, description: industry.metaDescription, keywords: getIndustryKeywords(slug) };
+    const st = INDUSTRY_STORIES[slug];
+    return buildMetadata({
+        path: `/industries/${slug}`,
+        locale,
+        title: industry.metaTitle,
+        description: industry.metaDescription,
+        keywords: getIndustryKeywords(slug),
+        image: { url: SHOTS[st.shot].src, width: 1600, height: 900, alt: SHOTS[st.shot].alt },
+    });
 }
-
-type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export default async function IndustryPage({ params }: Props) {
     const { locale, slug } = await params;
@@ -32,132 +51,177 @@ export default async function IndustryPage({ params }: Props) {
 
     const industry = getIndustryBySlug(slug);
     if (!industry) notFound();
+    const st = INDUSTRY_STORIES[slug];
 
-    const breadcrumbSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionaitechnologies.com' },
-            { '@type': 'ListItem', position: 2, name: 'Industries', item: 'https://fusionaitechnologies.com/industries' },
-            { '@type': 'ListItem', position: 3, name: industry.h1, item: `https://fusionaitechnologies.com/industries/${industry.slug}` },
-        ],
-    };
+    // Relevant solutions: the pair links first, then module links, de-duplicated.
+    const solutionSlugs = Array.from(new Set([
+        ...st.pairLinks,
+        ...industry.modules.map((m) => MODULE_LINKS[m]?.replace('/solutions/', '')).filter(Boolean) as string[],
+    ]));
+    const others = industries.filter((i) => i.slug !== slug);
+    const visualShot = SOLUTION_STORIES[st.pairLinks[1] ?? st.pairLinks[0]].shots[0];
+
+    const crumbs = [
+        { name: 'Home', path: '/' },
+        { name: 'Industries', path: '/industries' },
+        { name: st.name, path: `/industries/${slug}` },
+    ];
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            {/* 1–2 — Breadcrumb + hero (with the industry's reported figures in the strip) */}
+            <PageHero
+                locale={locale}
+                crumbs={crumbs}
+                eyebrow={`${st.name} · FusionEco solutions`}
+                title={industry.h1}
+                lead={industry.description}
+                chips={industry.modules}
+                actions={<HeroActions primary={{ href: '/book-demo', label: 'Book a Demo' }} secondary={{ href: '#challenges', label: `Explore ${st.name}` }} />}
+                visual={<ProductShot shot={st.shot} priority sizes="(max-width: 959px) 100vw, 620px" caption />}
+                strip={industry.stats.map((x) => ({ label: x.label, value: x.value }))}
+            />
 
-            {/* Hero */}
-            <section className={styles.industryHero}>
-                <div className={styles.heroBg} aria-hidden="true" />
-                <div className={styles.heroGlow} aria-hidden="true" />
-                <div className={`container ${styles.heroLayout}`}>
-                    <div className={styles.heroContent} data-anim-hero data-hero-intro>
-                        <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-                            <Link href="/">Home</Link><span className={styles.crumbSep} aria-hidden="true">/</span>
-                            <span>Industries</span><span className={styles.crumbSep} aria-hidden="true">/</span>
-                            <span className={styles.crumbCurrent} aria-current="page">{industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}</span>
-                        </nav>
-                        <span className={styles.heroIcon} aria-hidden="true">{getIcon(industry.icon, 28, '#fff')}</span>
-                        <h1>{industry.h1}</h1>
-                        <p className={styles.heroDesc}>{industry.description}</p>
-                        <div className={styles.heroCtas}>
-                            <Link href="/book-demo" className="btn btn-accent btn-lg">
-                                Get a Demo for {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}
+            {/* 3 — Industry problem */}
+            <Section id="problem" labelledBy="problem-title">
+                <div className={s.split}>
+                    <div className={s.stack}>
+                        <span className={`${s.pill} tone-rose`} data-anim="fade-in">The challenge</span>
+                        <h2 id="problem-title" data-anim="fade-up">{`What ${st.name} teams are up against`}</h2>
+                        <p data-anim="fade-up">{INDUSTRY_ENERGY[slug]}</p>
+                    </div>
+                    <ul className={styles.problems} data-anim-stagger="pop">
+                        {industry.painPoints.map((pain) => (
+                            <li key={pain}>
+                                <Pictogram name="warning" size={24} />
+                                <span>{pain}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </Section>
+
+            {/* 4 — How FusionEco addresses each challenge */}
+            <Section tint="light" id="challenges" labelledBy="challenges-title">
+                <SectionHeading
+                    id="challenges-title"
+                    eyebrow={`${st.name} operations priorities`}
+                    title="Operational outcomes first."
+                    accent="Technology where it adds value."
+                    sub={`The challenges facing ${st.name} teams — and how FusionEco answers each one.`}
+                />
+                <ol className={styles.pairs} data-anim-stagger="rise">
+                    {industry.painPoints.map((pain, i) => {
+                        const link = st.pairLinks[i];
+                        const linkName = SOLUTION_STORIES[link]?.name;
+                        const tone = PAIR_TONES[i % PAIR_TONES.length];
+                        return (
+                            <li key={pain} className={`${styles.pairCard} tone-${tone}`}>
+                                <div className={styles.pairProblem}>
+                                    <span className={styles.pairLabel}>Challenge {String(i + 1).padStart(2, '0')}</span>
+                                    <h3>{pain}</h3>
+                                </div>
+                                <div className={styles.pairSolution}>
+                                    <span className={styles.pairLabel}>How FusionEco solves it</span>
+                                    <p>{industry.solutions[i]}</p>
+                                    {linkName && (
+                                        <Link href={`/solutions/${link}`} className={styles.pairLink}>
+                                            Related solution: {linkName} <IconArrowRight size={14} />
+                                        </Link>
+                                    )}
+                                </div>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </Section>
+
+            {/* 5 — Relevant capabilities */}
+            <Section id="capabilities" labelledBy="capabilities-title">
+                <SectionHeading
+                    id="capabilities-title"
+                    eyebrow="Relevant platform capabilities"
+                    title={`FusionEco modules for ${st.name}`}
+                />
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {solutionSlugs.map((sl) => <SolutionCard key={sl} slug={sl} />)}
+                </div>
+            </Section>
+
+            {/* 6 — Product visual */}
+            <Section tint="light" id="product" labelledBy="product-title">
+                <SectionHeading id="product-title" eyebrow="In the product" title={SHOTS[visualShot].caption} sub={`A real FusionEco screen used by ${st.name} teams.`} />
+                <div className={styles.productShot} data-anim="clip">
+                    <ProductShot shot={visualShot} sizes="(max-width: 1023px) 100vw, 1000px" />
+                </div>
+            </Section>
+
+            {/* 7 — How it works */}
+            <Section id="how-it-works" labelledBy="how-title">
+                <SectionHeading id="how-title" eyebrow="How it works" title="From connection" accent="to measurable results" />
+                <StepChain steps={ENERGY_STEPS} label={`How FusionEco works for ${st.name}`} />
+            </Section>
+
+            {/* 8 — Connected architecture */}
+            <Section tint="dark" id="architecture" labelledBy="architecture-title">
+                <SectionHeading
+                    id="architecture-title"
+                    eyebrow="Connected architecture"
+                    title="Connect existing infrastructure to"
+                    accent="one operational view"
+                    sub="FusionEco reads live values from the equipment already in place through BMS connections — BACnet, Modbus, KNX, MQTT or API — and links them to the assets in your register, rather than forcing a rip-and-replace."
+                />
+                <FlowChain steps={st.flow} tone={st.tone} label={`${st.name} systems connected in FusionEco`} />
+            </Section>
+
+            {/* 9 — Business outcomes */}
+            <Section id="benefits" labelledBy="benefits-title">
+                <SectionHeading id="benefits-title" eyebrow="Business outcomes" title="What one platform gives" accent={`${st.name} teams`} />
+                <div className={s.grid4} data-anim-stagger="pop">
+                    {KEY_POINTS.slice(0, 4).map((k) => (
+                        <FeatureCard key={k.title} icon={k.icon} tone={k.tone} title={k.title} desc={k.desc} topBorder inline />
+                    ))}
+                </div>
+            </Section>
+
+            {/* 10 — Use case */}
+            <Section tint="warm" id="in-practice" labelledBy="practice-title">
+                <div className={s.split}>
+                    <div className={s.stack}>
+                        <span className={`${s.pill} tone-${st.tone}`} data-anim="fade-in">Use case</span>
+                        <h2 id="practice-title" data-anim="fade-up">{`How ${st.name} teams use FusionEco`}</h2>
+                        <InPractice role={st.inPractice.role} text={st.inPractice.text} tone={st.tone} />
+                        <Checklist items={industry.solutions} tone={st.tone} />
+                    </div>
+                    <div data-anim="slide-end">
+                        <ProductShot shot={SOLUTION_STORIES[st.pairLinks[0]].shots[0]} caption parallax />
+                    </div>
+                </div>
+            </Section>
+
+            {/* Other industries */}
+            <Section id="other-industries" labelledBy="other-title">
+                <SectionHeading id="other-title" eyebrow="Explore further" title="Other industries we serve" />
+                <ul className={styles.others} data-anim-stagger="list">
+                    {others.map((o) => (
+                        <li key={o.slug}>
+                            <Link href={`/industries/${o.slug}`} className={`${styles.other} tone-${INDUSTRY_STORIES[o.slug].tone}`}>
+                                <Pictogram name={INDUSTRY_PICTOGRAM[o.slug]} size={26} />
+                                <span>CAFM for {INDUSTRY_STORIES[o.slug].name}</span>
+                                <IconArrowRight size={14} />
                             </Link>
-                        </div>
-                    </div>
-                    <div className={styles.heroVisual}>
-                        <IndustryScene industry={industry} />
-                    </div>
-                </div>
-            </section>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
 
-            {/* Stats */}
-            <section className={styles.statsSection} data-play-on-view>
-                <div className="container">
-                    <div className={styles.statsStrip} data-anim-stagger="pop">
-                        {industry.stats.map((stat, i) => (
-                            <div key={i} className={styles.statCell}>
-                                <StatGauge value={stat.value} />
-                                <div className={styles.statValue} data-count>{stat.value}</div>
-                                <div className={styles.statLabel}>{stat.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Pain Points & Solutions */}
-            <section className="section">
-                <div className="container">
-                    <div className="section-head">
-                        <h2 className="section-title" data-anim="words"><SplitWords text="Challenges We Solve" /></h2>
-                    </div>
-                    <div className={styles.diagram} data-anim="scale" data-play-on-view>
-                        <TransformDiagram />
-                    </div>
-                    <div className={styles.comparisonGrid} data-anim-stagger="alt">
-                        <div className={styles.painCol}>
-                            <h3 className={styles.colTitle}><span className={styles.colIcon} aria-hidden="true"><IconX size={14} color="#ef4444" /></span> Industry Pain Points</h3>
-                            <ul className={styles.rowList}>
-                                {industry.painPoints.map((p, i) => (
-                                    <li key={i} className={styles.painItem}>
-                                        <span className={styles.xMark} aria-hidden="true">✕</span>{p}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        <div className={styles.solutionCol}>
-                            <h3 className={styles.colTitle}><span className={styles.colIcon} aria-hidden="true"><IconCheckCircle size={14} color="#10b981" /></span> How FusionEco Solves It</h3>
-                            <ul className={styles.rowList}>
-                                {industry.solutions.map((s, i) => (
-                                    <li key={i} className={styles.solutionItem}>
-                                        <span className={styles.checkMark} aria-hidden="true">✓</span>{s}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Modules */}
-            <section className="section section-light">
-                <div className="container">
-                    <div className="section-head">
-                        <h2 className="section-title" data-anim="words"><SplitWords text={`Modules for ${industry.h1.split(' in ')[0].replace('CAFM Software for ', '')}`} /></h2>
-                    </div>
-                    <div className={styles.modulesGrid} data-anim-stagger="pop">
-                        {industry.modules.map((mod, i) => (
-                            <div key={i} className={`ui-card ${styles.moduleTile}`}>
-                                <ModuleIcon name={mod} />
-                                <span className={styles.moduleName}>{mod}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className={styles.industryCta}>
-                <div className="container">
-                    <div className="cta-band" data-anim="panel">
-                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
-                        <div className="cta-band__copy">
-                            <h2>
-                                Ready to Transform Your {industry.h1.split(' in ')[0].replace('CAFM Software for ', '')} Operations?
-                            </h2>
-                            <p>
-                                Book a personalized demo and see FusionEco in action for your industry.
-                            </p>
-                        </div>
-                        <div className="cta-band__actions">
-                            <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            {/* 12 — CTA */}
+            <CtaBand
+                eyebrow="Discuss your industry use case"
+                title={`Ready to transform your ${st.name} operations?`}
+                sub="Book a personalized demo and see FusionEco in action for your industry."
+                secondary={{ href: '/industries', label: 'Explore FusionEco' }}
+            />
         </>
     );
 }

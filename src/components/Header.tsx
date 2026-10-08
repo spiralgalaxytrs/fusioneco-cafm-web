@@ -105,15 +105,15 @@ export default function Header() {
                         onMouseLeave={handleMouseLeave}
                         onBlur={handleBlur}
                     >
-                        <button className={`${styles.navLink} ${activeDropdown === 'solutions' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'solutions'} aria-haspopup="true" aria-controls="solutions-menu" onClick={() => setActiveDropdown(activeDropdown === 'solutions' ? null : 'solutions')}>
+                        <button className={`${styles.navLink} ${activeDropdown === 'solutions' ? styles.navLinkActive : ''} ${pathname?.startsWith('/solutions') ? styles.active : ''}`} aria-expanded={activeDropdown === 'solutions'} aria-haspopup="true" aria-controls="solutions-menu" onClick={() => setActiveDropdown(activeDropdown === 'solutions' ? null : 'solutions')}>
                             {t('solutions')}
                             <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'solutions' ? styles.chevronOpen : ''}`} />
                         </button>
                         <div id="solutions-menu" className={`${styles.megaDropdown} ${styles.solutionsDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
                                 <span className={styles.megaLabel}>Platform</span>
-                                <Link href="/solutions/cafm-software" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
-                                    View all →
+                                <Link href="/solutions" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
+                                    View all solutions →
                                 </Link>
                             </div>
                             <div className={`${styles.megaGrid} ${styles.megaGridTwoCol}`}>
@@ -137,13 +137,16 @@ export default function Header() {
                         onMouseLeave={handleMouseLeave}
                         onBlur={handleBlur}
                     >
-                        <button className={`${styles.navLink} ${activeDropdown === 'industries' ? styles.navLinkActive : ''}`} aria-expanded={activeDropdown === 'industries'} aria-haspopup="true" aria-controls="industries-menu" onClick={() => setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')}>
+                        <button className={`${styles.navLink} ${activeDropdown === 'industries' ? styles.navLinkActive : ''} ${pathname?.startsWith('/industries') ? styles.active : ''}`} aria-expanded={activeDropdown === 'industries'} aria-haspopup="true" aria-controls="industries-menu" onClick={() => setActiveDropdown(activeDropdown === 'industries' ? null : 'industries')}>
                             {t('industries')}
                             <IconChevronDown className={`${styles.chevron} ${activeDropdown === 'industries' ? styles.chevronOpen : ''}`} />
                         </button>
                         <div id="industries-menu" className={`${styles.megaDropdown} ${styles.industriesDropdown} ${activeDropdown === 'industries' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
                                 <span className={styles.megaLabel}>Industries</span>
+                                <Link href="/industries" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
+                                    View all industries →
+                                </Link>
                             </div>
                             <div className={styles.industryGrid}>
                                 {industryLinks.map((link) => (
@@ -202,7 +205,7 @@ export default function Header() {
             <div className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`} id="mobile-menu" aria-hidden={!mobileOpen} inert={!mobileOpen}>
                 <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
                     <div className={styles.mobileSection}>
-                        <p className={styles.mobileSectionTitle}>{t('solutions')}</p>
+                        <Link href="/solutions" className={styles.mobileSectionTitle} onClick={() => setMobileOpen(false)}>{t('solutions')} →</Link>
                         {solutionLinks.map((link) => (
                             <Link key={link.href} href={link.href} className={styles.mobileLink} onClick={() => setMobileOpen(false)}>
                                 <span className={styles.mobileLinkIcon}>{link.icon}</span>
@@ -211,7 +214,7 @@ export default function Header() {
                         ))}
                     </div>
                     <div className={styles.mobileSection}>
-                        <p className={styles.mobileSectionTitle}>{t('industries')}</p>
+                        <Link href="/industries" className={styles.mobileSectionTitle} onClick={() => setMobileOpen(false)}>{t('industries')} →</Link>
                         {industryLinks.map((link) => (
                             <Link key={link.href} href={link.href} className={styles.mobileLink} onClick={() => setMobileOpen(false)}>
                                 <span className={styles.mobileLinkIcon}>{link.icon}</span>

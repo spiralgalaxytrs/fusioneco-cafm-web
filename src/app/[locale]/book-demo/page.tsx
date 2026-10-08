@@ -5,20 +5,22 @@ import {
     IconBarChart, IconZap, IconWrench, IconPackage,
     IconCheckCircle, IconMessageCircle, IconShield, IconUsers
 } from '@/components/Icons';
+import { buildMetadata } from '@/lib/seo';
 import styles from './page.module.css';
-
-export const metadata: Metadata = {
-    title: 'Book Your Free Demo | FusionEco CAFM Platform',
-    description: 'Book a free 30-minute personalized demo of FusionEco — the smart CAFM & IoT platform. See exactly how we solve your facility management challenges. No commitment required.',
-    openGraph: {
-        title: 'Book a Free Demo — FusionEco CAFM Platform',
-        description: 'See the FusionEco CAFM platform in action. Book a personalized 30-minute walkthrough with our team.',
-    },
-};
 
 type Props = {
     params: Promise<{ locale: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    return buildMetadata({
+        path: '/book-demo',
+        locale,
+        title: 'Book Your Free Demo | FusionEco CAFM Platform',
+        description: 'Book a free 30-minute personalized demo of FusionEco — the smart CAFM & IoT platform. See exactly how we solve your facility management challenges. No commitment required.',
+    });
+}
 
 export default async function BookDemoPage({ params }: Props) {
     const { locale } = await params;
@@ -31,15 +33,10 @@ function BookDemoClient() {
 
     const eventSchema = {
         '@context': 'https://schema.org',
-        '@type': 'Event',
+        '@type': 'Service',
         name: 'FusionEco CAFM Platform Demo',
         description: 'Personalized 30-minute demo of the FusionEco CAFM & IoT platform',
-        eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode',
-        organizer: {
-            '@type': 'Organization',
-            name: 'FusionEco',
-            url: 'https://fusionaitechnologies.com',
-        },
+        provider: { '@id': 'https://fusionaitechnologies.com/#organization' },
     };
 
     return (

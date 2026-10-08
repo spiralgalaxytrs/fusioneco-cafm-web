@@ -35,7 +35,7 @@ export const metadata: Metadata = {
       url: '/og-image.jpg',
       width: 1200,
       height: 630,
-      alt: 'FusionEco CAFM Platform',
+      alt: 'FusionEco estate dashboard — CAFM and smart building platform',
     }],
   },
   twitter: {
@@ -52,9 +52,6 @@ export const metadata: Metadata = {
     icon: '/fusion-eco-icon.png',
     shortcut: '/fusion-eco-icon.png',
     apple: '/fusion-eco-icon.png',
-  },
-  verification: {
-    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
   },
 };
 

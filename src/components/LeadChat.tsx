@@ -1,20 +1,22 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { IconMessageCircle, IconX, IconSend, IconArrowRight } from './Icons';
+import { Link } from '@/i18n/routing';
+import { IconMessageCircle, IconX, IconArrowRight, IconCheckCircle } from './Icons';
+import { getIcon } from '@/utils/iconMap';
 import styles from './LeadChat.module.css';
 
 type ChatStep = 'welcome' | 'contact' | 'thankyou';
 
 const REQUIREMENT_OPTIONS = [
-    { label: 'CAFM & Maintenance', icon: '🔧' },
-    { label: 'IoT Energy Monitoring', icon: '⚡' },
-    { label: 'Asset Management', icon: '📦' },
-    { label: 'Vendor Management', icon: '👥' },
-    { label: 'Camera Monitoring', icon: '📷' },
-    { label: 'Smart Building', icon: '🏢' },
-    { label: 'Full Platform Demo', icon: '🚀' },
-    { label: 'Other', icon: '💬' },
+    { label: 'CAFM & Maintenance', icon: 'wrench' },
+    { label: 'IoT Energy Monitoring', icon: 'zap' },
+    { label: 'Asset Management', icon: 'package' },
+    { label: 'Vendor Management', icon: 'users' },
+    { label: 'Camera Monitoring', icon: 'camera' },
+    { label: 'Smart Building', icon: 'building' },
+    { label: 'Full Platform Demo', icon: 'layers' },
+    { label: 'Other', icon: 'message' },
 ];
 
 export default function LeadChat() {
@@ -101,7 +103,7 @@ export default function LeadChat() {
                                         className={styles.requirementBtn}
                                         onClick={() => handleRequirementSelect(opt.label)}
                                     >
-                                        <span className={styles.requirementIcon} aria-hidden="true">{opt.icon}</span>
+                                        <span className={styles.requirementIcon} aria-hidden="true">{getIcon(opt.icon, 18)}</span>
                                         <span className={styles.requirementLabel}>{opt.label}</span>
                                     </button>
                                 ))}
@@ -178,16 +180,16 @@ export default function LeadChat() {
                     {step === 'thankyou' && (
                         <div className={styles.thankYouScreen}>
                             <div className={styles.thankYouContent}>
-                                <div className={styles.thankYouEmoji} aria-hidden="true">🎉</div>
+                                <div className={styles.thankYouEmoji} aria-hidden="true"><IconCheckCircle size={40} /></div>
                                 <h3 className={styles.thankYouTitle}>You&apos;re all set!</h3>
                                 <p className={styles.thankYouSubtitle}>
                                     Our team will reach out within 24 hours with a personalized <strong>{selectedRequirement}</strong> demo.
                                 </p>
                                 <div className={styles.thankYouActions}>
-                                    <a href="/book-demo" className={styles.thankYouBtn}>
+                                    <Link href="/book-demo" className={styles.thankYouBtn}>
                                         Book a specific time slot
                                         <IconArrowRight size={14} />
-                                    </a>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

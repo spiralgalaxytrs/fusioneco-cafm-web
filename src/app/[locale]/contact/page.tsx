@@ -2,34 +2,41 @@ import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { IconMapPin, IconMail, IconPhone, IconMessageCircle } from '@/components/Icons';
+import { PageHero } from '@/components/site';
+import { buildMetadata } from '@/lib/seo';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-    title: 'Contact FusionEco | CAFM & Facility Management Platform',
-    description: 'Get in touch with the FusionEco team. Contact us for CAFM solutions, demos, partnerships, or support. Based in Dubai, serving UAE, Saudi Arabia, Qatar, and GCC.',
-};
-
 type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale } = await params;
+    return buildMetadata({
+        path: '/contact',
+        locale,
+        title: 'Contact FusionEco | CAFM & Facility Management Platform',
+        description: 'Get in touch with the FusionEco team. Contact us for CAFM solutions, demos, partnerships, or support. Based in Dubai, serving UAE, Saudi Arabia, Qatar, and GCC.',
+    });
+}
 
 export default async function ContactPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
-    return <ContactClient />;
+    return <ContactClient locale={locale} />;
 }
 
-function ContactClient() {
+function ContactClient({ locale }: { locale: string }) {
     const t = useTranslations('contact');
 
     return (
         <div className={styles.contactPage}>
-            <section className={styles.contactHero}>
-                <div className={styles.heroBg} aria-hidden="true" />
-                <div className={styles.heroGlow} aria-hidden="true" />
-                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
-                    <h1>{t('title')}</h1>
-                    <p className={styles.heroSubtitle}>{t('subtitle')}</p>
-                </div>
-            </section>
+            <PageHero
+                locale={locale}
+                crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}
+                eyebrow="Contact the FusionEco team"
+                title={t('title')}
+                lead={t('subtitle')}
+                chips={['CAFM solutions', 'Demos', 'Partnerships', 'Support']}
+            />
 
             <section className={`section section-light ${styles.contactSection}`}>
                 <div className="container">

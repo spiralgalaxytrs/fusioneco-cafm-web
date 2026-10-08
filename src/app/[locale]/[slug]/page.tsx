@@ -1,10 +1,23 @@
 import { setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getLocationBySlug, getAllLocationSlugs } from '@/data/locations';
-import SplitWords from '@/components/SplitWords';
-import styles from './page.module.css';
+import { industries } from '@/data/industries';
+import { absoluteUrl, buildMetadata, SITE_URL } from '@/lib/seo';
+import {
+    SolutionCard, IndustryCard, PageHero, HeroActions, Section, SectionHeading, Checklist, CtaBand, JsonLd, ProductShot, siteStyles as s,
+} from '@/components/site';
+
+/** Unknown slugs get a real 404 status instead of a streamed not-found page. */
+export const dynamicParams = false;
+
+/** Display names for the location pages (the h1s are SEO phrases, not names). */
+const REGION_NAMES: Record<string, string> = {
+    uae: 'the UAE',
+    'saudi-arabia': 'Saudi Arabia',
+    qatar: 'Qatar',
+    'gcc-middle-east': 'the GCC & Middle East',
+};
 
 export function generateStaticParams() {
     return getAllLocationSlugs().flatMap((slug) => [
@@ -13,88 +26,83 @@ export function generateStaticParams() {
     ]);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-    const { slug } = await params;
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale, slug } = await params;
     const location = getLocationBySlug(slug);
     if (!location) return {};
     return {
-        title: location.metaTitle,
-        description: location.metaDescription,
+        ...buildMetadata({ path: `/${slug}`, locale, title: location.metaTitle, description: location.metaDescription }),
         other: { 'geo.region': location.geoRegion },
     };
 }
-
-type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export default async function LocationPage({ params }: Props) {
     const { locale, slug } = await params;
     setRequestLocale(locale);
     const location = getLocationBySlug(slug);
     if (!location) notFound();
+    const region = REGION_NAMES[location.slug] ?? location.slug;
 
-    const localBusinessSchema = {
+    // Service area page for the software publisher (not a physical LocalBusiness listing).
+    const serviceSchema = {
         '@context': 'https://schema.org',
-        '@type': 'LocalBusiness',
-        name: 'FusionEco',
-        url: `https://fusionaitechnologies.com/${location.slug}`,
+        '@type': 'Service',
+        name: `FusionEco CAFM platform — ${region}`,
+        serviceType: 'Computer-aided facility management (CAFM) software',
+        url: absoluteUrl(`/${location.slug}`, locale),
         description: location.description,
         areaServed: location.geoRegion,
         availableLanguage: ['English', 'Arabic'],
+        provider: { '@id': `${SITE_URL}/#organization` },
     };
+
+    const featured = ['cafm-software', 'preventive-maintenance', 'iot-energy-management', 'asset-management', 'digital-twin', 'construction-to-operations'];
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+            <JsonLd data={serviceSchema} />
 
-            <section className={styles.locationHero}>
-                <div className={styles.heroBg} aria-hidden="true" />
-                <div className={styles.heroGlow} aria-hidden="true" />
-                <div className={`container ${styles.heroContent}`} data-anim-hero data-hero-intro>
-                    <span className={styles.flag}>{location.flag}</span>
-                    <h1>{location.h1}</h1>
-                    <p className={styles.heroDesc}>{location.description}</p>
-                    <Link href="/book-demo" className="btn btn-accent btn-lg">Book a Demo</Link>
-                </div>
-            </section>
+            <PageHero
+                locale={locale}
+                crumbs={[{ name: 'Home', path: '/' }, { name: region.replace(/^the /, ''), path: `/${location.slug}` }]}
+                eyebrow={`FusionEco in ${region}`}
+                title={location.h1}
+                lead={location.description}
+                chips={location.highlights.slice(0, 3)}
+                actions={<HeroActions primary={{ href: '/book-demo', label: 'Book a Demo' }} secondary={{ href: '/solutions', label: 'Explore solutions' }} />}
+                visual={<ProductShot shot="portfolio" priority sizes="(max-width: 959px) 100vw, 620px" />}
+            />
 
-            <section className="section">
-                <div className="container">
-                    <div className="split-layout">
-                        <div className="split-aside">
-                            <div className="section-head">
-                                <h2 className="section-title" data-anim="words"><SplitWords text={`Why FusionEco in ${location.h1.split('—')[0].trim()}`} /></h2>
-                            </div>
-                        </div>
-                        <div className="split-main">
-                            <div className={styles.highlightsGrid} data-anim-stagger="list">
-                                {location.highlights.map((h, i) => (
-                                    <div key={i} className={styles.highlightCard}>
-                                        <span className={styles.highlightCheck} aria-hidden="true">✓</span>
-                                        <span className={styles.highlightText}>{h}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
+            <Section id="why-local" labelledBy="why-title">
+                <div className={s.split}>
+                    <div className={s.stack}>
+                        <span className={s.pill} data-anim="fade-in">Why FusionEco in {region}</span>
+                        <h2 id="why-title" data-anim="fade-up">{`Built for facility teams in ${region}`}</h2>
+                        <Checklist items={location.highlights} tone="teal" />
+                    </div>
+                    <div data-anim="slide-end">
+                        <ProductShot shot="workOrders" caption parallax />
                     </div>
                 </div>
-            </section>
+            </Section>
 
-            <section className={`section-light ${styles.locationCta}`}>
-                <div className="container">
-                    <div className="cta-band" data-anim="panel">
-                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
-                        <div className="cta-band__copy">
-                            <h2 data-anim="words"><SplitWords text={`Ready to Get Started in ${location.h1.split('—')[0].trim()}?`} /></h2>
-                            <p>
-                                Book a personalized demo and see how FusionEco serves your regional needs.
-                            </p>
-                        </div>
-                        <div className="cta-band__actions">
-                            <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
-                        </div>
-                    </div>
+            <Section tint="light" id="solutions" labelledBy="solutions-title">
+                <SectionHeading id="solutions-title" eyebrow="Solutions" title={`Facility management software for ${region}`} />
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {featured.map((sl) => <SolutionCard key={sl} slug={sl} />)}
                 </div>
-            </section>
+            </Section>
+
+            <Section id="industries" labelledBy="industries-title">
+                <SectionHeading id="industries-title" eyebrow="Industries" title={`Industries we serve in ${region}`} />
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {industries.map((ind) => <IndustryCard key={ind.slug} slug={ind.slug} />)}
+                </div>
+            </Section>
+
+            <CtaBand title={`Ready to get started in ${region}?`} sub="Book a personalized demo and see how FusionEco serves your regional needs." />
         </>
     );
 }

@@ -2,41 +2,53 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { solutions, getSolutionBySlug, getAllSolutionSlugs } from '@/data/solutions';
+import { getSolutionBySlug, getAllSolutionSlugs } from '@/data/solutions';
+import { getIndustryBySlug } from '@/data/industries';
 import { getSolutionKeywords } from '@/data/seo-keywords';
+import { SHOTS, type Tone } from '@/data/platform';
+import { SOLUTION_STORIES, PART_META, INDUSTRY_STORIES, industriesForSolution } from '@/data/stories';
+import { PART_ARCHITECTURE } from '@/data/energy';
+import Pictogram, { SOLUTION_PICTOGRAM } from '@/components/Pictogram';
+import { buildMetadata, faqSchema } from '@/lib/seo';
 import { getIcon } from '@/utils/iconMap';
-import { IconChevronDown, IconArrowRight } from '@/components/Icons';
-import { SolutionSchematic, StepGlyph } from '@/components/visuals/SolutionVisuals';
-import SplitWords from '@/components/SplitWords';
+import {
+    SolutionCard, IndustryCard, PageHero, HeroActions, Section, SectionHeading, FeatureCard, ProductShot, FlowChain, Checklist,
+    InPractice, Outcomes, CtaBand, FaqCards, JsonLd, siteStyles as s,
+} from '@/components/site';
 import styles from './page.module.css';
 
+const CYCLE: Tone[] = ['teal', 'sky', 'indigo', 'amber', 'emerald', 'rose'];
+const cycleFrom = (start: Tone) => {
+    const i = CYCLE.indexOf(start);
+    return i < 0 ? CYCLE : [...CYCLE.slice(i), ...CYCLE.slice(0, i)];
+};
+
+/** Unknown slugs get a real 404 status instead of a streamed not-found page. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-    const slugs = getAllSolutionSlugs();
-    return slugs.flatMap((slug) => [
+    return getAllSolutionSlugs().flatMap((slug) => [
         { locale: 'en', slug },
         { locale: 'ar', slug },
     ]);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-    const { slug } = await params;
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { locale, slug } = await params;
     const solution = getSolutionBySlug(slug);
     if (!solution) return {};
-
-    return {
+    const story = SOLUTION_STORIES[slug];
+    return buildMetadata({
+        path: `/solutions/${slug}`,
+        locale,
         title: solution.metaTitle,
         description: solution.metaDescription,
         keywords: getSolutionKeywords(slug),
-        openGraph: {
-            title: solution.metaTitle,
-            description: solution.metaDescription,
-        },
-    };
+        image: { url: SHOTS[story.shots[0]].src, width: 1600, height: 900, alt: SHOTS[story.shots[0]].alt },
+    });
 }
-
-type Props = {
-    params: Promise<{ locale: string; slug: string }>;
-};
 
 export default async function SolutionPage({ params }: Props) {
     const { locale, slug } = await params;
@@ -44,179 +56,167 @@ export default async function SolutionPage({ params }: Props) {
 
     const solution = getSolutionBySlug(slug);
     if (!solution) notFound();
+    const story = SOLUTION_STORIES[slug];
+    const part = PART_META[story.part];
+    const tones = cycleFrom(story.tone);
+    const [heroShot, problemShot, darkShot] = story.shots;
+    // Layout varies by platform part so neighbouring solution pages don't read as copies.
+    const flip = story.part === 'bms' || story.part === 'dt' || story.part === 'ai';
 
-    const relatedSolutionData = solution.relatedSolutions
-        .map((s) => solutions.find((sol) => sol.slug === s))
-        .filter(Boolean);
+    const related = solution.relatedSolutions.map((r) => ({ slug: r, sol: getSolutionBySlug(r)!, st: SOLUTION_STORIES[r] })).filter((r) => r.sol);
+    const relatedIndustries = industriesForSolution(slug).map((k) => ({ slug: k, ind: getIndustryBySlug(k)!, st: INDUSTRY_STORIES[k] }));
 
-    // FAQPage Schema
-    const faqSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: solution.faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.q,
-            acceptedAnswer: {
-                '@type': 'Answer',
-                text: faq.a,
-            },
-        })),
-    };
-
-    // BreadcrumbList Schema
-    const breadcrumbSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fusionaitechnologies.com' },
-            { '@type': 'ListItem', position: 2, name: 'Solutions', item: 'https://fusionaitechnologies.com/solutions' },
-            { '@type': 'ListItem', position: 3, name: solution.h1, item: `https://fusionaitechnologies.com/solutions/${solution.slug}` },
-        ],
-    };
+    const crumbs = [
+        { name: 'Home', path: '/' },
+        { name: 'Solutions', path: '/solutions' },
+        { name: story.name, path: `/solutions/${slug}` },
+    ];
 
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+            {solution.faqs.length > 0 && <JsonLd data={faqSchema(solution.faqs)} />}
 
-            {/* Hero */}
-            <section className={styles.solutionHero}>
-                <div className={styles.heroBg} aria-hidden="true" />
-                <div className={styles.heroGlow} aria-hidden="true" />
-                <div className={`container ${styles.heroLayout}`}>
-                    <div className={styles.heroContent} data-anim-hero data-hero-intro>
-                        <nav className={styles.breadcrumb} aria-label="Breadcrumb" data-pt>
-                            <Link href="/">Home</Link>
-                            <span className={styles.crumbSep} aria-hidden="true">/</span>
-                            <span>Solutions</span>
-                            <span className={styles.crumbSep} aria-hidden="true">/</span>
-                            <span className={styles.crumbCurrent} aria-current="page">{solution.h1.split('—')[0].trim()}</span>
-                        </nav>
-                        <div className={styles.heroIcon} style={{ background: solution.gradient }} aria-hidden="true" data-pt>
-                            {getIcon(solution.icon, 28, '#fff')}
-                        </div>
-                        <h1 data-pt>{solution.h1}</h1>
-                        <p className={styles.heroDesc} data-pt>{solution.description}</p>
-                        <div className={styles.heroCtas} data-pt>
-                            <Link href="/book-demo" className="btn btn-accent btn-lg">
-                                See It In Action — Book Demo
-                            </Link>
-                        </div>
-                    </div>
-                    <div className={styles.heroVisual} data-pt data-hero-visual>
-                        <SolutionSchematic solution={solution} />
-                    </div>
-                </div>
-            </section>
+            {/* 1–2 — Breadcrumb + hero */}
+            <PageHero
+                locale={locale}
+                crumbs={crumbs}
+                eyebrow={part.label}
+                title={solution.h1}
+                lead={solution.description}
+                chips={solution.features.slice(0, 4).map((f) => f.title)}
+                actions={<HeroActions primary={{ href: '/book-demo', label: 'Book a Demo' }} secondary={{ href: '#how-fusioneco-solves-it', label: `Explore ${story.name}` }} />}
+                visual={<ProductShot shot={heroShot} priority sizes="(max-width: 959px) 100vw, 620px" caption />}
+                strip={solution.howItWorks.map((h) => ({ label: `Step ${h.step}`, value: h.title }))}
+            />
 
-            {/* Features */}
-            <section className="section" id="features">
-                <div className="container">
-                    <div className="section-head">
-                        <h2 className="section-title" data-anim="words"><SplitWords text="Key Features" /></h2>
-                        <p className="section-subtitle">Everything you need for {solution.h1.split('—')[0].trim().toLowerCase()}.</p>
+            {/* 3 — Problem */}
+            <Section id="challenge" labelledBy="challenge-title">
+                <div className={s.split}>
+                    <div className={s.stack}>
+                        <span className={`${s.pill} tone-rose`} data-anim="fade-in">The challenge</span>
+                        <h2 id="challenge-title" data-anim="fade-up">What problem does {story.name} solve?</h2>
+                        <p data-anim="fade-up">{story.challenge}</p>
+                        <div className={s.actions} data-anim="fade-up">
+                            <Link href="/book-demo" className="btn btn-primary">Evaluate {story.name}</Link>
+                            <a href="#capabilities" className="btn btn-outline">See key capabilities</a>
+                        </div>
                     </div>
-                    <div className={`bento ${styles.featuresGrid}`} data-anim-stagger="tilt">
-                        {solution.features.map((feature, i) => (
-                            <div key={i} className={`ui-card ${styles.featureCard}`}>
-                                <span className="icon-tile" aria-hidden="true">{getIcon(feature.icon, 22, 'var(--color-primary)')}</span>
-                                <h3>{feature.title}</h3>
-                                <p>{feature.desc}</p>
-                            </div>
+                    <ul className={styles.painGrid} data-anim-stagger="pop">
+                        {story.challengePoints.map((p) => (
+                            <li key={p} className={styles.pain}>
+                                <span className={styles.painIcon} aria-hidden="true">{getIcon('bell', 16)}</span>
+                                <span>{p}</span>
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
-            </section>
+            </Section>
 
-            {/* How It Works */}
-            <section className="section section-light" id="how-it-works">
-                <div className="container split-layout">
-                    <div className="split-aside">
-                        <div className="section-head">
-                            <h2 className="section-title" data-anim="words"><SplitWords text="How It Works" /></h2>
-                            <p className="section-subtitle">Get started with FusionEco in four simple steps.</p>
-                        </div>
+            {/* 4 — Solution explanation */}
+            <Section tint="dark" id="how-fusioneco-solves-it" labelledBy="solve-title">
+                <div className={`${s.split} ${s.splitWide} ${flip ? styles.flip : ''}`}>
+                    <div data-anim={flip ? 'slide-end' : 'slide-start'}>
+                        <ProductShot shot={darkShot} caption parallax />
                     </div>
-                    <div className={`split-main ${styles.steps}`} data-anim-stagger="rise">
-                        {solution.howItWorks.map((step, i) => (
-                            <div key={i} className={styles.step}>
-                                <div className={styles.stepMarker}>
-                                    <StepGlyph title={step.title} />
-                                    <div className={styles.stepNumber}>{step.step}</div>
-                                </div>
-                                <div className={styles.stepBody}>
-                                    <h3>{step.title}</h3>
-                                    <p>{step.desc}</p>
-                                </div>
-                                {i < solution.howItWorks.length - 1 && <div className={styles.stepConnector} aria-hidden="true" data-anim="draw" data-anim-delay="0.3" />}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* FAQ */}
-            <section className="section" id="faq">
-                <div className="container split-layout">
-                    <div className="split-aside">
-                        <div className="section-head">
-                            <h2 className="section-title" data-anim="words"><SplitWords text="Frequently Asked Questions" /></h2>
-                        </div>
-                    </div>
-                    <div className={`split-main ${styles.faqList}`} data-anim-stagger="list">
-                        {solution.faqs.map((faq, i) => (
-                            <details key={i} className={styles.faqItem}>
-                                <summary className={styles.faqQuestion}>
-                                    <h3>{faq.q}</h3>
-                                    <span className={styles.faqChevron} aria-hidden="true"><IconChevronDown size={14} /></span>
-                                </summary>
-                                <div className={styles.faqAnswer}>
-                                    <p>{faq.a}</p>
-                                </div>
-                            </details>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Related Solutions */}
-            <section className="section section-light" id="related">
-                <div className="container">
-                    <div className="section-head">
-                        <h2 className="section-title" data-anim="words"><SplitWords text="Related Solutions" /></h2>
-                    </div>
-                    <div className={styles.relatedGrid} data-anim-stagger="slide">
-                        {relatedSolutionData.map((rel) => rel && (
-                            <Link key={rel.slug} href={`/solutions/${rel.slug}`} className={`ui-card ${styles.relatedCard}`}>
-                                <span className={styles.relatedIcon} style={{ background: rel.gradient }} aria-hidden="true">{getIcon(rel.icon, 20, '#fff')}</span>
-                                <div className={styles.relatedBody}>
-                                    <h3>{rel.h1.split('—')[0].trim()}</h3>
-                                    <p>{rel.description.substring(0, 100)}...</p>
-                                </div>
-                                <span className={styles.relatedArrow} aria-hidden="true"><IconArrowRight size={18} /></span>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className={styles.solutionCta}>
-                <div className="container">
-                    <div className="cta-band" data-anim="panel">
-                        <div className={styles.ctaGlow} aria-hidden="true" data-parallax-x />
-                        <div className="cta-band__copy">
-                            <h2 data-anim="words"><SplitWords text="Ready to Get Started?" /></h2>
-                            <p>
-                                Book a 30-minute demo and see how FusionEco transforms your facility operations.
-                            </p>
-                        </div>
-                        <div className="cta-band__actions">
-                            <Link href="/book-demo" className="btn btn-accent btn-lg">Book Your Free Demo</Link>
+                    <div className={s.stack}>
+                        <span className={`${s.pill} ${styles.pillOnDark}`}>
+                            <Pictogram name={SOLUTION_PICTOGRAM[slug]} size={18} /> {part.label}
+                        </span>
+                        <h2 id="solve-title" data-anim="fade-up">How FusionEco solves it</h2>
+                        <p data-anim="fade-up">{story.summary}</p>
+                        <Checklist items={story.approach} tone={story.tone} />
+                        <div className={s.actions}>
+                            <Link href="/book-demo" className="btn btn-primary">Book a Demo</Link>
+                            <Link href="/pricing" className={s.btnGhostDark}>Get a Proposal</Link>
                         </div>
                     </div>
                 </div>
-            </section>
+            </Section>
+
+            {/* 5 — Key capabilities */}
+            <Section id="capabilities" labelledBy="capabilities-title">
+                <SectionHeading
+                    id="capabilities-title"
+                    eyebrow="Key capabilities"
+                    title={`Everything your team needs for ${story.name}.`}
+                    accent="Built in."
+                    sub={`${solution.features.length} capabilities included with FusionEco ${story.name}.`}
+                />
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {solution.features.map((f, i) => (
+                        <FeatureCard key={f.title} icon={f.icon} tone={tones[i % tones.length]} title={f.title} desc={f.desc} topBorder inline />
+                    ))}
+                </div>
+            </Section>
+
+            {/* 6 — Product visual */}
+            <Section tint="light" id="product" labelledBy="product-title">
+                <SectionHeading
+                    id="product-title"
+                    eyebrow="In the product"
+                    title={`${story.name} in the running platform`}
+                    sub={SHOTS[problemShot].caption}
+                />
+                <div className={styles.productShot} data-anim="clip">
+                    <ProductShot shot={problemShot} sizes="(max-width: 1023px) 100vw, 1000px" />
+                </div>
+            </Section>
+
+            {/* 7 — How it works */}
+            <Section tint="warm" id="how-it-works" labelledBy="how-title">
+                <SectionHeading id="how-title" eyebrow="How it works" title={`Getting started with ${story.name}`} sub="Four steps from set-up to everyday use." />
+                <FlowChain steps={solution.howItWorks.map((h) => ({ title: h.title, desc: h.desc }))} tone={story.tone} label={`How ${story.name} works`} />
+            </Section>
+
+            {/* 8 — Connected architecture */}
+            <Section tint="dark" id="architecture" labelledBy="arch-title">
+                <SectionHeading
+                    id="arch-title"
+                    eyebrow="Connected architecture"
+                    title="Where it fits in"
+                    accent="your building"
+                    sub="FusionEco works with the systems and records you already have — every part reads the same buildings, spaces and assets."
+                />
+                <FlowChain steps={PART_ARCHITECTURE[story.part]} tone={story.tone} label={`${story.name} architecture`} />
+            </Section>
+
+            {/* 9 — Business outcomes */}
+            <Section id="benefits" labelledBy="benefits-title">
+                <SectionHeading id="benefits-title" eyebrow="Business outcomes" title="What changes for" accent="your operations" />
+                <Outcomes items={story.outcomes.map((o, i) => ({ ...o, tone: tones[i % tones.length] }))} />
+            </Section>
+
+            {/* 10 — Use cases */}
+            <Section tint="light" id="use-cases" labelledBy="usecases-title">
+                <SectionHeading
+                    id="usecases-title"
+                    eyebrow="Use cases"
+                    title={`How teams use ${story.name}`}
+                    accent={relatedIndustries.length > 0 ? 'by industry' : undefined}
+                />
+                <div className={styles.usecase}>
+                    <InPractice text={story.inPractice} tone={story.tone} />
+                </div>
+                {relatedIndustries.length > 0 && (
+                    <div className={s.grid3} data-anim-stagger="rise">
+                        {relatedIndustries.map(({ slug: is, st }) => <IndustryCard key={is} slug={is} pair={Math.max(0, st.pairLinks.indexOf(slug))} />)}
+                    </div>
+                )}
+                <h3 className={styles.subHead}>Related solutions</h3>
+                <div className={s.grid3} data-anim-stagger="rise">
+                    {related.map(({ slug: rs }) => <SolutionCard key={rs} slug={rs} />)}
+                </div>
+            </Section>
+
+            {/* 11 — FAQ */}
+            <FaqCards title={`Questions about ${story.name}`} faqs={solution.faqs} tint="plain" sub="Concise answers based on the solution information on this page." />
+
+            {/* 12 — CTA */}
+            <CtaBand
+                title={`Ready to see ${story.name} in action?`}
+                sub="Book a 30-minute demo and see how FusionEco transforms your facility operations."
+                secondary={{ href: '/solutions', label: 'Explore FusionEco' }}
+            />
         </>
     );
 }
