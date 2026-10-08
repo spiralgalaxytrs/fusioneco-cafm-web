@@ -16,6 +16,7 @@ import styles from './Header.module.css';
 
 export default function Header() {
     const t = useTranslations('nav');
+    const tc = useTranslations('chrome');
     const tSolutions = useTranslations('solutions');
     const tIndustries = useTranslations('industries');
     const locale = useLocale();
@@ -63,19 +64,19 @@ export default function Header() {
     const switchLocale = locale === 'en' ? 'ar' : 'en';
 
     const solutionLinks = [
-        { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: <IconBuilding size={20} />, desc: 'All-in-one facility platform' },
-        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: <IconWrench size={20} />, desc: 'PPM scheduling & work orders' },
-        { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: <IconZap size={20} />, desc: 'Smart energy & HVAC control' },
-        { href: '/solutions/asset-management', label: tSolutions('asset'), icon: <IconPackage size={20} />, desc: 'Full lifecycle asset tracking' },
-        { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: 'Contractor dispatch & SLAs' },
-        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: 'CCTV & NVR uptime alerts' },
-        { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: 'BMS integration & IoT' },
-        { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: 'Live 3D building & BIM view' },
-        { href: '/solutions/ai-agents', label: tSolutions('ai'), icon: <IconSparkles size={20} />, desc: 'Agents, NORA & predictions' },
-        { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: 'Permits, isolations & approvals' },
-        { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: 'RFQ, PO, invoices & stock' },
-        { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: 'Clean handover with COBie' },
-        { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: 'Doors, alarms & muster' },
+        { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: <IconBuilding size={20} />, desc: tc('desc_cafm') },
+        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: <IconWrench size={20} />, desc: tc('desc_maintenance') },
+        { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: <IconZap size={20} />, desc: tc('desc_energy') },
+        { href: '/solutions/asset-management', label: tSolutions('asset'), icon: <IconPackage size={20} />, desc: tc('desc_asset') },
+        { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: tc('desc_vendor') },
+        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: tc('desc_camera') },
+        { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: tc('desc_smartBuilding') },
+        { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: tc('desc_digitalTwin') },
+        { href: '/solutions/ai-agents', label: tSolutions('ai'), icon: <IconSparkles size={20} />, desc: tc('desc_ai') },
+        { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: tc('desc_ptw') },
+        { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: tc('desc_procurement') },
+        { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: tc('desc_c2o') },
+        { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: tc('desc_accessControl') },
     ];
 
     const industryLinks = [
@@ -91,13 +92,13 @@ export default function Header() {
         <header className={`${styles.header} ${isScrolled || mobileOpen ? styles.scrolled : ''}`}>
             <div className={`container ${styles.headerInner}`}>
                 {/* Logo */}
-                <Link href="/" className={styles.logo} aria-label="FusionEco home">
+                <Link href="/" className={styles.logo} aria-label={tc('home')}>
                     <span className={styles.logoIcon}><IconHexagon size={22} /></span>
                     <span className={styles.logoText}>Fusion<span className={styles.logoAccent}>Eco</span></span>
                 </Link>
 
                 {/* Desktop Navigation */}
-                <nav className={styles.nav} id="main-nav" aria-label="Main">
+                <nav className={styles.nav} id="main-nav" aria-label={tc('mainNav')}>
                     {/* Solutions Mega-Dropdown */}
                     <div
                         className={styles.navItem}
@@ -111,9 +112,9 @@ export default function Header() {
                         </button>
                         <div id="solutions-menu" className={`${styles.megaDropdown} ${styles.solutionsDropdown} ${activeDropdown === 'solutions' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
-                                <span className={styles.megaLabel}>Platform</span>
+                                <span className={styles.megaLabel}>{tc('platform')}</span>
                                 <Link href="/solutions" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
-                                    View all solutions →
+                                    {tc('viewAllSolutions')}
                                 </Link>
                             </div>
                             <div className={`${styles.megaGrid} ${styles.megaGridTwoCol}`}>
@@ -143,9 +144,9 @@ export default function Header() {
                         </button>
                         <div id="industries-menu" className={`${styles.megaDropdown} ${styles.industriesDropdown} ${activeDropdown === 'industries' ? styles.megaDropdownVisible : ''}`}>
                             <div className={styles.megaHeader}>
-                                <span className={styles.megaLabel}>Industries</span>
+                                <span className={styles.megaLabel}>{t('industries')}</span>
                                 <Link href="/industries" className={styles.megaViewAll} onClick={() => setActiveDropdown(null)}>
-                                    View all industries →
+                                    {tc('viewAllIndustries')}
                                 </Link>
                             </div>
                             <div className={styles.industryGrid}>
@@ -164,7 +165,7 @@ export default function Header() {
                     </Link>
 
                     <Link href="/blog" className={`${styles.navLink} ${pathname?.startsWith('/blog') ? styles.active : ''}`} aria-current={pathname?.startsWith('/blog') ? 'page' : undefined}>
-                        Blog
+                        {t('blog')}
                     </Link>
 
                     <Link href="/about" className={`${styles.navLink} ${pathname === '/about' ? styles.active : ''}`} aria-current={pathname === '/about' ? 'page' : undefined}>
@@ -178,7 +179,7 @@ export default function Header() {
 
                 {/* Actions */}
                 <div className={styles.actions}>
-                    <Link href={pathname || '/'} locale={switchLocale} className={styles.langSwitch} aria-label={locale === 'en' ? 'Switch to Arabic' : 'Switch to English'}>
+                    <Link href={pathname || '/'} locale={switchLocale} className={styles.langSwitch} aria-label={locale === 'en' ? tc('switchToArabic') : tc('switchToEnglish')}>
                         <IconGlobe size={16} />
                         <span>{locale === 'en' ? 'عربي' : 'EN'}</span>
                     </Link>
@@ -189,7 +190,7 @@ export default function Header() {
                     <button
                         className={`${styles.hamburger} ${mobileOpen ? styles.hamburgerOpen : ''}`}
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                        aria-label={mobileOpen ? tc('closeMenu') : tc('openMenu')}
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-menu"
                         id="mobile-menu-toggle"
@@ -203,7 +204,7 @@ export default function Header() {
 
             {/* Mobile Menu */}
             <div className={`${styles.mobileMenu} ${mobileOpen ? styles.mobileMenuOpen : ''}`} id="mobile-menu" aria-hidden={!mobileOpen} inert={!mobileOpen}>
-                <nav className={`container ${styles.mobileNav}`} aria-label="Mobile">
+                <nav className={`container ${styles.mobileNav}`} aria-label={tc('mobileNav')}>
                     <div className={styles.mobileSection}>
                         <Link href="/solutions" className={styles.mobileSectionTitle} onClick={() => setMobileOpen(false)}>{t('solutions')} →</Link>
                         {solutionLinks.map((link) => (
@@ -224,7 +225,7 @@ export default function Header() {
                     </div>
                     <div className={styles.mobileDivider} />
                     <Link href="/pricing" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('pricing')}</Link>
-                    <Link href="/blog" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>Blog</Link>
+                    <Link href="/blog" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('blog')}</Link>
                     <Link href="/about" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('about')}</Link>
                     <Link href="/contact" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('contact')}</Link>
                     <Link href={pathname || '/'} locale={switchLocale} className={styles.mobileLangLink} onClick={() => setMobileOpen(false)}>

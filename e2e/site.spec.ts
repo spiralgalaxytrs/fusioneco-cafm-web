@@ -270,3 +270,38 @@ test.describe('hero slider', () => {
         await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
     });
 });
+
+test.describe('arabic localisation', () => {
+    const AR = ['/ar', '/ar/solutions', '/ar/solutions/cafm-software', '/ar/solutions/ai-agents', '/ar/industries', '/ar/industries/shopping-malls', '/ar/about', '/ar/pricing', '/ar/book-demo', '/ar/blog', '/ar/blog/smart-building-management-guide-gcc', '/ar/uae'];
+    // Product names, protocols and standards stay in Latin script by design.
+    const ALLOW = /^(FusionEco|CAFM|BMS|IoT|HVAC|AHU|CCTV|NVR|DVR|UPS|SLA|QR|AI|PPM|COBie|BIM|IFC|BACnet|Modbus|KNX|MQTT|API|OPC-UA|LoRaWAN|WiFi|ONVIF|LEED|WELL|CO2|CSRD|ESRS|NORA|Flow|FU|OCR|AMC|ISO|PTW|C2O|FM|DT|MEP|Excel|CSV|Fusion|Eco|Technologies|AI|Planon|Archibus|Eptura|IWMS|SaaS|ERP|Fortune|Hikvision|Dahua|Axis|Google|Sheets|PowerPoint|PDF|GPS|Computer-Aided|Facility|Management)$/;
+    for (const route of AR) {
+        test(`no untranslated English on ${route}`, async ({ page }) => {
+            await page.goto(route, { waitUntil: 'domcontentloaded' });
+            expect(await page.getAttribute('html', 'dir')).toBe('rtl');
+            const texts = await page.evaluate(() => {
+                const out: string[] = [];
+                const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                while (w.nextNode()) {
+                    const el = w.currentNode.parentElement;
+                    if (!el || el.closest('script,style,svg,[aria-hidden="true"]')) continue;
+                    const t = w.currentNode.textContent?.trim();
+                    if (t) out.push(t);
+                }
+                document.querySelectorAll('[alt],[aria-label],[placeholder]').forEach((e) =>
+                    ['alt', 'aria-label', 'placeholder'].forEach((a) => { const v = e.getAttribute(a); if (v) out.push(v); }));
+                return out;
+            });
+            const english = texts.filter((t) => {
+                let run = 0;
+                for (const word of t.split(/\s+/)) {
+                    const w = word.replace(/[.,:;!?()"“”·—–/-]+/g, '');
+                    run = /^[A-Za-z][A-Za-z'’&]*$/.test(w) && !ALLOW.test(w) ? run + 1 : 0;
+                    if (run >= 3) return true;
+                }
+                return false;
+            });
+            expect(english).toEqual([]);
+        });
+    }
+});

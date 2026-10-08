@@ -5,7 +5,10 @@ import { Link } from '@/i18n/routing';
 import { blogPosts, getBlogPostBySlug, getAllBlogSlugs } from '@/data/blog-posts';
 import { getBlogKeywords } from '@/data/seo-keywords';
 import { PageHero, CtaBand } from '@/components/site';
-import { buildMetadata, absoluteUrl, SITE_URL } from '@/lib/seo';
+import { buildMetadata, absoluteUrl, localePath, SITE_URL } from '@/lib/seo';
+import { localizer } from '@/i18n/content';
+import { localizePost } from '@/data/blog-posts-i18n';
+import { SOLUTION_STORIES } from '@/data/stories';
 import SplitWords from '@/components/SplitWords';
 import { IconArrowRight } from '@/components/Icons';
 import styles from './page.module.css';
@@ -23,8 +26,9 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug, locale } = await params;
-    const post = getBlogPostBySlug(slug);
-    if (!post) return { title: 'Not Found' };
+    const L = localizer(locale);
+    const post = localizePost(getBlogPostBySlug(slug), locale);
+    if (!post) return { title: L('Not Found') };
     const meta = buildMetadata({
         path: `/blog/${slug}`,
         locale,
@@ -40,19 +44,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
     const { slug, locale } = await params;
     setRequestLocale(locale);
-    const post = getBlogPostBySlug(slug);
+    const L = localizer(locale);
+    const post = localizePost(getBlogPostBySlug(slug), locale);
 
     if (!post) return notFound();
 
     const relatedPosts = post.relatedPosts
-        .map((s) => blogPosts.find((p) => p.slug === s))
+        .map((s) => localizePost(blogPosts.find((p) => p.slug === s), locale))
         .filter(Boolean);
 
     const categoryLabels: Record<string, string> = {
-        guide: 'Guide',
-        'case-study': 'Case Study',
-        comparison: 'Comparison',
-        industry: 'Industry',
+        guide: L('Guide'),
+        'case-study': L('Case Study'),
+        comparison: L('Comparison'),
+        industry: L('Industry'),
     };
 
     // Article JSON-LD + BreadcrumbList
@@ -63,11 +68,11 @@ export default async function BlogPostPage({ params }: Props) {
             headline: post.title,
             description: post.metaDescription,
             datePublished: post.publishDate,
-            author: { '@type': 'Organization', name: 'FusionEco' },
+            author: { '@type': 'Organization', name: L('FusionEco') },
             image: post.heroImage ? `${SITE_URL}${post.heroImage}` : `${SITE_URL}/og-image.jpg`,
             publisher: {
                 '@type': 'Organization',
-                name: 'FusionEco',
+                name: L('FusionEco'),
                 url: SITE_URL,
                 logo: { '@type': 'ImageObject', url: `${SITE_URL}/fusion-eco.png` },
             },
@@ -78,8 +83,8 @@ export default async function BlogPostPage({ params }: Props) {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', locale) },
-                { '@type': 'ListItem', position: 2, name: 'Blog', item: absoluteUrl('/blog', locale) },
+                { '@type': 'ListItem', position: 1, name: L('Home'), item: absoluteUrl('/', locale) },
+                { '@type': 'ListItem', position: 2, name: L('Blog'), item: absoluteUrl('/blog', locale) },
                 { '@type': 'ListItem', position: 3, name: post.title, item: absoluteUrl(`/blog/${post.slug}`, locale) },
             ],
         },
@@ -97,7 +102,8 @@ export default async function BlogPostPage({ params }: Props) {
                 .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
                 .replace(/\*(.+?)\*/g, '<em>$1</em>')
                 .replace(/`(.+?)`/g, '<code>$1</code>')
-                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
+                    `<a href="${href.startsWith('/') && !href.startsWith('/images/') ? localePath(href, locale) : href}">${label}</a>`);
         };
 
         for (let i = 0; i < lines.length; i++) {
@@ -218,14 +224,14 @@ export default async function BlogPostPage({ params }: Props) {
             {/* Header — breadcrumb trail is visual only; BreadcrumbList is in the schemas above */}
             <PageHero
                 locale={locale}
-                eyebrow={`${categoryLabels[post.category]} · ${post.readTime} read · ${new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`}
+                eyebrow={L('{category} · {readTime} read · {date}', { category: categoryLabels[post.category], readTime: post.readTime, date: new Date(post.publishDate).toLocaleDateString(locale === 'ar' ? 'ar-AE' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' }) })}
                 title={post.title}
                 lead={post.excerpt}
                 extra={
-                    <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-                        <Link href="/">Home</Link>
+                    <nav className={styles.breadcrumbs} aria-label={L('Breadcrumb')}>
+                        <Link href="/">{L('Home')}</Link>
                         <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
-                        <Link href="/blog">Blog</Link>
+                        <Link href="/blog">{L('Blog')}</Link>
                         <span className={styles.breadcrumbSep} aria-hidden="true">/</span>
                         <span className={styles.breadcrumbCurrent} aria-current="page">{categoryLabels[post.category]}</span>
                     </nav>
@@ -253,11 +259,11 @@ export default async function BlogPostPage({ params }: Props) {
                     {post.relatedSolutions.length > 0 && (
                         <aside className={styles.articleAside}>
                             <div className={styles.solutionsCta} data-anim="scale">
-                                <h3>Explore Related Solutions</h3>
+                                <h3>{L('Explore Related Solutions')}</h3>
                                 <div className={styles.solutionLinks} data-anim-stagger="pop">
                                     {post.relatedSolutions.map((sol) => (
                                         <Link key={sol} href={`/solutions/${sol}`} className={styles.solutionLink}>
-                                            {sol.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())} →
+                                            {SOLUTION_STORIES[sol] ? L(SOLUTION_STORIES[sol].name) : sol.replace(/-/g, ' ')} →
                                         </Link>
                                     ))}
                                 </div>
@@ -272,7 +278,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <section className="section section-light">
                     <div className="container">
                         <div className="section-head">
-                            <h2 className="section-title" data-anim="words"><SplitWords text="Related Articles" /></h2>
+                            <h2 className="section-title" data-anim="words"><SplitWords text={L('Related Articles')} /></h2>
                         </div>
                         <div className={styles.relatedGrid} data-anim-stagger="rise">
                             {relatedPosts.map((rp) => rp && (
@@ -280,7 +286,7 @@ export default async function BlogPostPage({ params }: Props) {
                                     <span className={styles.relatedCategory}>{categoryLabels[rp.category]}</span>
                                     <h3>{rp.title}</h3>
                                     <span className={styles.relatedRead}>
-                                        {rp.readTime} read
+                                        {L('{readTime} read', { readTime: rp.readTime })}
                                         <span className={styles.relatedArrow} aria-hidden="true"><IconArrowRight size={16} /></span>
                                     </span>
                                 </Link>
@@ -290,7 +296,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </section>
             )}
 
-            <CtaBand title="See how FusionEco solves this in your buildings" sub="Book a personalized 30-minute demo of the FusionEco CAFM platform." />
+            <CtaBand title={L('See how FusionEco solves this in your buildings')} sub={L('Book a personalized 30-minute demo of the FusionEco CAFM platform.')} />
         </>
     );
 }

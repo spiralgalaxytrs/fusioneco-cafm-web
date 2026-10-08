@@ -152,7 +152,13 @@
     "phone": "WhatsApp Number",
     "country": "Country",
     "useCase": "What are you looking to solve?",
-    "useCaseOptions": ["PPM & Maintenance", "Energy Management", "Asset Tracking", "Vendor Management", "All of the Above"],
+    "useCaseOptions": [
+      "PPM & Maintenance",
+      "Energy Management",
+      "Asset Tracking",
+      "Vendor Management",
+      "All of the Above"
+    ],
     "submit": "Book My Demo",
     "benefits": [
       "Personalized walkthrough — not a generic pitch",
@@ -269,19 +275,43 @@
         "name": "Starter",
         "price": "Contact Us",
         "desc": "For single facilities getting started with digital FM",
-        "features": ["Up to 500 assets", "PPM scheduling", "Work order management", "Mobile app access", "Email support", "Basic reporting"]
+        "features": [
+          "Up to 500 assets",
+          "PPM scheduling",
+          "Work order management",
+          "Mobile app access",
+          "Email support",
+          "Basic reporting"
+        ]
       },
       {
         "name": "Professional",
         "price": "Contact Us",
         "desc": "For growing portfolios with advanced needs",
-        "features": ["Up to 5,000 assets", "Everything in Starter", "IoT energy monitoring", "Vendor management", "SLA tracking", "Advanced analytics", "Priority support"]
+        "features": [
+          "Up to 5,000 assets",
+          "Everything in Starter",
+          "IoT energy monitoring",
+          "Vendor management",
+          "SLA tracking",
+          "Advanced analytics",
+          "Priority support"
+        ]
       },
       {
         "name": "Enterprise",
         "price": "Contact Us",
         "desc": "For large-scale operations and government entities",
-        "features": ["Unlimited assets", "Everything in Professional", "Camera health monitoring", "Custom integrations", "Dedicated account manager", "On-premise option", "24/7 support", "SLA guarantee"]
+        "features": [
+          "Unlimited assets",
+          "Everything in Professional",
+          "Camera health monitoring",
+          "Custom integrations",
+          "Dedicated account manager",
+          "On-premise option",
+          "24/7 support",
+          "SLA guarantee"
+        ]
       }
     ]
   },
@@ -290,5 +320,70 @@
     "subtitle": "The page you're looking for doesn't exist or has been moved.",
     "home": "Go to Homepage",
     "demo": "Book a Demo"
+  },
+  "chrome": {
+    "home": "FusionEco home",
+    "mainNav": "Main",
+    "mobileNav": "Mobile",
+    "platform": "Platform",
+    "viewAllSolutions": "View all solutions →",
+    "viewAllIndustries": "View all industries →",
+    "blog": "Blog",
+    "switchToArabic": "Switch to Arabic",
+    "switchToEnglish": "Switch to English",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "desc_cafm": "All-in-one facility platform",
+    "desc_maintenance": "PPM scheduling & work orders",
+    "desc_energy": "Smart energy & HVAC control",
+    "desc_asset": "Full lifecycle asset tracking",
+    "desc_vendor": "Contractor dispatch & SLAs",
+    "desc_camera": "CCTV & NVR uptime alerts",
+    "desc_smartBuilding": "BMS integration & IoT",
+    "desc_digitalTwin": "Live 3D building & BIM view",
+    "desc_ai": "Agents, NORA & predictions",
+    "desc_ptw": "Permits, isolations & approvals",
+    "desc_procurement": "RFQ, PO, invoices & stock",
+    "desc_c2o": "Clean handover with COBie",
+    "desc_accessControl": "Doors, alarms & muster",
+    "badgeIso": "ISO Certified",
+    "badgeLeed": "LEED Compatible",
+    "badgeVision": "Vision 2030",
+    "contactUs": "Contact Us",
+    "whatsappSales": "WhatsApp Sales",
+    "resources": "Resources",
+    "blogInsights": "Blog & Insights",
+    "cafmGuide": "CAFM Guide",
+    "allSolutions": "All Solutions",
+    "allIndustries": "All Industries",
+    "copyright": "FusionEco by Fusion AI Technologies.",
+    "chatLabel": "FusionEco chat",
+    "closeChat": "Close chat",
+    "openChat": "Open chat",
+    "goBack": "Go back",
+    "chatWelcome": "What can we help you with?",
+    "chatWelcomeSub": "Pick what you’re interested in — we’ll connect you with the right team.",
+    "almostThere": "Almost there!",
+    "yourName": "Your name",
+    "workEmail": "Work email",
+    "phoneOptional": "Phone / WhatsApp (optional)",
+    "sending": "Sending...",
+    "getMyDemo": "Get My Demo",
+    "allSet": "You’re all set!",
+    "poweredBy": "Powered by",
+    "chatBubble": "Need help choosing the right CAFM solution?",
+    "chatWithUs": "Chat with us →",
+    "req_cafm": "CAFM & Maintenance",
+    "req_energy": "IoT Energy Monitoring",
+    "req_asset": "Asset Management",
+    "req_vendor": "Vendor Management",
+    "req_camera": "Camera Monitoring",
+    "req_smart": "Smart Building",
+    "req_full": "Full Platform Demo",
+    "req_other": "Other",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "whatsappMessage": "Hello! I'm interested in learning more about FusionEco CAFM platform.",
+    "thankYou": "Our team will reach out within 24 hours with a personalized {requirement} demo.",
+    "bookSlot": "Book a specific time slot"
   }
 }

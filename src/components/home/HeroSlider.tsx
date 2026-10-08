@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { HERO_SLIDES } from '@/data/energy';
 import styles from './Home.module.css';
 
 const INTERVAL = 6500;
@@ -12,7 +11,11 @@ const INTERVAL = 6500;
  * (including the transparent header). Crossfades on a timer; pauses on hover, focus, hidden tab
  * and prefers-reduced-motion (manual dots only).
  */
-export default function HeroSlider() {
+type Slide = { src: string; label: string; alt: string };
+type Labels = { region: string; show: string; of: string };
+const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
+
+export default function HeroSlider({ slides: HERO_SLIDES, labels }: { slides: Slide[]; labels: Labels }) {
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
     const reduce = useRef(false);
@@ -25,14 +28,15 @@ export default function HeroSlider() {
         return () => mq.removeEventListener('change', onChange);
     }, []);
 
+    const count = HERO_SLIDES.length;
     useEffect(() => {
         if (paused) return;
         const id = window.setInterval(() => {
             if (reduce.current || document.hidden) return;
-            setIndex((i) => (i + 1) % HERO_SLIDES.length);
+            setIndex((i) => (i + 1) % count);
         }, INTERVAL);
         return () => window.clearInterval(id);
-    }, [paused]);
+    }, [paused, count]);
 
     const go = useCallback((i: number) => setIndex(i), []);
 
@@ -41,7 +45,7 @@ export default function HeroSlider() {
             className={styles.slider}
             role="region"
             aria-roledescription="carousel"
-            aria-label="FusionEco product views"
+            aria-label={labels.region}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onFocus={() => setPaused(true)}
@@ -55,7 +59,7 @@ export default function HeroSlider() {
                         className={`${styles.slide} ${active ? styles.slideActive : ''}`}
                         role="group"
                         aria-roledescription="slide"
-                        aria-label={`${i + 1} of ${HERO_SLIDES.length}: ${slide.label}`}
+                        aria-label={fill(labels.of, { i: i + 1, n: HERO_SLIDES.length, label: slide.label })}
                         aria-hidden={!active}
                     >
                         <Image
@@ -80,7 +84,7 @@ export default function HeroSlider() {
                         key={slide.label}
                         type="button"
                         className={`${styles.dot} ${i === index ? styles.dotActive : ''}`}
-                        aria-label={`Show slide ${i + 1}: ${slide.label}`}
+                        aria-label={fill(labels.show, { n: i + 1, label: slide.label })}
                         aria-current={i === index ? 'true' : undefined}
                         onClick={() => go(i)}
                     />

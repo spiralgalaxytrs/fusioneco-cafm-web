@@ -4,17 +4,20 @@ import type { Metadata } from 'next';
 import { IconMapPin, IconMail, IconPhone, IconMessageCircle } from '@/components/Icons';
 import { PageHero } from '@/components/site';
 import { buildMetadata } from '@/lib/seo';
+import { localizer } from '@/i18n/content';
+import { useLocale } from 'next-intl';
 import styles from './page.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const L = localizer(locale);
     return buildMetadata({
         path: '/contact',
         locale,
-        title: 'Contact FusionEco | CAFM & Facility Management Platform',
-        description: 'Get in touch with the FusionEco team. Contact us for CAFM solutions, demos, partnerships, or support. Based in Dubai, serving UAE, Saudi Arabia, Qatar, and GCC.',
+        title: L('Contact FusionEco | CAFM & Facility Management Platform'),
+        description: L('Get in touch with the FusionEco team. Contact us for CAFM solutions, demos, partnerships, or support. Based in Dubai, serving UAE, Saudi Arabia, Qatar, and GCC.'),
     });
 }
 
@@ -25,17 +28,18 @@ export default async function ContactPage({ params }: Props) {
 }
 
 function ContactClient({ locale }: { locale: string }) {
+    const L = localizer(useLocale());
     const t = useTranslations('contact');
 
     return (
         <div className={styles.contactPage}>
             <PageHero
                 locale={locale}
-                crumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]}
-                eyebrow="Contact the FusionEco team"
+                crumbs={[{ name: L('Home'), path: '/' }, { name: L('Contact'), path: '/contact' }]}
+                eyebrow={L('Contact the FusionEco team')}
                 title={t('title')}
                 lead={t('subtitle')}
-                chips={['CAFM solutions', 'Demos', 'Partnerships', 'Support']}
+                chips={['CAFM solutions', 'Demos', 'Partnerships', 'Support'].map((c) => L(c))}
             />
 
             <section className={`section section-light ${styles.contactSection}`}>

@@ -6,11 +6,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link } from '@/i18n/routing';
 import { IconArrowRight } from '@/components/Icons';
 import { getIcon } from '@/utils/iconMap';
-import { PLATFORM_PARTS, SHOTS } from '@/data/platform';
+import type { PlatformPart, Shot, ShotKey } from '@/data/platform';
 import styles from './Home.module.css';
 
 /** Five connected parts of the platform as an accessible tab set with the real product screen for each. */
-export default function PlatformTabs() {
+type Labels = { tablist: string; explore: string };
+
+export default function PlatformTabs({ parts: PLATFORM_PARTS, shots: SHOTS, labels }: { parts: PlatformPart[]; shots: Record<ShotKey, Shot>; labels: Labels }) {
     const [active, setActive] = useState(0);
     const reduce = useReducedMotion();
     const part = PLATFORM_PARTS[active];
@@ -30,7 +32,7 @@ export default function PlatformTabs() {
 
     return (
         <div className={styles.tabs}>
-            <div className={styles.tabList} role="tablist" aria-orientation="vertical" aria-label="Platform parts">
+            <div className={styles.tabList} role="tablist" aria-orientation="vertical" aria-label={labels.tablist}>
                 {PLATFORM_PARTS.map((p, i) => {
                     const selected = i === active;
                     return (
@@ -79,7 +81,7 @@ export default function PlatformTabs() {
                                 {part.points.map((pt) => <li key={pt}>{pt}</li>)}
                             </ul>
                             <Link href={part.href} className={styles.tabLink}>
-                                Explore {part.title.toLowerCase()} <IconArrowRight size={14} />
+                                {labels.explore.replace('{name}', part.title)} <IconArrowRight size={14} />
                             </Link>
                         </div>
                     </motion.div>

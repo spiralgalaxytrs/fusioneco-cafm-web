@@ -489,3 +489,17 @@
     }
 }
 
+
+/* RTL desktop: copy sits on the right, so the illustration (content on its right half) takes the left side */
+@media (min-width: 960px) {
+    [dir='rtl'] .slider {
+        inset: 0 44% var(--ticker-h, 46px) 0;
+    }
+
+    [dir='rtl'] .slider::before {
+        background:
+            linear-gradient(-90deg, rgba(4, 25, 26, 1) 0%, rgba(4, 25, 26, 0.6) 10%, rgba(4, 25, 26, 0) 30%),
+            linear-gradient(180deg, rgba(4, 25, 26, 0.6) 0%, rgba(4, 25, 26, 0) 16%),
+            linear-gradient(0deg, rgba(4, 25, 26, 0.85) 0%, rgba(4, 25, 26, 0) 18%);
+    }
+}

@@ -7,22 +7,25 @@ import { IconArrowRight } from '@/components/Icons';
 import { CORE_CAFM_KEYWORDS } from '@/data/seo-keywords';
 import { PageHero, CtaBand } from '@/components/site';
 import { buildMetadata, absoluteUrl } from '@/lib/seo';
+import { localizer, type Localizer } from '@/i18n/content';
+import { localizePost } from '@/data/blog-posts-i18n';
 import styles from './page.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const L = localizer(locale);
     return buildMetadata({
         path: '/blog',
         locale,
-        title: 'CAFM Blog — Facility Management Insights, Guides & Case Studies | FusionEco',
-        description: 'Expert insights on CAFM software, preventive maintenance, IoT energy management, and smart building operations for facility managers in UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and GCC.',
+        title: L('CAFM Blog — Facility Management Insights, Guides & Case Studies | FusionEco'),
+        description: L('Expert insights on CAFM software, preventive maintenance, IoT energy management, and smart building operations for facility managers in UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman and GCC.'),
         keywords: [...CORE_CAFM_KEYWORDS, 'cafm blog', 'facility management blog', 'cafm software guide', 'preventive maintenance guide', 'smart building insights', 'facility management UAE blog', 'FM industry news', 'cafm case studies', 'facility management tips', 'CAFM best practices'],
     });
 }
 
-const categoryLabels: Record<string, string> = {
+const CATEGORY_LABELS: Record<string, string> = {
     guide: 'Guide',
     'case-study': 'Case Study',
     comparison: 'Comparison',
@@ -38,7 +41,7 @@ const categoryColors: Record<string, string> = {
 
 type BlogPost = (typeof blogPosts)[number];
 
-function PostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
+function PostCard({ post, featured = false, L, locale }: { post: BlogPost; featured?: boolean; L: Localizer; locale: string }) {
     return (
         <Link href={`/blog/${post.slug}`} className={`${styles.blogCard} ${featured ? styles.featured : ''}`}>
             {post.heroImage && (
@@ -50,7 +53,7 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
             <div className={styles.cardContent}>
                 <div className={styles.cardMeta}>
                     <span className={styles.categoryTag} style={{ '--cat': categoryColors[post.category] } as CSSProperties}>
-                        {categoryLabels[post.category]}
+                        {L(CATEGORY_LABELS[post.category])}
                     </span>
                     <span className={styles.readTime}>{post.readTime}</span>
                 </div>
@@ -58,10 +61,10 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
                 <p className={styles.cardExcerpt}>{post.excerpt}</p>
                 <div className={styles.cardFooter}>
                     <span className={styles.publishDate}>
-                        {new Date(post.publishDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                        {new Date(post.publishDate).toLocaleDateString(locale === 'ar' ? 'ar-AE' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                     </span>
                     <span className={styles.readMore}>
-                        Read Article <span className={styles.readMoreIcon} aria-hidden="true"><IconArrowRight size={16} /></span>
+                        {L('Read Article')} <span className={styles.readMoreIcon} aria-hidden="true"><IconArrowRight size={16} /></span>
                     </span>
                 </div>
             </div>
@@ -72,7 +75,8 @@ function PostCard({ post, featured = false }: { post: BlogPost; featured?: boole
 export default async function BlogPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
-    const [featuredPost, ...otherPosts] = blogPosts;
+    const L = localizer(locale);
+    const [featuredPost, ...otherPosts] = blogPosts.map((p) => localizePost(p, locale));
 
     return (
         <>
@@ -82,12 +86,12 @@ export default async function BlogPage({ params }: Props) {
                     __html: JSON.stringify({
                         '@context': 'https://schema.org',
                         '@type': 'Blog',
-                        name: 'FusionEco CAFM Blog',
-                        description: 'Expert insights on CAFM software, facility management, and smart buildings.',
+                        name: L('FusionEco CAFM Blog'),
+                        description: L('Expert insights on CAFM software, facility management, and smart buildings.'),
                         url: absoluteUrl('/blog', locale),
                         publisher: {
                             '@type': 'Organization',
-                            name: 'FusionEco',
+                            name: L('FusionEco'),
                         },
                     }),
                 }}
@@ -95,30 +99,30 @@ export default async function BlogPage({ params }: Props) {
 
             <PageHero
                 locale={locale}
-                crumbs={[{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }]}
-                eyebrow="Blog & Resources"
-                title="Insights for Modern Facility Management"
-                lead="Guides, case studies, and expert analysis to help you optimize building operations across the GCC."
+                crumbs={[{ name: L('Home'), path: '/' }, { name: L('Blog'), path: '/blog' }]}
+                eyebrow={L('Blog & Resources')}
+                title={L('Insights for Modern Facility Management')}
+                lead={L('Guides, case studies, and expert analysis to help you optimize building operations across the GCC.')}
             />
 
             <section className={`section ${styles.blogSection}`}>
                 <div className="container">
                     {featuredPost && (
                         <div className={styles.featuredWrap} data-anim="fade-up">
-                            <PostCard post={featuredPost} featured />
+                            <PostCard post={featuredPost} featured L={L} locale={locale} />
                         </div>
                     )}
                     {otherPosts.length > 0 && (
                         <div className={styles.blogGrid} data-anim-stagger="pop">
                             {otherPosts.map((post) => (
-                                <PostCard key={post.slug} post={post} />
+                                <PostCard key={post.slug} post={post} L={L} locale={locale} />
                             ))}
                         </div>
                     )}
                 </div>
             </section>
 
-            <CtaBand title="Put these ideas to work in your buildings" sub="Book a personalized demo and see how FusionEco solves your facility management challenges." />
+            <CtaBand title={L('Put these ideas to work in your buildings')} sub={L('Book a personalized demo and see how FusionEco solves your facility management challenges.')} />
         </>
     );
 }

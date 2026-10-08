@@ -7,6 +7,7 @@ import styles from './Footer.module.css';
 
 export default function Footer() {
     const t = useTranslations('footer');
+    const tc = useTranslations('chrome');
     const tNav = useTranslations('nav');
     const tSolutions = useTranslations('solutions');
     const tIndustries = useTranslations('industries');
@@ -19,20 +20,20 @@ export default function Footer() {
                 {/* Brand + contact */}
                 <div className={styles.brandRow}>
                     <div className={styles.brandCol} data-anim="slide-start">
-                        <Link href="/" className={styles.logo} aria-label="FusionEco home">
+                        <Link href="/" className={styles.logo} aria-label={tc('home')}>
                             <span className={styles.logoIcon}><IconHexagon size={18} /></span>
                             <span className={styles.logoText}>Fusion<span className={styles.logoAccent}>Eco</span></span>
                         </Link>
                         <p className={styles.desc}>{t('description')}</p>
                         <div className={styles.badges} data-anim-stagger="pop">
-                            <span className={styles.badge}>ISO Certified</span>
-                            <span className={styles.badge}>LEED Compatible</span>
-                            <span className={styles.badge}>Vision 2030</span>
+                            <span className={styles.badge}>{tc('badgeIso')}</span>
+                            <span className={styles.badge}>{tc('badgeLeed')}</span>
+                            <span className={styles.badge}>{tc('badgeVision')}</span>
                         </div>
                     </div>
                     <div data-anim="slide-end">
-                        <nav className={`${styles.linkCol} ${styles.contactCol}`} aria-label={'Contact Us'}>
-                            <h2 className={styles.colTitle}>Contact Us</h2>
+                        <nav className={`${styles.linkCol} ${styles.contactCol}`} aria-label={tc('contactUs')}>
+                            <h2 className={styles.colTitle}>{tc('contactUs')}</h2>
                             <ul className={styles.linkList}>
                                 <li><a href="tel:+971501234567">UAE: +971 50 123 4567</a></li>
                                 <li><a href="tel:+966501234567">KSA: +966 50 123 4567</a></li>
@@ -40,7 +41,7 @@ export default function Footer() {
                                 <li><a href="mailto:support@fusioneco.com">support@fusioneco.com</a></li>
                                 <li>
                                     <a href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer" className={styles.whatsappLink}>
-                                        WhatsApp Sales
+                                        {tc('whatsappSales')}
                                     </a>
                                 </li>
                             </ul>
@@ -81,13 +82,13 @@ export default function Footer() {
                         </ul>
                     </nav>
 
-                    <nav className={styles.linkCol} aria-label={'Resources'}>
-                        <h2 className={styles.colTitle}>Resources</h2>
+                    <nav className={styles.linkCol} aria-label={tc('resources')}>
+                        <h2 className={styles.colTitle}>{tc('resources')}</h2>
                         <ul className={styles.linkList}>
-                            <li><Link href="/blog">Blog & Insights</Link></li>
-                            <li><Link href="/blog/what-is-cafm-software-complete-guide">CAFM Guide</Link></li>
-                            <li><Link href="/solutions">All Solutions</Link></li>
-                            <li><Link href="/industries">All Industries</Link></li>
+                            <li><Link href="/blog">{tc('blogInsights')}</Link></li>
+                            <li><Link href="/blog/what-is-cafm-software-complete-guide">{tc('cafmGuide')}</Link></li>
+                            <li><Link href="/solutions">{tc('allSolutions')}</Link></li>
+                            <li><Link href="/industries">{tc('allIndustries')}</Link></li>
                             <li><Link href="/uae">{t('uae')}</Link></li>
                             <li><Link href="/saudi-arabia">{t('ksa')}</Link></li>
                             <li><Link href="/qatar">{t('qatar')}</Link></li>
@@ -114,7 +115,7 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className={styles.bottomBar} data-anim="fade-in">
                     <p className={styles.copyright}>
-                        © {currentYear} FusionEco by Fusion AI Technologies. {t('rights')}
+                        © {currentYear} {tc('copyright')} {t('rights')}
                     </p>
                 </div>
             </div>

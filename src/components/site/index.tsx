@@ -5,6 +5,8 @@
  * components/ScrollAnimations.tsx; nothing here ships client JavaScript.
  */
 import { Fragment, type ReactNode } from 'react';
+import { useLocale } from 'next-intl';
+import { localizer } from '@/i18n/content';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { IconArrowRight } from '@/components/Icons';
@@ -84,6 +86,7 @@ type HeroProps = {
 };
 
 export function PageHero({ crumbs, locale, eyebrow, title, lead, chips, actions, visual, strip, after, extra, center }: HeroProps) {
+    const L = localizer(locale);
     return (
         <section className={cx(s.dark, s.hero, 'on-dark')}>
             {crumbs && <Breadcrumbs items={crumbs} locale={locale} />}
@@ -93,7 +96,7 @@ export function PageHero({ crumbs, locale, eyebrow, title, lead, chips, actions,
                     <h1 className={s.heroTitle} data-pt>{title}</h1>
                     {lead && <p className={s.heroLead} data-pt>{lead}</p>}
                     {chips && chips.length > 0 && (
-                        <ul className={s.chips} data-pt aria-label="Highlights">
+                        <ul className={s.chips} data-pt aria-label={L('Highlights')}>
                             {chips.map((c) => <li key={c} className={s.chipDark}>{c}</li>)}
                         </ul>
                     )}
@@ -120,7 +123,9 @@ export function PageHero({ crumbs, locale, eyebrow, title, lead, chips, actions,
 }
 
 /** Standard hero CTA pair: primary demo + secondary ghost link. */
-export function HeroActions({ primary = { href: '/book-demo', label: 'Book a Free Demo' }, secondary }: { primary?: { href: string; label: string }; secondary?: { href: string; label: string } }) {
+export function HeroActions({ primary, secondary }: { primary?: { href: string; label: string }; secondary?: { href: string; label: string } }) {
+    const L = localizer(useLocale());
+    primary ??= { href: '/book-demo', label: L('Book a Free Demo') };
     return (
         <>
             <Link href={primary.href} className="btn btn-accent btn-lg">
@@ -240,8 +245,9 @@ export function FeatureCard({ icon, tone, title, desc, href, linkLabel, topBorde
 /* ---------- Solution card: what it is · problem it solves · value ---------- */
 
 export function SolutionCard({ slug, headingLevel: H = 'h3', compact }: { slug: string; headingLevel?: 'h3' | 'h4'; compact?: boolean }) {
+    const L = localizer(useLocale());
     const sol = getSolutionBySlug(slug);
-    const st = SOLUTION_STORIES[slug];
+    const st = SOLUTION_STORIES[slug] && L(SOLUTION_STORIES[slug]);
     if (!sol || !st) return null;
     return (
         <Link href={`/solutions/${slug}`} className={cx(s.card, s.solCard, toneClass(st.tone))}>
@@ -251,17 +257,17 @@ export function SolutionCard({ slug, headingLevel: H = 'h3', compact }: { slug: 
             {!compact && (
                 <dl className={s.solMeta}>
                     <div className={s.solProblem}>
-                        <dt>Solves</dt>
+                        <dt>{L('Solves')}</dt>
                         <dd>{st.challengePoints[0]}</dd>
                     </div>
                     <div className={s.solValue}>
-                        <dt>Value</dt>
+                        <dt>{L('Value')}</dt>
                         <dd>{st.outcomes[0].title} — {st.outcomes[0].desc}</dd>
                     </div>
                 </dl>
             )}
             <span className={s.cardLink}>
-                Explore {st.name} <IconArrowRight size={14} />
+                {L('Explore {name}', { name: st.name })} <IconArrowRight size={14} />
             </span>
         </Link>
     );
@@ -270,10 +276,12 @@ export function SolutionCard({ slug, headingLevel: H = 'h3', compact }: { slug: 
 /* ---------- Industry card: image · industry challenge · FusionEco answer · modules ---------- */
 
 export function IndustryCard({ slug, pair = 0 }: { slug: string; pair?: number }) {
-    const ind = getIndustryBySlug(slug);
-    const st = INDUSTRY_STORIES[slug];
+    const L = localizer(useLocale());
+    const raw = getIndustryBySlug(slug);
+    const ind = raw && L(raw);
+    const st = INDUSTRY_STORIES[slug] && L(INDUSTRY_STORIES[slug]);
     if (!ind || !st) return null;
-    const img = SHOTS[st.shot];
+    const img = L(SHOTS[st.shot]);
     const i = Math.max(0, Math.min(pair, ind.painPoints.length - 1));
     return (
         <Link href={`/industries/${slug}`} className={cx(s.card, s.mediaCard, toneClass(st.tone))}>
@@ -287,18 +295,18 @@ export function IndustryCard({ slug, pair = 0 }: { slug: string; pair?: number }
                 </div>
                 <dl className={s.solMeta}>
                     <div className={s.solProblem}>
-                        <dt>Challenge</dt>
+                        <dt>{L('Challenge')}</dt>
                         <dd>{ind.painPoints[i]}</dd>
                     </div>
                     <div className={s.solValue}>
-                        <dt>Answer</dt>
+                        <dt>{L('Answer')}</dt>
                         <dd>{ind.solutions[i]}</dd>
                     </div>
                 </dl>
-                <ul className={s.moduleChips} aria-label={`Modules for ${st.name}`}>
+                <ul className={s.moduleChips} aria-label={L('Modules for {name}', { name: st.name })}>
                     {ind.modules.slice(0, 3).map((m) => <li key={m} className={s.moduleChip}>{m}</li>)}
                 </ul>
-                <span className={s.cardLink}>CAFM for {st.name} <IconArrowRight size={14} /></span>
+                <span className={s.cardLink}>{L('CAFM for {name}', { name: st.name })} <IconArrowRight size={14} /></span>
             </div>
         </Link>
     );
@@ -340,8 +348,9 @@ export function StepChain({ steps, numbered = true, label, highlightLast }: { st
 /* ---------- Connected architecture ---------- */
 
 export function Architecture({ nodes }: { nodes: { title: string; items: string[]; pictogram: string; platform?: boolean }[] }) {
+    const L = localizer(useLocale());
     return (
-        <ol className={s.arch} aria-label="Connected energy architecture" data-anim-stagger="rise">
+        <ol className={s.arch} aria-label={L('Connected energy architecture')} data-anim-stagger="rise">
             {nodes.map((n, i) => (
                 <li key={n.title} className={cx(s.archNode, n.platform && s.archPlatform)}>
                     <span className={s.archPict}><Pictogram name={n.pictogram} size={28} /></span>
@@ -359,7 +368,7 @@ export function Architecture({ nodes }: { nodes: { title: string; items: string[
 /* ---------- Product screenshot ---------- */
 
 export function ProductShot({ shot, priority, sizes = '(max-width: 959px) 100vw, 620px', caption, chrome = true, parallax }: { shot: ShotKey; priority?: boolean; sizes?: string; caption?: boolean; chrome?: boolean; parallax?: boolean }) {
-    const img = SHOTS[shot];
+    const img = localizer(useLocale())(SHOTS[shot]);
     return (
         <figure className={s.shot}>
             <div className={s.shotFrame}>
@@ -417,7 +426,9 @@ export function Checklist({ items, tone }: { items: string[]; tone?: Tone }) {
 
 /* ---------- Quote ("In practice") ---------- */
 
-export function InPractice({ role = 'In practice', text, tone }: { role?: string; text: string; tone?: Tone }) {
+export function InPractice({ role, text, tone }: { role?: string; text: string; tone?: Tone }) {
+    const L = localizer(useLocale());
+    role ??= L('In practice');
     return (
         <blockquote className={cx(s.quote, toneClass(tone))} data-anim="fade-up">
             <cite>{role}</cite>
@@ -444,24 +455,25 @@ export function Outcomes({ items }: { items: { title: string; desc: string; tone
 /* ---------- Problem → capability → result ---------- */
 
 export function PathRows({ rows }: { rows: { problem: string; capability: string; result: string; href?: string; linkLabel?: string; tone: Tone }[] }) {
+    const L = localizer(useLocale());
     return (
         <ol className={s.pathRows} data-anim-stagger="rise">
-            {rows.map((r) => (
+            {L(rows).map((r) => (
                 <li key={r.problem} className={cx(s.pathRow, toneClass(r.tone))}>
                     <div className={cx(s.pathCell, s.pathProblem)}>
-                        <small>Problem</small>
+                        <small>{L('Problem')}</small>
                         <p>{r.problem}</p>
                     </div>
                     <span className={s.pathArrow} aria-hidden="true"><IconArrowRight size={18} /></span>
                     <div className={cx(s.pathCell, s.pathCapability)}>
-                        <small>FusionEco capability</small>
+                        <small>{L('FusionEco capability')}</small>
                         <p>{r.capability}</p>
                     </div>
                     <span className={s.pathArrow} aria-hidden="true"><IconArrowRight size={18} /></span>
                     <div className={cx(s.pathCell, s.pathResult)}>
-                        <small>Result</small>
+                        <small>{L('Result')}</small>
                         <p>{r.result}</p>
-                        {r.href && <Link href={r.href}>{r.linkLabel ?? 'See how it works'} →</Link>}
+                        {r.href && <Link href={r.href}>{r.linkLabel ?? L('See how it works')} →</Link>}
                     </div>
                 </li>
             ))}
@@ -472,7 +484,7 @@ export function PathRows({ rows }: { rows: { problem: string; capability: string
 /* ---------- Media card (screenshot thumbnail on top) ---------- */
 
 export function MediaCard({ shot, tag, title, desc, href, linkLabel, tone, chips }: { shot: ShotKey; tag?: string; title: string; desc?: string; href: string; linkLabel: string; tone?: Tone; chips?: string[] }) {
-    const img = SHOTS[shot];
+    const img = localizer(useLocale())(SHOTS[shot]);
     return (
         <Link href={href} className={cx(s.card, s.mediaCard, toneClass(tone))}>
             <div className={s.mediaThumb}>
@@ -496,12 +508,12 @@ export function MediaCard({ shot, tag, title, desc, href, linkLabel, tone, chips
 /* ---------- CTA ---------- */
 
 export function CtaBand({
-    eyebrow = 'Talk to the FusionEco team',
+    eyebrow,
     title,
     sub,
-    primary = { href: '/book-demo', label: 'Book a Free Demo' },
-    secondary = { href: '/contact', label: 'Contact Us' },
-    trust = ['Personalized walkthrough', 'See your exact use case', 'No commitment required'],
+    primary,
+    secondary,
+    trust,
 }: {
     eyebrow?: string;
     title: string;
@@ -510,6 +522,11 @@ export function CtaBand({
     secondary?: { href: string; label: string } | null;
     trust?: string[];
 }) {
+    const L = localizer(useLocale());
+    eyebrow ??= L('Talk to the FusionEco team');
+    primary ??= { href: '/book-demo', label: L('Book a Free Demo') };
+    if (secondary === undefined) secondary = { href: '/contact', label: L('Contact Us') };
+    trust ??= [L('Personalized walkthrough'), L('See your exact use case'), L('No commitment required')];
     return (
         <section className={cx(s.dark, s.cta, 'on-dark')} aria-labelledby="cta-title">
             <div className="container">
@@ -535,10 +552,11 @@ export function CtaBand({
 /* ---------- FAQ ---------- */
 
 export function FaqCards({ title, faqs, sub, tint = 'light' }: { title: string; faqs: { q: string; a: string }[]; sub?: string; tint?: 'light' | 'plain' }) {
+    const L = localizer(useLocale());
     if (!faqs.length) return null;
     return (
         <Section tint={tint === 'light' ? 'light' : undefined} id="faq" labelledBy="faq-title">
-            <SectionHeading id="faq-title" eyebrow="Common questions" title={title} sub={sub} align="start" />
+            <SectionHeading id="faq-title" eyebrow={L('Common questions')} title={title} sub={sub} align="start" />
             <div className={s.faqGrid} data-anim-stagger="rise">
                 {faqs.map((f) => (
                     <div key={f.q} className={s.faqCard}>

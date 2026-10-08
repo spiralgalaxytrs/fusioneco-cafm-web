@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { Link } from '@/i18n/routing';
+import { useTranslations } from 'next-intl';
 import { IconMessageCircle, IconX, IconArrowRight, IconCheckCircle } from './Icons';
 import { getIcon } from '@/utils/iconMap';
 import styles from './LeadChat.module.css';
@@ -9,17 +10,18 @@ import styles from './LeadChat.module.css';
 type ChatStep = 'welcome' | 'contact' | 'thankyou';
 
 const REQUIREMENT_OPTIONS = [
-    { label: 'CAFM & Maintenance', icon: 'wrench' },
-    { label: 'IoT Energy Monitoring', icon: 'zap' },
-    { label: 'Asset Management', icon: 'package' },
-    { label: 'Vendor Management', icon: 'users' },
-    { label: 'Camera Monitoring', icon: 'camera' },
-    { label: 'Smart Building', icon: 'building' },
-    { label: 'Full Platform Demo', icon: 'layers' },
-    { label: 'Other', icon: 'message' },
+    { label: 'CAFM & Maintenance', key: 'req_cafm', icon: 'wrench' },
+    { label: 'IoT Energy Monitoring', key: 'req_energy', icon: 'zap' },
+    { label: 'Asset Management', key: 'req_asset', icon: 'package' },
+    { label: 'Vendor Management', key: 'req_vendor', icon: 'users' },
+    { label: 'Camera Monitoring', key: 'req_camera', icon: 'camera' },
+    { label: 'Smart Building', key: 'req_smart', icon: 'building' },
+    { label: 'Full Platform Demo', key: 'req_full', icon: 'layers' },
+    { label: 'Other', key: 'req_other', icon: 'message' },
 ];
 
 export default function LeadChat() {
+    const t = useTranslations('chrome');
     const [isOpen, setIsOpen] = useState(false);
     const [showBubble, setShowBubble] = useState(false);
     const [step, setStep] = useState<ChatStep>('welcome');
@@ -65,7 +67,7 @@ export default function LeadChat() {
     return (
         <div className={styles.chatContainer}>
             {isOpen && (
-                <div className={styles.chatWindow} role="dialog" aria-label="FusionEco chat">
+                <div className={styles.chatWindow} role="dialog" aria-label={t('chatLabel')}>
                     {/* Header */}
                     <div className={styles.chatHeader}>
                         <div className={styles.chatHeaderInfo}>
@@ -83,7 +85,7 @@ export default function LeadChat() {
                                 </div>
                             </div>
                         </div>
-                        <button type="button" className={styles.closeBtn} onClick={() => setIsOpen(false)} aria-label="Close chat">
+                        <button type="button" className={styles.closeBtn} onClick={() => setIsOpen(false)} aria-label={t('closeChat')}>
                             <IconX size={18} />
                         </button>
                     </div>
@@ -92,8 +94,8 @@ export default function LeadChat() {
                     {step === 'welcome' && (
                         <div className={styles.welcomeScreen}>
                             <div className={styles.welcomeContent}>
-                                <h3 className={styles.welcomeTitle}>What can we help you with?</h3>
-                                <p className={styles.welcomeSubtitle}>Pick what you&apos;re interested in — we&apos;ll connect you with the right team.</p>
+                                <h3 className={styles.welcomeTitle}>{t('chatWelcome')}</h3>
+                                <p className={styles.welcomeSubtitle}>{t('chatWelcomeSub')}</p>
                             </div>
                             <div className={styles.requirementGrid}>
                                 {REQUIREMENT_OPTIONS.map((opt) => (
@@ -104,7 +106,7 @@ export default function LeadChat() {
                                         onClick={() => handleRequirementSelect(opt.label)}
                                     >
                                         <span className={styles.requirementIcon} aria-hidden="true">{getIcon(opt.icon, 18)}</span>
-                                        <span className={styles.requirementLabel}>{opt.label}</span>
+                                        <span className={styles.requirementLabel}>{t(opt.key as 'req_other')}</span>
                                     </button>
                                 ))}
                             </div>
@@ -119,13 +121,13 @@ export default function LeadChat() {
                     {step === 'contact' && (
                         <div className={styles.contactScreen}>
                             <div className={styles.contactHeader}>
-                                <button type="button" className={styles.backBtn} onClick={handleBack} aria-label="Go back">
+                                <button type="button" className={styles.backBtn} onClick={handleBack} aria-label={t('goBack')}>
                                     ← Back
                                 </button>
                                 <div className={styles.selectedBadge}>{selectedRequirement}</div>
                             </div>
                             <div className={styles.contactContent}>
-                                <h3 className={styles.contactTitle}>Almost there!</h3>
+                                <h3 className={styles.contactTitle}>{t('almostThere')}</h3>
                                 <p className={styles.contactSubtitle}>
                                     Share your details and our team will reach out with a personalized demo for <strong>{selectedRequirement}</strong>.
                                 </p>
@@ -133,33 +135,33 @@ export default function LeadChat() {
                                     <div className={styles.formField}>
                                         <input
                                             type="text"
-                                            placeholder="Your name"
+                                            placeholder={t('yourName')}
                                             value={formData.name}
                                             onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                                             required
                                             autoFocus
-                                            aria-label="Your name"
+                                            aria-label={t('yourName')}
                                             className={styles.formInput}
                                         />
                                     </div>
                                     <div className={styles.formField}>
                                         <input
                                             type="email"
-                                            placeholder="Work email"
+                                            placeholder={t('workEmail')}
                                             value={formData.email}
                                             onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                                             required
-                                            aria-label="Work email"
+                                            aria-label={t('workEmail')}
                                             className={styles.formInput}
                                         />
                                     </div>
                                     <div className={styles.formField}>
                                         <input
                                             type="tel"
-                                            placeholder="Phone / WhatsApp (optional)"
+                                            placeholder={t('phoneOptional')}
                                             value={formData.phone}
                                             onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-                                            aria-label="Phone / WhatsApp (optional)"
+                                            aria-label={t('phoneOptional')}
                                             className={styles.formInput}
                                         />
                                     </div>
@@ -168,7 +170,7 @@ export default function LeadChat() {
                                         className={styles.submitBtn}
                                         disabled={isSubmitting || !formData.name.trim() || !formData.email.trim()}
                                     >
-                                        {isSubmitting ? 'Sending...' : 'Get My Demo'}
+                                        {isSubmitting ? t('sending') : t('getMyDemo')}
                                         {!isSubmitting && <IconArrowRight size={16} />}
                                     </button>
                                 </form>
@@ -181,13 +183,13 @@ export default function LeadChat() {
                         <div className={styles.thankYouScreen}>
                             <div className={styles.thankYouContent}>
                                 <div className={styles.thankYouEmoji} aria-hidden="true"><IconCheckCircle size={40} /></div>
-                                <h3 className={styles.thankYouTitle}>You&apos;re all set!</h3>
+                                <h3 className={styles.thankYouTitle}>{t('allSet')}</h3>
                                 <p className={styles.thankYouSubtitle}>
-                                    Our team will reach out within 24 hours with a personalized <strong>{selectedRequirement}</strong> demo.
+                                    {t('thankYou', { requirement: t((REQUIREMENT_OPTIONS.find((o) => o.label === selectedRequirement)?.key ?? 'req_other') as 'req_other') })}
                                 </p>
                                 <div className={styles.thankYouActions}>
                                     <Link href="/book-demo" className={styles.thankYouBtn}>
-                                        Book a specific time slot
+                                        {t('bookSlot')}
                                         <IconArrowRight size={14} />
                                     </Link>
                                 </div>
@@ -197,7 +199,7 @@ export default function LeadChat() {
 
                     {/* Powered by */}
                     <div className={styles.poweredBy}>
-                        Powered by <strong>FusionEco</strong>
+                        {t('poweredBy')} <strong>FusionEco</strong>
                     </div>
                 </div>
             )}
@@ -207,11 +209,11 @@ export default function LeadChat() {
                 <div className={styles.floatWrapper}>
                     {showBubble && (
                         <div className={styles.chatBubble} onClick={handleOpen}>
-                            <p>Need help choosing the right CAFM solution?</p>
-                            <button type="button" className={styles.bubbleCta}>Chat with us →</button>
+                            <p>{t('chatBubble')}</p>
+                            <button type="button" className={styles.bubbleCta}>{t('chatWithUs')}</button>
                         </div>
                     )}
-                    <button type="button" className={styles.floatBtn} onClick={handleOpen} aria-label="Open chat" id="lead-chat-trigger">
+                    <button type="button" className={styles.floatBtn} onClick={handleOpen} aria-label={t('openChat')} id="lead-chat-trigger">
                         <IconMessageCircle size={24} color="#fff" />
                     </button>
                 </div>

@@ -6,6 +6,8 @@ import {
     IconCheckCircle, IconMessageCircle, IconShield, IconUsers
 } from '@/components/Icons';
 import { buildMetadata } from '@/lib/seo';
+import { localizer } from '@/i18n/content';
+import { useLocale } from 'next-intl';
 import styles from './page.module.css';
 
 type Props = {
@@ -14,11 +16,12 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const L = localizer(locale);
     return buildMetadata({
         path: '/book-demo',
         locale,
-        title: 'Book Your Free Demo | FusionEco CAFM Platform',
-        description: 'Book a free 30-minute personalized demo of FusionEco — the smart CAFM & IoT platform. See exactly how we solve your facility management challenges. No commitment required.',
+        title: L('Book Your Free Demo | FusionEco CAFM Platform'),
+        description: L('Book a free 30-minute personalized demo of FusionEco — the smart CAFM & IoT platform. See exactly how we solve your facility management challenges. No commitment required.'),
     });
 }
 
@@ -29,13 +32,14 @@ export default async function BookDemoPage({ params }: Props) {
 }
 
 function BookDemoClient() {
+    const L = localizer(useLocale());
     const t = useTranslations('demoForm');
 
     const eventSchema = {
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: 'FusionEco CAFM Platform Demo',
-        description: 'Personalized 30-minute demo of the FusionEco CAFM & IoT platform',
+        name: L('FusionEco CAFM Platform Demo'),
+        description: L('Personalized 30-minute demo of the FusionEco CAFM & IoT platform'),
         provider: { '@id': 'https://fusionaitechnologies.com/#organization' },
     };
 
@@ -55,7 +59,7 @@ function BookDemoClient() {
 
                 <div className={`container ${styles.demoContainer}`}>
                     <div className={styles.headerSection} data-hero-intro>
-                        <span className={styles.badge}><span className={styles.inlineIcon} aria-hidden="true"><IconZap size={14} /></span> Live Platform Tour</span>
+                        <span className={styles.badge}><span className={styles.inlineIcon} aria-hidden="true"><IconZap size={14} /></span> {L('Live Platform Tour')}</span>
                         <h1 className={styles.formTitle}>{t('title')}</h1>
                         <p className={styles.formSubtitle}>{t('subtitle')}</p>
                     </div>
@@ -64,7 +68,7 @@ function BookDemoClient() {
                         {/* Info side (start column) */}
                         <div className={styles.infoSide} data-anim="slide-start">
                             <div className={styles.benefitsWrapper}>
-                                <h3>What you&apos;ll get from the demo:</h3>
+                                <h3>{L('What you’ll get from the demo:')}</h3>
                                 <ul className={styles.benefitsList} data-anim-stagger="slide">
                                     {(t.raw('benefits') as string[]).map((benefit: string, i: number) => (
                                         <li key={i} className={styles.benefitItem}>
@@ -85,19 +89,19 @@ function BookDemoClient() {
                                     <div className={styles.featureGrid} data-anim-stagger="pop">
                                         <div className={styles.featureItem}>
                                             <div className={styles.iconBox} aria-hidden="true"><IconBarChart size={20} /></div>
-                                            <span>PPM Dashboard</span>
+                                            <span>{L('PPM Dashboard')}</span>
                                         </div>
                                         <div className={styles.featureItem}>
                                             <div className={styles.iconBox} aria-hidden="true"><IconZap size={20} /></div>
-                                            <span>Energy Monitor</span>
+                                            <span>{L('Energy Monitor')}</span>
                                         </div>
                                         <div className={styles.featureItem}>
                                             <div className={styles.iconBox} aria-hidden="true"><IconWrench size={20} /></div>
-                                            <span>Work Orders</span>
+                                            <span>{L('Work Orders')}</span>
                                         </div>
                                         <div className={styles.featureItem}>
                                             <div className={styles.iconBox} aria-hidden="true"><IconPackage size={20} /></div>
-                                            <span>Asset Tracker</span>
+                                            <span>{L('Asset Tracker')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -108,14 +112,14 @@ function BookDemoClient() {
                                     <span className={styles.trustIcon} aria-hidden="true"><IconUsers size={24} /></span>
                                     <div className={styles.trustText}>
                                         <strong>500+</strong>
-                                        <span>Facilities Managed</span>
+                                        <span>{L('Facilities Managed')}</span>
                                     </div>
                                 </div>
                                 <div className={styles.trustItem}>
                                     <span className={styles.trustIcon} aria-hidden="true"><IconShield size={24} /></span>
                                     <div className={styles.trustText}>
-                                        <strong>Enterprise</strong>
-                                        <span>Grade Security</span>
+                                        <strong>{L('Enterprise')}</strong>
+                                        <span>{L('Grade Security')}</span>
                                     </div>
                                 </div>
                             </div>
@@ -125,25 +129,25 @@ function BookDemoClient() {
                         <div className={styles.formSide} data-anim="slide-end">
                             <div className={styles.formContainer}>
                                 <div className={styles.formHeader}>
-                                    <h2>Request your demo</h2>
-                                    <p>Fill out the form below and our experts will contact you shortly.</p>
+                                    <h2>{L('Request your demo')}</h2>
+                                    <p>{L('Fill out the form below and our experts will contact you shortly.')}</p>
                                 </div>
                                 <form className={styles.form} id="demo-request-form">
                                     <div className={styles.formRow}>
                                         <div className="form-group">
                                             <label className="form-label" htmlFor="demo-name">{t('name')}</label>
-                                            <input className="form-input" type="text" id="demo-name" name="name" required placeholder="John Doe" />
+                                            <input className="form-input" type="text" id="demo-name" name="name" required placeholder={L('John Doe')} />
                                         </div>
                                         <div className="form-group">
                                             <label className="form-label" htmlFor="demo-job">{t('jobTitle')}</label>
-                                            <input className="form-input" type="text" id="demo-job" name="jobTitle" required placeholder="Facility Manager" />
+                                            <input className="form-input" type="text" id="demo-job" name="jobTitle" required placeholder={L('Facility Manager')} />
                                         </div>
                                     </div>
 
                                     <div className={styles.formRow}>
                                         <div className="form-group">
                                             <label className="form-label" htmlFor="demo-company">{t('company')}</label>
-                                            <input className="form-input" type="text" id="demo-company" name="company" required placeholder="Company LLC" />
+                                            <input className="form-input" type="text" id="demo-company" name="company" required placeholder={L('Company LLC')} />
                                         </div>
                                         <div className="form-group">
                                             <label className="form-label" htmlFor="demo-email">{t('email')}</label>
@@ -160,14 +164,14 @@ function BookDemoClient() {
                                             <label className="form-label" htmlFor="demo-country">{t('country')}</label>
                                             <div className={styles.selectWrapper}>
                                                 <select className={`form-input ${styles.select}`} id="demo-country" name="country" required defaultValue="">
-                                                    <option value="" disabled hidden>Select Country</option>
-                                                    <option value="UAE">United Arab Emirates</option>
-                                                    <option value="Saudi Arabia">Saudi Arabia</option>
-                                                    <option value="Qatar">Qatar</option>
-                                                    <option value="Kuwait">Kuwait</option>
-                                                    <option value="Bahrain">Bahrain</option>
-                                                    <option value="Oman">Oman</option>
-                                                    <option value="Other">Other</option>
+                                                    <option value="" disabled hidden>{L('Select Country')}</option>
+                                                    <option value="UAE">{L('United Arab Emirates')}</option>
+                                                    <option value="Saudi Arabia">{L('Saudi Arabia')}</option>
+                                                    <option value="Qatar">{L('Qatar')}</option>
+                                                    <option value="Kuwait">{L('Kuwait')}</option>
+                                                    <option value="Bahrain">{L('Bahrain')}</option>
+                                                    <option value="Oman">{L('Oman')}</option>
+                                                    <option value="Other">{L('Other')}</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -177,7 +181,7 @@ function BookDemoClient() {
                                         <label className="form-label" htmlFor="demo-usecase">{t('useCase')}</label>
                                         <div className={styles.selectWrapper}>
                                             <select className={`form-input ${styles.select}`} id="demo-usecase" name="useCase" required defaultValue="">
-                                                <option value="" disabled hidden>What are you looking to solve?</option>
+                                                <option value="" disabled hidden>{t('useCase')}</option>
                                                 {(t.raw('useCaseOptions') as string[]).map((opt: string, i: number) => (
                                                     <option key={i} value={opt}>{opt}</option>
                                                 ))}
@@ -191,7 +195,7 @@ function BookDemoClient() {
                                 </form>
 
                                 <div className={styles.formFooter}>
-                                    <p>Need immediate assistance?</p>
+                                    <p>{L('Need immediate assistance?')}</p>
                                     <a
                                         href="https://wa.me/971XXXXXXXXXX"
                                         target="_blank"

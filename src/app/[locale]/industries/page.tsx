@@ -5,6 +5,7 @@ import { industries } from '@/data/industries';
 import { INDUSTRY_STORIES, MODULE_LINKS } from '@/data/stories';
 import { KEY_POINTS } from '@/data/platform';
 import { absoluteUrl, buildMetadata } from '@/lib/seo';
+import { localizer } from '@/i18n/content';
 import Pictogram, { INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
 import {
     PageHero, HeroActions, Section, SectionHeading, Outcomes, CtaBand, JsonLd, ProductShot, siteStyles as s,
@@ -15,31 +16,33 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const L = localizer(locale);
     return buildMetadata({
         path: '/industries',
         locale,
-        title: 'CAFM Software by Industry — Real Estate, Malls, Healthcare, Hotels, Government | FusionEco',
-        description: 'See how FusionEco CAFM and smart building software solves facility challenges for commercial real estate, shopping malls, hospitals, hotels, government facilities and FM companies.',
+        title: L('CAFM Software by Industry — Real Estate, Malls, Healthcare, Hotels, Government | FusionEco'),
+        description: L('See how FusionEco CAFM and smart building software solves facility challenges for commercial real estate, shopping malls, hospitals, hotels, government facilities and FM companies.'),
     });
 }
 
 export default async function IndustriesIndexPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
+    const L = localizer(locale);
 
     const crumbs = [
-        { name: 'Home', path: '/' },
-        { name: 'Industries', path: '/industries' },
+        { name: L('Home'), path: '/' },
+        { name: L('Industries'), path: '/industries' },
     ];
 
     const itemList = {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'Industries served by FusionEco',
+        name: L('Industries served by FusionEco'),
         itemListElement: industries.map((ind, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            name: INDUSTRY_STORIES[ind.slug].name,
+            name: L(INDUSTRY_STORIES[ind.slug].name),
             url: absoluteUrl(`/industries/${ind.slug}`, locale),
         })),
     };
@@ -51,24 +54,25 @@ export default async function IndustriesIndexPage({ params }: Props) {
             <PageHero
                 locale={locale}
                 crumbs={crumbs}
-                eyebrow="Industries we serve"
-                title={<>Every facility type. <em>One operational view.</em></>}
-                lead="Purpose-built solutions for the industries that power the Middle East economy — each starting from the operational problems that sector actually faces."
-                actions={<HeroActions secondary={{ href: '#industries', label: 'Find your industry' }} />}
-                chips={industries.map((i) => INDUSTRY_STORIES[i.slug].name)}
+                eyebrow={L('Industries we serve')}
+                title={<>{L('Every facility type.')} <em>{L('One operational view.')}</em></>}
+                lead={L('Purpose-built solutions for the industries that power the Middle East economy — each starting from the operational problems that sector actually faces.')}
+                actions={<HeroActions secondary={{ href: '#industries', label: L('Find your industry') }} />}
+                chips={industries.map((i) => L(INDUSTRY_STORIES[i.slug].name))}
             />
 
             <Section id="industries" labelledBy="industries-title">
                 <SectionHeading
                     id="industries-title"
-                    eyebrow="Industry solutions"
-                    title="Operational problems first."
-                    accent="Technology where it adds value."
-                    sub="Each industry card shows the main challenge, how FusionEco answers it, and the modules involved."
+                    eyebrow={L('Industry solutions')}
+                    title={L('Operational problems first.')}
+                    accent={L('Technology where it adds value.')}
+                    sub={L('Each industry card shows the main challenge, how FusionEco answers it, and the modules involved.')}
                 />
                 <div className={styles.list} data-anim-stagger="rise">
-                    {industries.map((ind, idx) => {
-                        const st = INDUSTRY_STORIES[ind.slug];
+                    {industries.map((raw, idx) => {
+                        const ind = L(raw);
+                        const st = L(INDUSTRY_STORIES[raw.slug]);
                         return (
                             <article key={ind.slug} className={`${styles.row} tone-${st.tone}`} aria-labelledby={`ind-${ind.slug}`}>
                                 <div className={styles.rowShot}>
@@ -83,23 +87,23 @@ export default async function IndustriesIndexPage({ params }: Props) {
                                     <p>{ind.description}</p>
                                     <dl className={styles.pair}>
                                         <div className={styles.pairProblem}>
-                                            <dt>Challenge</dt>
+                                            <dt>{L('Challenge')}</dt>
                                             <dd>{ind.painPoints[0]}</dd>
                                         </div>
                                         <div className={styles.pairSolution}>
-                                            <dt>FusionEco answer</dt>
+                                            <dt>{L('FusionEco answer')}</dt>
                                             <dd>{ind.solutions[0]}</dd>
                                         </div>
                                     </dl>
-                                    <ul className={s.moduleChips} aria-label="Relevant modules">
-                                        {ind.modules.map((m) => (
+                                    <ul className={s.moduleChips} aria-label={L('Relevant modules')}>
+                                        {raw.modules.map((m) => (
                                             <li key={m}>
-                                                {MODULE_LINKS[m] ? <Link href={MODULE_LINKS[m]} className={s.moduleChip}>{m}</Link> : <span className={s.moduleChip}>{m}</span>}
+                                                {MODULE_LINKS[m] ? <Link href={MODULE_LINKS[m]} className={s.moduleChip}>{L(m)}</Link> : <span className={s.moduleChip}>{L(m)}</span>}
                                             </li>
                                         ))}
                                     </ul>
                                     <Link href={`/industries/${ind.slug}`} className={`btn btn-primary btn-sm ${styles.rowCta}`}>
-                                        FusionEco for {st.name}
+                                        {L('FusionEco for {name}', { name: st.name })}
                                     </Link>
                                 </div>
                             </article>
@@ -109,14 +113,14 @@ export default async function IndustriesIndexPage({ params }: Props) {
             </Section>
 
             <Section tint="dark" id="benefits" labelledBy="benefits-title">
-                <SectionHeading id="benefits-title" eyebrow="Across every sector" title="The same platform value," accent="whatever you operate" />
-                <Outcomes items={KEY_POINTS} />
+                <SectionHeading id="benefits-title" eyebrow={L('Across every sector')} title={L('The same platform value,')} accent={L('whatever you operate')} />
+                <Outcomes items={L(KEY_POINTS)} />
             </Section>
 
             <CtaBand
-                eyebrow="Discuss your industry use case"
-                title="Talk through your operational priorities"
-                sub="Tell us about your buildings, current systems and the problems you want solved — we will show the practical options for your sector."
+                eyebrow={L('Discuss your industry use case')}
+                title={L('Talk through your operational priorities')}
+                sub={L('Tell us about your buildings, current systems and the problems you want solved — we will show the practical options for your sector.')}
             />
         </>
     );

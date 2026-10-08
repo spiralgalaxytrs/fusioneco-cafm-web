@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo';
+import { localizer } from '@/i18n/content';
 import { PLATFORM_PARTS } from '@/data/platform';
 import { PageHero, HeroActions, Section, SectionHeading, FeatureCard, CtaBand, siteStyles as s } from '@/components/site';
 import { getIcon } from '@/utils/iconMap';
@@ -11,17 +12,19 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
+    const L = localizer(locale);
     return buildMetadata({
         path: '/pricing',
         locale,
-        title: 'Pricing | FusionEco CAFM & IoT Platform',
-        description: 'Explore FusionEco CAFM pricing plans — Starter, Professional, and Enterprise. Get a custom quote tailored to your facility management needs in UAE, KSA, and GCC.',
+        title: L('Pricing | FusionEco CAFM & IoT Platform'),
+        description: L('Explore FusionEco CAFM pricing plans — Starter, Professional, and Enterprise. Get a custom quote tailored to your facility management needs in UAE, KSA, and GCC.'),
     });
 }
 
 export default async function PricingPage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
+    const L = localizer(locale);
     const t = await getTranslations('pricing');
     const plans = t.raw('plans') as { name: string; price: string; desc: string; features: string[] }[];
 
@@ -29,15 +32,15 @@ export default async function PricingPage({ params }: Props) {
         <>
             <PageHero
                 locale={locale}
-                crumbs={[{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }]}
-                eyebrow="Plans & pricing"
+                crumbs={[{ name: L('Home'), path: '/' }, { name: L('Pricing'), path: '/pricing' }]}
+                eyebrow={L('Plans & pricing')}
                 title={t('title')}
                 lead={t('subtitle')}
-                actions={<HeroActions primary={{ href: '/book-demo', label: t('cta') }} secondary={{ href: '#plans', label: 'Compare plans' }} />}
+                actions={<HeroActions primary={{ href: '/book-demo', label: t('cta') }} secondary={{ href: '#plans', label: L('Compare plans') }} />}
             />
 
             <Section id="plans" labelledBy="plans-title">
-                <SectionHeading id="plans-title" eyebrow="Choose a plan" title="Plans that grow with" accent="your portfolio" sub="Every plan is priced to your buildings, users and modules. Talk to us for a tailored quote." />
+                <SectionHeading id="plans-title" eyebrow={L('Choose a plan')} title={L('Plans that grow with')} accent={L('your portfolio')} sub={L('Every plan is priced to your buildings, users and modules. Talk to us for a tailored quote.')} />
                 <div className={styles.plansGrid} data-anim-stagger="rise">
                     {plans.map((plan, i) => (
                         <div key={plan.name} className={`${styles.planCard} ${i === 1 ? styles.popular : ''}`}>
@@ -67,15 +70,15 @@ export default async function PricingPage({ params }: Props) {
             </Section>
 
             <Section tint="light" id="whats-included" labelledBy="included-title">
-                <SectionHeading id="included-title" eyebrow="The platform" title="Start with what you need." accent="Add parts later." sub="All parts share one building record, so adding a module never means moving data." />
+                <SectionHeading id="included-title" eyebrow={L('The platform')} title={L('Start with what you need.')} accent={L('Add parts later.')} sub={L('All parts share one building record, so adding a module never means moving data.')} />
                 <div className={s.grid3} data-anim-stagger="rise">
-                    {PLATFORM_PARTS.map((p) => (
-                        <FeatureCard key={p.key} href={p.href} icon={p.icon} tone={p.tone} title={p.title} desc={p.summary} linkLabel="See what it includes" inline />
+                    {L(PLATFORM_PARTS).map((p) => (
+                        <FeatureCard key={p.key} href={p.href} icon={p.icon} tone={p.tone} title={p.title} desc={p.summary} linkLabel={L('See what it includes')} inline />
                     ))}
                 </div>
             </Section>
 
-            <CtaBand title="Get a quote for your portfolio" sub="Book a personalized walkthrough and receive a tailored pricing quote." primary={{ href: '/book-demo', label: t('cta') }} />
+            <CtaBand title={L('Get a quote for your portfolio')} sub={L('Book a personalized walkthrough and receive a tailored pricing quote.')} primary={{ href: '/book-demo', label: t('cta') }} />
         </>
     );
 }
