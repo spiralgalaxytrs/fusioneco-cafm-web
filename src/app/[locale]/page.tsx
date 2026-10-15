@@ -3,21 +3,23 @@ import type { Metadata } from 'next';
 import { Link } from '@/i18n/routing';
 import { HOMEPAGE_KEYWORDS } from '@/data/seo-keywords';
 import { solutions } from '@/data/solutions';
-import { industries } from '@/data/industries';
+import { industries, INDUSTRY_PHOTOS } from '@/data/industries';
 import { KEY_POINTS } from '@/data/platform';
 import { INDUSTRY_STORIES, SOLUTION_STORIES } from '@/data/stories';
 import {
-    HERO_SLIDES, HERO_POINTS, WHAT_HIGHLIGHTS, ENERGY_PROBLEMS, VALUE_CHAIN, ENERGY_APPROACH, ENERGY_CAPABILITIES,
+    HERO_POINTS, WHAT_HIGHLIGHTS, ENERGY_PROBLEMS, VALUE_CHAIN, ENERGY_APPROACH, ENERGY_CAPABILITIES,
     ENERGY_STEPS, ARCHITECTURE, ENERGY_OUTCOMES, INDUSTRY_ENERGY,
 } from '@/data/energy';
 import { buildMetadata, faqSchema } from '@/lib/seo';
 import { localizer } from '@/i18n/content';
 import {
-    SolutionCard, PictCard, StepChain, Architecture, Section, SectionHeading, ProductShot,
+    SolutionCard, PictCard, PhotoCard, StepChain, Architecture, Section, SectionHeading, ProductShot,
     PathRows, Outcomes, CtaBand, FaqCards, JsonLd, siteStyles as s,
 } from '@/components/site';
 import Pictogram, { INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
-import HeroSlider from '@/components/home/HeroSlider';
+import HeroVideo from '@/components/home/HeroVideo';
+import HowItWorksStepper from '@/components/site/HowItWorksStepper';
+import ArchitectureTiers from '@/components/site/ArchitectureTiers';
 import { IconArrowRight } from '@/components/Icons';
 import styles from '@/components/home/Home.module.css';
 
@@ -81,18 +83,33 @@ export default async function HomePage({ params }: Props) {
                         <p className={styles.eheroTagline} data-pt>{L('Smarter control. Lower costs. Greener operations.')}</p>
                     </div>
                 </div>
-                <HeroSlider slides={L(HERO_SLIDES).map((sl) => (locale === 'ar' ? { ...sl, src: sl.src.replace('.svg', '-ar.svg') } : sl))} labels={{ region: L('FusionEco product views'), show: L('Show slide {n}: {label}'), of: L('{i} of {n}: {label}') }} />
+                <HeroVideo
+                    lang={locale === 'ar' ? 'ar' : 'en'}
+                    film="overview"
+                    uhd
+                    labels={{
+                        alt: L('FusionEco product film: a city of buildings, a chiller alarm flagged early, a site worker raising a work order by voice, a technician closing it under a permit, and live energy and SLA results'),
+                        pause: L('Pause background video'),
+                        play: L('Play background video'),
+                    }}
+                />
                 <nav className={`${s.ticker} ${styles.eheroTicker}`} aria-label={L('Solutions')}>
                     <div className={s.tickerTrack}>
                         {[0, 1].map((copy) => (
                             <ul key={copy} className={styles.tickerList} aria-hidden={copy === 1 ? true : undefined}>
-                                {solutions.map((sol) => (
-                                    <li key={sol.slug}>
-                                        <Link href={`/solutions/${sol.slug}`} className={s.tickerItem} tabIndex={copy === 1 ? -1 : undefined}>
-                                            {L(SOLUTION_STORIES[sol.slug].name)}
-                                        </Link>
-                                    </li>
-                                ))}
+                                {solutions
+                                    .filter((sol) => [
+                                        'cafm-software', 'iot-energy-management', 'asset-management',
+                                        'vendor-management', 'smart-building-management', 'digital-twin',
+                                        'ai-agents', 'construction-to-operations',
+                                    ].includes(sol.slug))
+                                    .map((sol) => (
+                                        <li key={sol.slug}>
+                                            <Link href={`/solutions/${sol.slug}`} className={s.tickerItem} tabIndex={copy === 1 ? -1 : undefined}>
+                                                {L(SOLUTION_STORIES[sol.slug].name)}
+                                            </Link>
+                                        </li>
+                                    ))}
                             </ul>
                         ))}
                     </div>
@@ -117,8 +134,8 @@ export default async function HomePage({ params }: Props) {
                             {L(WHAT_HIGHLIGHTS).map((h) => <li key={h}>{h}</li>)}
                         </ul>
                         <div className={s.actions}>
-                            <Link href="/solutions/iot-energy-management" className="btn btn-primary">{L('Explore energy management')}</Link>
-                            <Link href="/solutions" className="btn btn-outline">{L('All solutions')}</Link>
+                            <Link href="/solutions" className="btn btn-primary">{L('All solutions')}</Link>
+                            {/* <Link href="/solutions" className="btn btn-outline"></Link> */}
                         </div>
                     </div>
                     <div data-anim="clip">
@@ -180,7 +197,7 @@ export default async function HomePage({ params }: Props) {
                     accent={L('connection to savings')}
                     sub={L('Start with the systems you already have. Nothing needs to be ripped out first.')}
                 />
-                <StepChain steps={L(ENERGY_STEPS)} label={L('How FusionEco works')} />
+                <HowItWorksStepper steps={L(ENERGY_STEPS)} label={L('How FusionEco works')} />
             </Section>
 
             {/* ===== CONNECTED ENERGY ARCHITECTURE ===== */}
@@ -192,11 +209,11 @@ export default async function HomePage({ params }: Props) {
                     accent={L('you already run')}
                     sub={L('FusionEco sits on top of existing meters, sensors and building systems — integration-friendly, not rip-and-replace.')}
                 />
-                <Architecture nodes={L(ARCHITECTURE)} />
+                <ArchitectureTiers nodes={L(ARCHITECTURE)} label={L('Connected energy architecture')} />
             </Section>
 
             {/* ===== BUSINESS OUTCOMES ===== */}
-            <Section id="outcomes" labelledBy="outcomes-title">
+            {/* <Section id="outcomes" labelledBy="outcomes-title">
                 <SectionHeading
                     id="outcomes-title"
                     eyebrow={L('Business outcomes')}
@@ -206,7 +223,7 @@ export default async function HomePage({ params }: Props) {
                 <div className={s.grid4} data-anim-stagger="pop">
                     {L(ENERGY_OUTCOMES).map((o) => <PictCard key={o.title} {...o} />)}
                 </div>
-            </Section>
+            </Section> */}
 
             {/* ===== THE COMPLETE PLATFORM ===== */}
             <Section tint="light" id="solutions" labelledBy="solutions-title">
@@ -216,8 +233,19 @@ export default async function HomePage({ params }: Props) {
                     title={t('modules.title')}
                     sub={L('Energy is one part. The same building record runs maintenance, assets, permits, purchasing, a 3D digital twin and construction handover.')}
                 />
-                <div className={s.grid3} data-anim-stagger="rise">
-                    {solutions.map((sol) => <SolutionCard key={sol.slug} slug={sol.slug} />)}
+                <div className={s.grid4} data-anim-stagger="rise">
+                    {solutions
+                        .filter((sol) => [
+                            'cafm-software',
+                            'iot-energy-management',
+                            'asset-management',
+                            'vendor-management',
+                            'smart-building-management',
+                            'digital-twin',
+                            'ai-agents',
+                            'construction-to-operations',
+                        ].includes(sol.slug))
+                        .map((sol) => <SolutionCard key={sol.slug} slug={sol.slug} />)}
                 </div>
             </Section>
 
@@ -233,8 +261,9 @@ export default async function HomePage({ params }: Props) {
                     {industries.map((ind) => {
                         const st = L(INDUSTRY_STORIES[ind.slug]);
                         return (
-                            <PictCard
+                            <PhotoCard
                                 key={ind.slug}
+                                photo={L(INDUSTRY_PHOTOS[ind.slug])}
                                 pictogram={INDUSTRY_PICTOGRAM[ind.slug]}
                                 tone={st.tone}
                                 title={st.name}

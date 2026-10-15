@@ -1,81 +1,83 @@
 /**
- * Platform content sourced from the "Fusion Eco platform overview" deck
- * (public/Fusion-Eco-Platform-Overview.pptx). Screens are real captures of the running
- * system with its demo data, re-encoded to WebP in public/images/platform/.
+ * Platform content sourced from the "Fusion Eco platform overview" deck. Product screens are NOT
+ * published on the website: each SHOTS entry describes an original visual (components/site/
+ * ProductVisual.tsx) built from the screen's purpose and its real features, so visitors see what
+ * a page does without the dashboard layout itself.
  *
  * Keep copy here factual to the deck — no figures or claims that the deck does not make.
  */
 
 export type Tone = 'teal' | 'sky' | 'indigo' | 'amber' | 'emerald' | 'violet' | 'rose';
 
+/** Visual archetype: live monitoring, a workflow, an asset record, analytics, the 3D twin, planning or the building tree. */
+export type VisualKind = 'live' | 'flow' | 'asset' | 'insight' | 'twin' | 'plan' | 'tree';
+
 export interface Shot {
-    src: string;
-    alt: string;
+    kind: VisualKind;
+    icon: string;
     caption: string;
+    /** Three real features of the screen. For `flow` and `tree` they are read as ordered steps. */
+    features: [string, string, string];
 }
 
-const shot = (file: string, alt: string, caption: string): Shot => ({
-    src: `/images/platform/${file}.webp`,
-    alt,
-    caption,
-});
+const shot = (kind: VisualKind, icon: string, caption: string, features: [string, string, string]): Shot => ({ kind, icon, caption, features });
 
-/** Product screens. All are 1600×900 (16:9). */
+/** Product visuals, one per platform screen. All render at 16:9. */
 export const SHOTS = {
-    estateDashboard: shot('estate-dashboard', 'FusionEco estate dashboard showing building totals, live alerts by floor and room, and asset health summaries', 'Estate dashboard — the first screen after login'),
-    hierarchy: shot('facility-hierarchy', 'FusionEco facility hierarchy tree listing buildings with online status and condition', 'One structure: building, floor, zone, space, asset'),
-    utilitiesHome: shot('utilities-home', 'FusionEco utilities home with main meter readings and one status card per building system', 'Utilities home — every building system at a glance'),
-    utilityExplorer: shot('utility-explorer', 'FusionEco Utility Explorer listing BMS devices by building and floor with online or offline status', 'Utility Explorer — find any device'),
-    energy: shot('energy-meters', 'FusionEco energy page showing meters placed floor by floor with active power and monthly kWh', 'Energy — every meter, floor by floor'),
-    generator: shot('generator', 'FusionEco diesel generator page with fuel level, run hours and fuel history forecast', 'Backup power — generator'),
-    waterPump: shot('water-pump', 'FusionEco pump management page showing run state, mode, trip status and discharge pressure', 'Water — pumps and meters'),
-    tankLevel: shot('tank-level', 'FusionEco water tank level page with fill percentage, stored litres and level history', 'Tank level and refill patterns'),
-    comfort: shot('comfort', 'FusionEco feel-temperature page labelling each sensor comfortable, too warm or too cold', 'Indoor comfort by sensor'),
-    airQuality: shot('air-quality', 'FusionEco CO2 and air quality page showing ppm per room against its limit', 'CO₂ and air quality'),
-    itRack: shot('it-rack', 'FusionEco IT rack monitoring with inlet and exhaust temperature and power feeds A and B', 'IT rack monitoring'),
-    firePanel: shot('fire-panel', 'FusionEco fire panel page with alarms, device faults and a timeline of events', 'Life safety — fire panel'),
-    intrusionPanel: shot('intrusion-panel', 'FusionEco intrusion panel page listing each zone with its status and latest event', 'Life safety — intrusion panel'),
-    cctv: shot('cctv', 'FusionEco CCTV health view with a recent picture from each camera and its online check', 'CCTV — is every camera online?'),
-    solar: shot('solar', 'FusionEco solar page with generation now, battery charge and inverter efficiency', 'Solar generation and battery'),
-    hvacAc: shot('hvac-ac', 'FusionEco HVAC page listing AC units with room temperature and an occupancy check of hours run in empty rooms', 'HVAC — units that run when nobody is there'),
-    hvacAhu: shot('hvac-ahu', 'FusionEco air handling unit page with supply and return air temperatures, valve positions and filter status', 'Air handling units'),
-    integrations: shot('integrations', 'FusionEco Integrations and Connections page listing BACnet and other data sources with health and device counts', 'Connections — where the data comes from'),
-    carbon: shot('carbon', 'FusionEco carbon analytics with total emissions and Scope 1, 2 and 3 compared with the previous year', 'Carbon analytics by scope'),
-    portfolio: shot('portfolio', 'FusionEco building systems portfolio view with buildings needing attention, overdue work and a map', 'Portfolio view — attention first'),
-    assetRegister: shot('asset-register', 'FusionEco asset register with total and book value, condition, warranty and PM status filters', 'The asset register'),
-    asset360: shot('asset-360', 'FusionEco Asset 360 page with a health score, remaining useful life, failure risk and lifecycle dates', 'Asset 360 — one page per asset'),
-    assetMaintenance: shot('asset-maintenance', 'FusionEco Asset 360 maintenance tab with planned work, repair requests and service history', 'Asset 360 — maintenance tab'),
-    serviceRequests: shot('service-requests', 'FusionEco service requests page with request totals, response times and compliance by building', 'Service requests'),
-    workOrders: shot('work-orders', 'FusionEco work orders page with status counts, work per technician and a filterable list', 'Work orders — keep work on track'),
-    createWorkOrderAi: shot('create-work-order-ai', 'FusionEco create work order form filled from a plain-language description, with a review panel', 'Create a work order by describing it'),
-    preventive: shot('preventive-maintenance', 'FusionEco preventive maintenance page with active and overdue plans and on-time rate', 'Preventive maintenance plans'),
-    inspections: shot('inspections', 'FusionEco inspection templates such as fire safety and HVAC checklists assigned to staff', 'Inspection templates'),
-    schedule: shot('schedule', 'FusionEco schedule calendar showing preventive tasks, reactive tickets and work orders by month', 'One schedule for every task'),
-    documents: shot('documents', 'FusionEco document management with documents by category and expiring compliance documents', 'Documents and compliance'),
-    permitToWork: shot('permit-to-work', 'FusionEco permit to work board with permits moving from draft to approval, live and close-out', 'Permit to work board'),
-    isolations: shot('isolation-register', 'FusionEco isolation register listing locked-off points with verification and linked permit', 'Isolation register'),
-    snags: shot('snags', 'FusionEco snag list with severity, location, trade and AI triage suggestions', 'Snags tracked to close'),
-    inventory: shot('inventory', 'FusionEco inventory and warehouse materials catalogue with quantity and stock status', 'Inventory and warehouse'),
-    purchaseOrders: shot('purchase-orders', 'FusionEco purchase orders list with vendor, status, value and a waiting-on column', 'Purchase orders'),
-    invoices: shot('invoices', 'FusionEco invoices page with billed, collected, outstanding and overdue totals', 'Invoices and the Invoice Agent'),
-    fmReports: shot('fm-reports', 'FusionEco facility management reports with work order cycle time and PM schedule adherence charts', 'FM reports'),
-    benchmarking: shot('benchmarking', 'FusionEco benchmarking page comparing SLA compliance, PM completion and backlog across periods', 'Benchmarking across periods'),
-    customReports: shot('custom-reports', 'FusionEco custom reports with a plain-language report request and ready-made report packs', 'Custom reports in plain words'),
-    digitalTwin: shot('digital-twin', 'FusionEco 3D digital twin of a building with live asset markers and layer controls', '3D model with live markers'),
-    twinModels: shot('digital-twin-models', 'FusionEco digital twin loading several discipline models together with floor sections', 'Several models, one view'),
-    guidedTour: shot('guided-tour', 'FusionEco AI-generated guided tour route planned from open work orders and alarms', 'Guided tour planned from live data'),
-    modelCompare: shot('model-compare', 'FusionEco BIM model version comparison showing two versions side by side', 'Compare model versions'),
-    arMarkers: shot('ar-markers', 'FusionEco AR markers page planning positioning boards per building level', 'AR markers for site use'),
-    deviceDiscovery: shot('device-discovery', 'FusionEco device mapping wizard step one: choose a protocol, scan and select devices', 'Device mapping — discover'),
-    pointMapping: shot('point-mapping', 'FusionEco device mapping wizard step two: map device points to standard asset parameters', 'Device mapping — map points'),
-    assetLiveState: shot('asset-live-state', 'FusionEco Asset 360 overview showing live system status from the BMS next to maintenance data', 'Live state inside Asset 360'),
-    qrLabels: shot('qr-labels', 'FusionEco print asset labels page for filtering assets and generating QR label sheets', 'QR labels for physical assets'),
-    c2oOverview: shot('c2o-overview', 'FusionEco construction handover project overview with set-up checklist, stage strip and gates', 'Handover project overview'),
-    c2oReadiness: shot('c2o-readiness', 'FusionEco handover readiness score out of 100 with weighted readiness dimensions', 'Is the building ready to operate?'),
-    c2oValidation: shot('c2o-validation', 'FusionEco validation report with gate result, blockers, warnings and gate analysis', 'Validation report'),
-    c2oFindings: shot('c2o-findings', 'FusionEco findings list grouped by rule with owner and target date', 'Findings drive the fixes'),
-    fieldVerification: shot('field-verification', 'FusionEco field verification of registered assets by QR scan with confirmed and mismatched counts', 'Field verification on site'),
-    handover: shot('handover-certificate', 'FusionEco handover gate with acceptance criteria checked against live data before the certificate is issued', 'Handover gate and certificate'),
+    estateDashboard: shot('insight', 'building', 'Estate dashboard — the first screen after login', ['Building totals', 'Live alerts by floor and room', 'Asset health summaries']),
+    hierarchy: shot('tree', 'layers', 'One structure: building, floor, zone, space, asset', ['Building', 'Floor and zone', 'Space and asset']),
+    utilitiesHome: shot('live', 'activity', 'Utilities home — every building system at a glance', ['Main meter readings', 'One card per building system', 'Attention status']),
+    utilityExplorer: shot('live', 'server', 'Utility Explorer — find any device', ['BMS devices by building', 'Floor by floor', 'Online or offline status']),
+    energy: shot('live', 'zap', 'Energy — every meter, floor by floor', ['Meters floor by floor', 'Active power', 'Monthly kWh']),
+    generator: shot('live', 'zap', 'Backup power — generator', ['Fuel level', 'Run hours', 'Fuel history forecast']),
+    waterPump: shot('live', 'refresh-cw', 'Water — pumps and meters', ['Run state and mode', 'Trip status', 'Discharge pressure']),
+    tankLevel: shot('live', 'database', 'Tank level and refill patterns', ['Fill level', 'Stored litres', 'Level history']),
+    comfort: shot('live', 'thermometer', 'Indoor comfort by sensor', ['Feel temperature', 'Comfortable, too warm or too cold', 'Label per sensor']),
+    airQuality: shot('live', 'wind', 'CO₂ and air quality', ['CO₂ per room', 'Checked against its limit', 'Air quality']),
+    itRack: shot('live', 'server', 'IT rack monitoring', ['Inlet and exhaust temperature', 'Power feeds A and B', 'Rack status']),
+    firePanel: shot('live', 'bell', 'Life safety — fire panel', ['Alarms', 'Device faults', 'Event timeline']),
+    intrusionPanel: shot('live', 'lock', 'Life safety — intrusion panel', ['Status per zone', 'Latest event', 'Intrusion panel']),
+    cctv: shot('live', 'camera', 'CCTV — is every camera online?', ['Recent picture per camera', 'Online check', 'Camera health']),
+    solar: shot('live', 'leaf', 'Solar generation and battery', ['Generation now', 'Battery charge', 'Inverter efficiency']),
+    hvacAc: shot('live', 'wind', 'HVAC — units that run when nobody is there', ['Room temperature', 'AC units', 'Hours run in empty rooms']),
+    hvacAhu: shot('live', 'wind', 'Air handling units', ['Supply and return air', 'Valve positions', 'Filter status']),
+    integrations: shot('live', 'link', 'Connections — where the data comes from', ['BACnet and other sources', 'Connection health', 'Device counts']),
+    carbon: shot('insight', 'leaf', 'Carbon analytics by scope', ['Total emissions', 'Scope 1, 2 and 3', 'Compared with last year']),
+    portfolio: shot('insight', 'globe', 'Portfolio view — attention first', ['Buildings needing attention', 'Overdue work', 'Map view']),
+    assetRegister: shot('asset', 'box', 'The asset register', ['Book value', 'Condition and warranty', 'PM status']),
+    asset360: shot('asset', 'cpu', 'Asset 360 — one page per asset', ['Health score', 'Remaining useful life', 'Failure risk']),
+    assetMaintenance: shot('asset', 'wrench', 'Asset 360 — maintenance tab', ['Planned work', 'Repair requests', 'Service history']),
+    serviceRequests: shot('flow', 'message', 'Service requests', ['Request', 'Response time', 'Compliance by building']),
+    workOrders: shot('flow', 'clipboard', 'Work orders — keep work on track', ['Work order', 'Assign', 'Close and learn']),
+    createWorkOrderAi: shot('flow', 'sparkles', 'Create a work order by describing it', ['Describe it in plain words', 'The form is filled for you', 'Review and confirm']),
+    preventive: shot('plan', 'calendar', 'Preventive maintenance plans', ['Active plans', 'Overdue plans', 'On-time rate']),
+    inspections: shot('plan', 'check-circle', 'Inspection templates', ['Fire safety checklist', 'HVAC checklist', 'Assigned to staff']),
+    schedule: shot('plan', 'calendar', 'One schedule for every task', ['Preventive tasks', 'Reactive tickets', 'Work orders by month']),
+    documents: shot('plan', 'file-text', 'Documents and compliance', ['Documents by category', 'Expiring compliance documents', 'One library']),
+    permitToWork: shot('flow', 'key', 'Permit to work board', ['Draft', 'Approval', 'Live and close-out']),
+    isolations: shot('flow', 'lock', 'Isolation register', ['Locked-off point', 'Verification', 'Linked permit']),
+    snags: shot('flow', 'target', 'Snags tracked to close', ['Severity, location and trade', 'AI triage suggestion', 'Tracked to close']),
+    inventory: shot('asset', 'package', 'Inventory and warehouse', ['Materials catalogue', 'Quantity', 'Stock status']),
+    purchaseOrders: shot('flow', 'shopping-cart', 'Purchase orders', ['Vendor', 'Status and value', 'Waiting on']),
+    invoices: shot('insight', 'dollar-sign', 'Invoices and the Invoice Agent', ['Billed', 'Collected', 'Outstanding and overdue']),
+    fmReports: shot('insight', 'bar-chart', 'FM reports', ['Work order cycle time', 'PM schedule adherence', 'Ready to share']),
+    benchmarking: shot('insight', 'trending-up', 'Benchmarking across periods', ['SLA compliance', 'PM completion', 'Backlog']),
+    customReports: shot('insight', 'sparkles', 'Custom reports in plain words', ['Ask in plain words', 'Ready-made report packs', 'Custom reports']),
+    digitalTwin: shot('twin', 'box', '3D model with live markers', ['3D model from BIM files', 'Live asset markers', 'Layer controls']),
+    twinModels: shot('twin', 'layers', 'Several models, one view', ['Discipline models together', 'Floor sections', 'One view']),
+    guidedTour: shot('twin', 'map-pin', 'Guided tour planned from live data', ['Open work orders', 'Alarms', 'One planned route']),
+    modelCompare: shot('twin', 'refresh-cw', 'Compare model versions', ['Two BIM versions', 'Side by side', 'Version compare']),
+    arMarkers: shot('twin', 'map-pin', 'AR markers for site use', ['Positioning boards', 'Per building level', 'For site use']),
+    deviceDiscovery: shot('flow', 'cpu', 'Device mapping — discover', ['Choose a protocol', 'Scan', 'Select devices']),
+    pointMapping: shot('flow', 'link', 'Device mapping — map points', ['Device points', 'Standard asset parameters', 'Bound to the asset']),
+    assetLiveState: shot('live', 'activity', 'Live state inside Asset 360', ['Live BMS status', 'Maintenance data', 'One asset page']),
+    qrLabels: shot('asset', 'target', 'QR labels for physical assets', ['Filter assets', 'Generate QR labels', 'Print label sheets']),
+    c2oOverview: shot('flow', 'hard-hat', 'Handover project overview', ['Set-up checklist', 'Stage strip', 'Gates']),
+    c2oReadiness: shot('insight', 'award', 'Is the building ready to operate?', ['Readiness score out of 100', 'Weighted dimensions', 'Reasons behind the score']),
+    c2oValidation: shot('flow', 'file-check', 'Validation report', ['Gate result', 'Blockers and warnings', 'Gate analysis']),
+    c2oFindings: shot('flow', 'clipboard', 'Findings drive the fixes', ['Findings grouped by rule', 'Owner', 'Target date']),
+    fieldVerification: shot('flow', 'smartphone', 'Field verification on site', ['QR scan on site', 'Confirmed', 'Mismatched']),
+    handover: shot('flow', 'award', 'Handover gate and certificate', ['Acceptance criteria', 'Checked against live data', 'Certificate issued']),
 } satisfies Record<string, Shot>;
 
 export type ShotKey = keyof typeof SHOTS;
@@ -178,6 +180,11 @@ export const KEY_POINTS: { title: string; desc: string; icon: string; tone: Tone
     { title: 'Handover is checked', desc: 'C2O scores readiness from data and holds the handover until the criteria are met.', icon: 'check-circle', tone: 'emerald' },
     { title: 'AI suggests, people decide', desc: 'AI features draft, rank and explain. They do not change records on their own.', icon: 'sparkles', tone: 'violet' },
     { title: 'Every change is recorded', desc: 'Controls, binding codes and approvals are logged with who made them and when.', icon: 'shield', tone: 'amber' },
+    { title: 'Energy performance insights', desc: 'Track electricity, water and energy consumption to identify inefficiencies and reduce operating costs.', icon: 'zap', tone: 'amber' },
+    { title: 'Preventive maintenance', desc: 'Schedule maintenance based on time, asset condition and sensor readings to reduce unexpected equipment failures.', icon: 'calendar-check', tone: 'teal' },
+    { title: 'Unified operational view', desc: 'Bring building operations, maintenance activities, energy metrics and asset performance together in one workspace.', icon: 'layout-dashboard', tone: 'sky' },
+    { title: 'Secure role-based access', desc: 'Give teams access to the right buildings, assets and controls based on their roles and permissions.', icon: 'lock-keyhole', tone: 'rose' },
+
 ];
 
 /* ---------- Home: problem → approach ---------- */

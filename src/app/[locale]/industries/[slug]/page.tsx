@@ -2,7 +2,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { industries, getIndustryBySlug, getAllIndustrySlugs } from '@/data/industries';
+import { industries, getIndustryBySlug, getAllIndustrySlugs, INDUSTRY_PHOTOS } from '@/data/industries';
 import { getIndustryKeywords } from '@/data/seo-keywords';
 import { KEY_POINTS, SHOTS, type Tone } from '@/data/platform';
 import { INDUSTRY_STORIES, SOLUTION_STORIES, MODULE_LINKS } from '@/data/stories';
@@ -37,14 +37,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const raw = getIndustryBySlug(slug);
     if (!raw) return {};
     const industry = L(raw);
-    const st = INDUSTRY_STORIES[slug];
+    const photo = INDUSTRY_PHOTOS[slug];
     return buildMetadata({
         path: `/industries/${slug}`,
         locale,
         title: industry.metaTitle,
         description: industry.metaDescription,
         keywords: getIndustryKeywords(slug),
-        image: { url: SHOTS[st.shot].src, width: 1600, height: 900, alt: L(SHOTS[st.shot].alt) },
+        image: { url: photo.src, width: 960, height: 600, alt: L(photo.alt) },
     });
 }
 
@@ -83,7 +83,7 @@ export default async function IndustryPage({ params }: Props) {
                 lead={industry.description}
                 chips={industry.modules}
                 actions={<HeroActions primary={{ href: '/book-demo', label: L('Book a Demo') }} secondary={{ href: '#challenges', label: L('Explore {name}', { name: st.name }) }} />}
-                visual={<ProductShot shot={st.shot} priority sizes="(max-width: 959px) 100vw, 620px" caption />}
+                visual={<ProductShot shot={st.shot} caption />}
                 strip={industry.stats.map((x) => ({ label: x.label, value: x.value }))}
             />
 
@@ -157,7 +157,7 @@ export default async function IndustryPage({ params }: Props) {
             <Section tint="light" id="product" labelledBy="product-title">
                 <SectionHeading id="product-title" eyebrow={L('In the product')} title={L(SHOTS[visualShot].caption)} sub={L('A real FusionEco screen used by {name} teams.', { name: st.name })} />
                 <div className={styles.productShot} data-anim="clip">
-                    <ProductShot shot={visualShot} sizes="(max-width: 1023px) 100vw, 1000px" />
+                    <ProductShot shot={visualShot} />
                 </div>
             </Section>
 

@@ -128,6 +128,25 @@ const GLYPHS: Record<string, [keyof typeof P, ReactNode]> = {
         <path d="M11.5 11V7.5h9V11M4 17h24" {...L} />
         <rect x="14" y="15" width="4" height="4.5" rx="1" {...A} />
     </>],
+    vault: ['violet', <>
+        <rect x="4" y="6" width="24" height="20" rx="2.5" {...S} />
+        <circle cx="15" cy="16" r="5.5" {...L} />
+        <path d="M15 10.5v2M15 19.5v2M9.5 16h2M18.5 16h2M7.5 26v2.5M24.5 26v2.5" {...L} />
+        <circle cx="15" cy="16" r="2" {...A} />
+        <rect x="23.5" y="12.5" width="2" height="7" rx="1" {...A} />
+    </>],
+    home: ['emerald', <>
+        <path d="M3.5 15 16 5l12.5 10" {...L} />
+        <path d="M7 13v14h18V13L16 6z" {...S} />
+        <rect x="13.5" y="19" width="5" height="8" rx="1" {...A} />
+        <path d="M10 17.5h2.5M19.5 17.5H22" {...L} />
+    </>],
+    school: ['amber', <>
+        <path d="M2.5 12 16 6l13.5 6L16 18z" {...S} />
+        <path d="M8 15v6.5c2.2 2 5 3 8 3s5.8-1 8-3V15" {...L} />
+        <path d="M27 13v7" {...L} />
+        <circle cx="27" cy="21.5" r="1.8" {...A} />
+    </>],
 
     /* ---- energy capabilities ---- */
     fan: ['sky', <>
@@ -284,4 +303,7 @@ export const INDUSTRY_PICTOGRAM: Record<string, string> = {
     'hotels-hospitality': 'bed',
     'government-facilities': 'landmark',
     'fm-companies': 'toolbox',
+    'banks': 'vault',
+    'residential-communities': 'home',
+    'educational-institutions': 'school',
 };

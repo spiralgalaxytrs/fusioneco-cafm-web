@@ -9,30 +9,7 @@ import type { Tone } from './platform';
 
 export interface Pict { title: string; desc: string; pictogram: string; tone?: Tone }
 
-/** Hero slider — four original illustrations (public/images/hero), each full-bleed behind the hero. */
-export const HERO_SLIDES: { src: string; label: string; alt: string }[] = [
-    {
-        src: '/images/hero/hero-facility.svg',
-        label: 'Every building system streaming into one FusionEco record',
-        alt: 'Illustration of a facility — office tower, plant building with HVAC units and rooftop solar, water tanks, lighting and energy meters — each streaming live data into the FusionEco platform',
-    },
-    {
-        src: '/images/hero/hero-hvac-lighting.svg',
-        label: 'HVAC and lighting checked against room occupancy',
-        alt: 'Illustration of an office floor cut away: occupied rooms with cooling and lights on, an empty room with the AC still running flagged, and CO2 and comfort readings sent to FusionEco',
-    },
-    {
-        src: '/images/hero/hero-energy.svg',
-        label: 'Main incomer, solar, generator and UPS on one energy view',
-        alt: 'Illustration of a site energy system — main incomer, solar field, diesel generator, UPS and battery — feeding a building with meters floor by floor, all monitored in FusionEco',
-    },
-    {
-        src: '/images/hero/hero-twin-carbon.svg',
-        label: 'A 3D digital twin with live faults and carbon by scope',
-        alt: 'Illustration of a 3D digital twin wireframe building with asset markers and a fault shown at its real place, surrounded by trees, with carbon tracked by Scope 1, 2 and 3',
-    },
-];
-
+/** Hero feature points under the lead. */
 export const HERO_POINTS: { label: string; pictogram: string }[] = [
     { label: 'HVAC optimisation', pictogram: 'fan' },
     { label: 'Lighting control', pictogram: 'bulb' },
@@ -44,9 +21,14 @@ export const HERO_POINTS: { label: string; pictogram: string }[] = [
 
 /** What FusionEco covers on the energy side (deck part 1 · BMS). */
 export const WHAT_HIGHLIGHTS = [
-    'HVAC & air handlers', 'Lighting panels', 'Smart meters & sub-meters', 'Energy consumption',
-    'Comfort & CO₂', 'Water, tanks & pumps', 'Generator, UPS & solar', 'Building systems',
-    'Existing BACnet / Modbus / KNX / MQTT', 'Analytics & AI notes', 'Alarms & alerts', 'Reports & carbon',
+    'CAFM Software',
+    'IOT Energy Management',
+    'Asset Management',
+    'Vendor Management',
+    'Smart Building Management',
+    'Digital Twin',
+    'Ai Agents',
+    'Construction to Operations'
 ];
 
 /** The energy problem — existing site copy + deck "in practice" situations. */
@@ -134,6 +116,9 @@ export const INDUSTRY_ENERGY: Record<string, string> = {
     'hotels-hospitality': 'Cut AC hours in unoccupied rooms and common areas without compromising guest comfort.',
     'government-facilities': 'Report energy and Scope 1, 2 and 3 emissions across large public portfolios with ready-made packs.',
     'fm-companies': 'Run energy monitoring and maintenance for many client buildings from one platform, with scheduled reports.',
+    'banks': 'Keep security, UPS and IT rooms online in every branch, and compare energy use across the whole network.',
+    'residential-communities': 'Meter common-area energy and water block by block, and catch pump and tank problems before residents do.',
+    'educational-institutions': 'Keep classroom CO₂ and comfort in range, and stop cooling empty rooms after hours and in holidays.',
 };
 
 /** Architecture chain for each platform part, used on solution pages. */

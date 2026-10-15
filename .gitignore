@@ -44,3 +44,11 @@ next-env.d.ts
 /test-results
 /qa-screenshots
 /playwright-report
+
+# hero film render intermediates (scripts/hero-video/render.mjs)
+/scripts/hero-video/.preview/
+/scripts/hero-video/.master-*.mkv
+
+# overview film intermediates (scripts/overview-video/build.mjs)
+/scripts/overview-video/.clips/
+/scripts/overview-video/.preview/

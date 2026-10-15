@@ -7,7 +7,7 @@ import { useState, useEffect, useRef } from 'react';
 import {
     IconHexagon, IconChevronDown, IconBuilding, IconWrench,
     IconZap, IconPackage, IconUsers, IconCamera, IconCpu,
-    IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings,
+    IconShoppingBag, IconHeart, IconHotel, IconLandmark, IconSettings, IconVault, IconHome, IconGraduationCap,
     IconGlobe, IconBox, IconSparkles, IconFileCheck, IconShoppingCart,
     IconHardHat, IconKey
 } from './Icons';
@@ -65,18 +65,18 @@ export default function Header() {
 
     const solutionLinks = [
         { href: '/solutions/cafm-software', label: tSolutions('cafm'), icon: <IconBuilding size={20} />, desc: tc('desc_cafm') },
-        { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: <IconWrench size={20} />, desc: tc('desc_maintenance') },
+        // { href: '/solutions/preventive-maintenance', label: tSolutions('maintenance'), icon: <IconWrench size={20} />, desc: tc('desc_maintenance') },
         { href: '/solutions/iot-energy-management', label: tSolutions('energy'), icon: <IconZap size={20} />, desc: tc('desc_energy') },
         { href: '/solutions/asset-management', label: tSolutions('asset'), icon: <IconPackage size={20} />, desc: tc('desc_asset') },
         { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: tc('desc_vendor') },
-        { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: tc('desc_camera') },
+        // { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: tc('desc_camera') },
         { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: tc('desc_smartBuilding') },
         { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: tc('desc_digitalTwin') },
         { href: '/solutions/ai-agents', label: tSolutions('ai'), icon: <IconSparkles size={20} />, desc: tc('desc_ai') },
-        { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: tc('desc_ptw') },
-        { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: tc('desc_procurement') },
+        // { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: tc('desc_ptw') },
+        // { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: tc('desc_procurement') },
         { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: tc('desc_c2o') },
-        { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: tc('desc_accessControl') },
+        // { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: tc('desc_accessControl') },
     ];
 
     const industryLinks = [
@@ -86,6 +86,9 @@ export default function Header() {
         { href: '/industries/hotels-hospitality', label: tIndustries('hospitality'), icon: <IconHotel size={18} /> },
         { href: '/industries/government-facilities', label: tIndustries('government'), icon: <IconLandmark size={18} /> },
         { href: '/industries/fm-companies', label: tIndustries('fmCompanies'), icon: <IconSettings size={18} /> },
+        { href: '/industries/banks', label: tIndustries('banks'), icon: <IconVault size={18} /> },
+        { href: '/industries/residential-communities', label: tIndustries('residential'), icon: <IconHome size={18} /> },
+        { href: '/industries/educational-institutions', label: tIndustries('education'), icon: <IconGraduationCap size={18} /> },
     ];
 
     return (
@@ -159,10 +162,10 @@ export default function Header() {
                             </div>
                         </div>
                     </div>
-
+{/* 
                     <Link href="/pricing" className={`${styles.navLink} ${pathname === '/pricing' ? styles.active : ''}`} aria-current={pathname === '/pricing' ? 'page' : undefined}>
                         {t('pricing')}
-                    </Link>
+                    </Link> */}
 
                     <Link href="/blog" className={`${styles.navLink} ${pathname?.startsWith('/blog') ? styles.active : ''}`} aria-current={pathname?.startsWith('/blog') ? 'page' : undefined}>
                         {t('blog')}
@@ -224,7 +227,7 @@ export default function Header() {
                         ))}
                     </div>
                     <div className={styles.mobileDivider} />
-                    <Link href="/pricing" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('pricing')}</Link>
+                    {/* <Link href="/pricing" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('pricing')}</Link> */}
                     <Link href="/blog" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('blog')}</Link>
                     <Link href="/about" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('about')}</Link>
                     <Link href="/contact" className={styles.mobilePrimaryLink} onClick={() => setMobileOpen(false)}>{t('contact')}</Link>

@@ -1,0 +1,305 @@
+<!doctype html>
+<!--
+  FusionEco hero background film — source composition.
+  Deterministic: window.render(t) draws the frame for time t (seconds, 0..DURATION). The film loops
+  seamlessly, keeps its content in the right ~55% (left in Arabic) so the hero copy stays readable,
+  and is built only from the site's own illustrations and real product screens.
+  Rendered to video by scripts/hero-video/render.mjs.  ?lang=ar → Arabic labels, mirrored layout.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Arabic:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #04191a; }
+    body { font-family: Inter, 'Noto Sans Arabic', system-ui, sans-serif; color: #e6fffb; -webkit-font-smoothing: antialiased; }
+    [lang='ar'] body { font-family: 'Noto Sans Arabic', Inter, sans-serif; }
+
+    #film { position: absolute; inset: 0; overflow: hidden;
+        background:
+            radial-gradient(1100px 700px at 74% 42%, rgba(20, 184, 166, 0.22), transparent 70%),
+            radial-gradient(900px 600px at 92% 90%, rgba(56, 189, 248, 0.12), transparent 70%),
+            linear-gradient(160deg, #031417 0%, #052326 45%, #0a1f33 100%); }
+    [lang='ar'] #film { background:
+            radial-gradient(1100px 700px at 26% 42%, rgba(20, 184, 166, 0.22), transparent 70%),
+            radial-gradient(900px 600px at 8% 90%, rgba(56, 189, 248, 0.12), transparent 70%),
+            linear-gradient(200deg, #031417 0%, #052326 45%, #0a1f33 100%); }
+
+    /* perspective floor grid, drifting one cell per loop */
+    #floor { position: absolute; left: -20%; right: -20%; top: 52%; height: 120%;
+        transform: perspective(900px) rotateX(64deg); transform-origin: 50% 0;
+        background-image:
+            linear-gradient(rgba(94, 234, 212, 0.16) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(94, 234, 212, 0.16) 1px, transparent 1px);
+        background-size: 96px 96px;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%);
+                mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 60%, transparent 100%); }
+
+    #particles { position: absolute; inset: 0; }
+    .p { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 10px 2px rgba(94, 234, 212, 0.55); }
+
+    .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+    .illu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+    [lang='ar'] .illu { inset: 0 auto 0 0; width: 1180px; object-position: right center;
+        -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, #000 78%, transparent 100%); }
+
+    /* stage: where product screens live (right side; left side in Arabic) */
+    .stage { position: absolute; top: 0; bottom: 0; width: 1060px; right: 0; perspective: 1800px; }
+    [lang='ar'] .stage { right: auto; left: 0; }
+
+    .win { position: absolute; border-radius: 14px; overflow: hidden; background: #0b2a2c;
+        box-shadow: 0 0 0 1px rgba(153, 246, 228, 0.28), 0 40px 90px -20px rgba(0, 0, 0, 0.75), 0 0 80px -10px rgba(45, 212, 191, 0.35);
+        transform-style: preserve-3d; will-change: transform, opacity; }
+    .win .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: linear-gradient(180deg, #123c3d, #0d3032);
+        border-bottom: 1px solid rgba(153, 246, 228, 0.18); }
+    .win .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(204, 251, 241, 0.35); }
+    .win .bar i:first-child { background: #2dd4bf; }
+    .win .bar span { margin-inline-start: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: rgba(204, 251, 241, 0.75); }
+    .win img { display: block; width: 100%; }
+    .win .sheen { position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.10) 48%, transparent 60%); background-size: 260% 100%; }
+
+    .chip { position: absolute; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+        padding: 11px 18px 11px 14px; border-radius: 999px; font-size: 19px; font-weight: 600; color: #f0fdfa;
+        background: rgba(4, 30, 32, 0.82); border: 1px solid rgba(94, 234, 212, 0.45);
+        box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(45, 212, 191, 0.45);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); will-change: transform, opacity; }
+    .chip b { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08); }
+    .chip em { font-style: normal; font-weight: 800; color: #5eead4; }
+
+    .ring { position: absolute; border-radius: 12px; border: 2px solid #2dd4bf; box-shadow: 0 0 22px rgba(45, 212, 191, 0.7), inset 0 0 18px rgba(45, 212, 191, 0.25); }
+
+    .cap { position: absolute; bottom: 96px; right: 72px; text-align: right; }
+    [lang='ar'] .cap { right: auto; left: 72px; text-align: left; }
+    .cap small { display: block; font-size: 15px; font-weight: 700; letter-spacing: 0.22em; color: #5eead4; text-transform: uppercase; margin-bottom: 6px; }
+    .cap strong { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+    .cap .rule { height: 3px; margin-top: 12px; border-radius: 3px; background: linear-gradient(90deg, #5eead4, #7dd3fc, #c4b5fd); transform-origin: right; }
+    [lang='ar'] .cap .rule { transform-origin: left; }
+
+    #flare { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(600px 400px at var(--fx, 70%) var(--fy, 30%), rgba(94, 234, 212, 0.10), transparent 70%); }
+    #vignette { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 60% 50%, transparent 55%, rgba(2, 12, 14, 0.55) 100%); }
+</style>
+</head>
+<body>
+<div id="film">
+    <div id="floor"></div>
+    <div id="particles"></div>
+    <div id="scenes"></div>
+    <div id="flare"></div>
+    <div id="vignette"></div>
+</div>
+
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') === 'ar' ? 'ar' : 'en';
+document.documentElement.lang = LANG;
+document.documentElement.dir = 'ltr'; // layout is mirrored explicitly; screens themselves stay LTR
+const RTL = LANG === 'ar';
+const IMG = '../../public/images';
+const SCENE = 6;            // seconds per scene
+const FADE = 0.9;           // crossfade length
+const COLORS = { teal: '#2dd4bf', sky: '#38bdf8', amber: '#fbbf24', violet: '#a78bfa', rose: '#fb7185', lime: '#a3e635' };
+
+const T = {
+    en: {
+        app: 'FusionEco',
+        scenes: [
+            { k: '01 · Connect', t: 'Every building system, one live record' },
+            { k: '02 · Energy', t: 'Energy monitored floor by floor' },
+            { k: '03 · HVAC & comfort', t: 'Cooling matched to real occupancy' },
+            { k: '04 · Twin & operations', t: 'Digital twin, work orders and carbon' },
+        ],
+        chips: [
+            ['BMS · BACnet · Modbus', 'Live alerts by floor', 'Asset health at a glance'],
+            ['Smart metering', 'Solar, generator & UPS', 'Monthly kWh trends'],
+            ['AC hours in empty rooms', 'Comfort & CO₂ by room', 'AI notes on what to fix'],
+            ['3D model with live markers', 'Faults become work orders', 'Carbon by Scope 1 · 2 · 3'],
+        ],
+    },
+    ar: {
+        app: 'FusionEco',
+        scenes: [
+            { k: '01 · الربط', t: 'كل أنظمة المبنى في سجل حي واحد' },
+            { k: '02 · الطاقة', t: 'مراقبة الطاقة طابقًا بطابق' },
+            { k: '03 · التكييف والراحة', t: 'تبريد يتوافق مع الإشغال الفعلي' },
+            { k: '04 · التوأم والعمليات', t: 'توأم رقمي وأوامر عمل وكربون' },
+        ],
+        chips: [
+            ['BMS · BACnet · Modbus', 'تنبيهات حية حسب الطابق', 'صحة الأصول بنظرة واحدة'],
+            ['عدادات ذكية', 'الطاقة الشمسية والمولد وUPS', 'اتجاهات kWh الشهرية'],
+            ['ساعات تكييف في غرف فارغة', 'الراحة وCO₂ لكل غرفة', 'ملاحظات ذكية لما يجب إصلاحه'],
+            ['نموذج ثلاثي الأبعاد بمؤشرات حية', 'الأعطال تصبح أوامر عمل', 'الكربون حسب النطاق 1 · 2 · 3'],
+        ],
+    },
+}[LANG];
+
+/* Scene layouts in stage coordinates (stage = 1060×1080, x measured from the stage's inner edge
+   next to the copy; mirrored automatically for Arabic). */
+const SCENES = [
+    { illu: 'hero-facility', main: 'estate-dashboard', side: 'portfolio', ring: [0.79, 0.07, 0.205, 0.5],
+      chipColors: ['sky', 'rose', 'teal'] },
+    { illu: 'hero-energy', main: 'energy-meters', side: 'solar', ring: [0.02, 0.2, 0.5, 0.36],
+      chipColors: ['teal', 'amber', 'sky'] },
+    { illu: 'hero-hvac-lighting', main: 'hvac-ac', side: 'comfort', ring: [0.02, 0.2, 0.62, 0.3],
+      chipColors: ['sky', 'lime', 'violet'] },
+    { illu: 'hero-twin-carbon', main: 'digital-twin', side: 'work-orders', third: 'carbon', ring: [0.3, 0.2, 0.42, 0.55],
+      chipColors: ['violet', 'amber', 'lime'] },
+];
+
+/* ---------- helpers ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const back = (x) => { x = clamp(x); const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const el = (tag, cls, parent, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; parent.appendChild(n); return n; };
+let DURATION = SCENE * SCENES.length;
+window.DURATION = DURATION;
+
+/* ---------- particles (periodic so the loop is seamless) ---------- */
+const P = [];
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const pBox = document.getElementById('particles');
+for (let i = 0; i < 70; i++) {
+    const n = el('div', 'p', pBox);
+    const s = 1.5 + rnd() * 3;
+    n.style.width = n.style.height = s + 'px';
+    P.push({ n, x: RTL ? rnd() * 1100 : 820 + rnd() * 1100, y: rnd() * 1080, ax: 8 + rnd() * 30, ay: 20 + rnd() * 60,
+        k: 1 + Math.floor(rnd() * 3), ph: rnd() * Math.PI * 2, o: 0.25 + rnd() * 0.6 });
+}
+
+/* ---------- scenes ---------- */
+const sceneBox = document.getElementById('scenes');
+const S = SCENES.map((cfg, i) => {
+    const root = el('div', 'scene', sceneBox);
+    const illu = el('img', 'illu', root);
+    illu.src = `${IMG}/hero/${cfg.illu}${RTL ? '-ar' : ''}.svg`;
+    const stage = el('div', 'stage', root);
+    const mk = (name, w) => {
+        const win = el('div', 'win', stage);
+        el('div', 'bar', win, `<i></i><i></i><i></i><span>${T.app}</span>`);
+        const im = el('img', '', win); im.src = `${IMG}/platform/${name}.webp`;
+        const sheen = el('div', 'sheen', win);
+        win.style.width = w + 'px';
+        return { win, sheen };
+    };
+    const side = mk(cfg.side, 380);
+    const third = cfg.third ? mk(cfg.third, 330) : null;
+    const main = mk(cfg.main, 740);
+    const ring = el('div', 'ring', main.win);
+    const chips = T.chips[i].map((label, j) => {
+        const c = el('div', 'chip', stage, `<b style="background:${COLORS[cfg.chipColors[j]]}"></b>${label}`);
+        if (RTL) c.dir = 'rtl';
+        return c;
+    });
+    const cap = el('div', 'cap', root, `<small>${T.scenes[i].k}</small><strong>${T.scenes[i].t}</strong><div class="rule"></div>`);
+    if (RTL) cap.dir = 'rtl';
+    return { cfg, root, illu, main, side, third, ring, chips, cap };
+});
+
+/* stage x → CSS left within the stage, mirrored for Arabic (x measured from the copy-side edge) */
+const place = (node, x, y, w) => {
+    node.style.top = y + 'px';
+    if (RTL) { node.style.right = x + 'px'; node.style.left = 'auto'; }
+    else { node.style.left = x + 'px'; node.style.right = 'auto'; }
+};
+const dir = RTL ? -1 : 1;
+
+function drawScene(s, lt, i) {
+    // lt: local time in seconds, scene is on screen for [-FADE, SCENE + FADE]
+    const vis = ease(ramp(lt, -FADE, 0.15)) * (1 - ease(ramp(lt, SCENE - 0.15, SCENE + FADE)));
+    s.root.style.opacity = vis;
+    if (vis <= 0.001) { s.root.style.visibility = 'hidden'; return; }
+    s.root.style.visibility = 'visible';
+    const life = clamp((lt + FADE) / (SCENE + 2 * FADE));
+
+    // illustration: slow push-in, then dims as the product screen takes over
+    const illuDim = 1 - 0.62 * ease(ramp(lt, 0.6, 2.2));
+    s.illu.style.opacity = illuDim;
+    s.illu.style.transform = `scale(${1.02 + 0.07 * life}) translate(${dir * -18 * life}px, ${-8 * life}px)`;
+    s.illu.style.transformOrigin = RTL ? '30% 50%' : '75% 50%';
+
+    // main window: rises in at ~0.9s, floats, leaves with the scene
+    const inM = back(ramp(lt, 0.9, 2.1));
+    const outM = ease(ramp(lt, SCENE - 0.5, SCENE + FADE));
+    const ry = dir * (-16 + 6 * life);
+    const mx = 250 + 16 * life, my = 210 - 14 * life;
+    place(s.main.win, mx, my);
+    s.main.win.style.opacity = clamp(ramp(lt, 0.9, 1.5)) * (1 - outM);
+    s.main.win.style.transform =
+        `translate3d(${dir * (1 - inM) * 120}px, ${(1 - inM) * 70 + Math.sin(lt * 1.1) * 4}px, ${-80 * outM}px) rotateY(${ry}deg) rotateX(${5 - 2 * life}deg) scale(${0.94 + 0.06 * inM})`;
+    s.main.sheen.style.backgroundPosition = `${130 - 160 * ramp(lt, 1.6, 3.4)}% 0`;
+
+    // focus ring over the key panel of the screen
+    const [rx, rY, rw, rh] = s.cfg.ring;
+    const rIn = ease(ramp(lt, 2.4, 2.9)), rOut = ease(ramp(lt, 4.6, 5.1));
+    s.ring.style.left = rx * 100 + '%'; s.ring.style.top = `calc(30px + ${rY * 100}%)`;
+    s.ring.style.width = rw * 100 + '%'; s.ring.style.height = `calc(${rh * 100}% - 30px)`;
+    s.ring.style.opacity = rIn * (1 - rOut) * (0.75 + 0.25 * Math.sin(lt * 7));
+    s.ring.style.transform = `scale(${1.08 - 0.08 * rIn})`;
+
+    // side window(s): tucked behind, lower and toward the outer edge
+    const inS = back(ramp(lt, 1.5, 2.6));
+    place(s.side.win, 640 + 8 * life, 590 - 10 * life);
+    s.side.win.style.opacity = clamp(ramp(lt, 1.5, 2.0)) * (1 - outM);
+    s.side.win.style.transform = `translate3d(${dir * (1 - inS) * 80}px, ${(1 - inS) * 60 + Math.sin(lt * 1.3 + 1) * 5}px, 40px) rotateY(${ry * 0.8}deg) rotateX(4deg)`;
+    s.side.sheen.style.backgroundPosition = `${130 - 160 * ramp(lt, 2.2, 3.8)}% 0`;
+    if (s.third) {
+        const inT = back(ramp(lt, 2.0, 3.0));
+        place(s.third.win, 720, 50);
+        s.third.win.style.opacity = clamp(ramp(lt, 2.0, 2.5)) * (1 - outM);
+        s.third.win.style.transform = `translate3d(${dir * (1 - inT) * 60}px, ${-(1 - inT) * 50 + Math.sin(lt * 1.2 + 2) * 5}px, 30px) rotateY(${ry * 0.7}deg) rotateX(4deg)`;
+    }
+
+    // feature chips pop in one after another
+    const chipPos = [[270, 135], [205, 655], [290, 745]];
+    s.chips.forEach((c, j) => {
+        const a = 2.0 + j * 0.45;
+        const k = back(ramp(lt, a, a + 0.55));
+        const out = ease(ramp(lt, SCENE - 0.6 + j * 0.08, SCENE + 0.2 + j * 0.08));
+        place(c, chipPos[j][0], chipPos[j][1]);
+        c.style.opacity = clamp(ramp(lt, a, a + 0.3)) * (1 - out);
+        c.style.transform = `translate3d(0, ${(1 - k) * 22 + Math.sin(lt * 1.6 + j * 2) * 5}px, 0) scale(${0.85 + 0.15 * k})`;
+    });
+
+    // caption
+    const cIn = easeOut(ramp(lt, 0.4, 1.2)), cOut = ease(ramp(lt, SCENE - 0.4, SCENE + 0.4));
+    s.cap.style.opacity = cIn * (1 - cOut);
+    s.cap.style.transform = `translateY(${(1 - cIn) * 18}px)`;
+    s.cap.querySelector('.rule').style.transform = `scaleX(${ease(ramp(lt, 0.8, 2.4))})`;
+}
+
+window.render = function render(t) {
+    t = ((t % DURATION) + DURATION) % DURATION;
+    const loop = (2 * Math.PI * t) / DURATION;
+
+    document.getElementById('floor').style.backgroundPosition = `${dir * -96 * (t / DURATION) * 2}px ${96 * (t / DURATION) * 3}px`;
+    P.forEach((p) => {
+        p.n.style.transform = `translate(${p.x + Math.sin(loop * p.k + p.ph) * p.ax}px, ${p.y + Math.cos(loop * p.k + p.ph) * p.ay}px)`;
+        p.n.style.opacity = p.o * (0.55 + 0.45 * Math.sin(loop * (p.k + 1) + p.ph));
+    });
+    const fl = document.getElementById('flare');
+    fl.style.setProperty('--fx', `${(RTL ? 30 : 70) + Math.sin(loop) * 8}%`);
+    fl.style.setProperty('--fy', `${35 + Math.cos(loop) * 10}%`);
+
+    S.forEach((s, i) => {
+        let lt = t - i * SCENE;
+        if (lt < -SCENE) lt += DURATION;          // wrap so scene 0 fades back in at the end
+        if (lt > DURATION - SCENE) lt -= DURATION;
+        drawScene(s, lt, i);
+    });
+};
+
+window.ready = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+    window.render(0);
+    return true;
+})();
+</script>
+</body>
+</html>

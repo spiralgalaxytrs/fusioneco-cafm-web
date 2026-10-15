@@ -22,6 +22,9 @@ FusionEco is an enterprise CAFM (Computer-Aided Facility Management) and IoT pla
 - /industries/hotels-hospitality: CAFM for hotels and hospitality
 - /industries/government-facilities: CAFM for government facilities
 - /industries/fm-companies: CAFM for FM companies
+- /industries/banks: CAFM for banks and financial institutions
+- /industries/residential-communities: CAFM for residential communities and housing complexes
+- /industries/educational-institutions: CAFM for schools, colleges and universities
 - /uae: CAFM solutions in UAE
 - /saudi-arabia: CAFM solutions in Saudi Arabia
 - /qatar: CAFM solutions in Qatar

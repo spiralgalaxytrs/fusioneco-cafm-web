@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, type KeyboardEvent } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link } from '@/i18n/routing';
 import { IconArrowRight } from '@/components/Icons';
 import { getIcon } from '@/utils/iconMap';
 import type { PlatformPart, Shot, ShotKey } from '@/data/platform';
+import ProductVisual from '@/components/site/ProductVisual';
 import styles from './Home.module.css';
 
-/** Five connected parts of the platform as an accessible tab set with the real product screen for each. */
+/** Five connected parts of the platform as an accessible tab set with an original product visual for each. */
 type Labels = { tablist: string; explore: string };
 
 export default function PlatformTabs({ parts: PLATFORM_PARTS, shots: SHOTS, labels }: { parts: PlatformPart[]; shots: Record<ShotKey, Shot>; labels: Labels }) {
@@ -72,7 +72,7 @@ export default function PlatformTabs({ parts: PLATFORM_PARTS, shots: SHOTS, labe
                         transition={{ duration: reduce ? 0.01 : 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
                         <div className={styles.tabShot}>
-                            <Image src={shot.src} alt={shot.alt} width={1600} height={900} sizes="(max-width: 1023px) 100vw, 760px" />
+                            <ProductVisual shot={shot} tone={part.tone} />
                         </div>
                         <div className={styles.tabBody}>
                             <h3>{part.title}</h3>

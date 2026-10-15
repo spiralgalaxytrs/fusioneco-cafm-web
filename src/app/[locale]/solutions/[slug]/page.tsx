@@ -42,14 +42,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const raw = getSolutionBySlug(slug);
     if (!raw) return {};
     const solution = L(raw);
-    const story = L(SOLUTION_STORIES[slug]);
     return buildMetadata({
         path: `/solutions/${slug}`,
         locale,
         title: solution.metaTitle,
         description: solution.metaDescription,
         keywords: getSolutionKeywords(slug),
-        image: { url: SHOTS[story.shots[0]].src, width: 1600, height: 900, alt: L(SHOTS[story.shots[0]].alt) },
     });
 }
 
@@ -90,7 +88,7 @@ export default async function SolutionPage({ params }: Props) {
                 lead={solution.description}
                 chips={solution.features.slice(0, 4).map((f) => f.title)}
                 actions={<HeroActions primary={{ href: '/book-demo', label: L('Book a Demo') }} secondary={{ href: '#how-fusioneco-solves-it', label: L('Explore {name}', { name: story.name }) }} />}
-                visual={<ProductShot shot={heroShot} priority sizes="(max-width: 959px) 100vw, 620px" caption />}
+                visual={<ProductShot shot={heroShot} caption />}
                 strip={solution.howItWorks.map((h) => ({ label: L('Step {step}', { step: h.step }), value: h.title }))}
             />
 
@@ -163,7 +161,7 @@ export default async function SolutionPage({ params }: Props) {
                     sub={L(SHOTS[problemShot].caption)}
                 />
                 <div className={styles.productShot} data-anim="clip">
-                    <ProductShot shot={problemShot} sizes="(max-width: 1023px) 100vw, 1000px" />
+                    <ProductShot shot={problemShot} />
                 </div>
             </Section>
 

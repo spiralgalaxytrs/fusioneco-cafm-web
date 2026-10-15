@@ -474,3 +474,27 @@ export const IconLeaf: React.FC<IconProps> = ({ size = 24, color = 'currentColor
         <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
     </svg>
 );
+
+export const IconVault: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect x="3" y="4" width="18" height="15" rx="2" />
+        <circle cx="11" cy="11.5" r="3.5" />
+        <path d="M11 8v1M11 14v1M7.5 11.5h1M13.5 11.5h1M17.5 9.5v4M6 19v2M18 19v2" />
+    </svg>
+);
+
+export const IconHome: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 9v12h14V9" />
+        <path d="M10 21v-6h4v6" />
+    </svg>
+);
+
+export const IconGraduationCap: React.FC<IconProps> = ({ size = 24, color = 'currentColor', className }) => (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M2 9.5 12 5l10 4.5L12 14z" />
+        <path d="M6 11.5V16c1.7 1.5 3.8 2.3 6 2.3s4.3-.8 6-2.3v-4.5" />
+        <path d="M21 10v5.5" />
+    </svg>
+);

@@ -75,7 +75,7 @@ export default async function LocationPage({ params }: Props) {
                 lead={location.description}
                 chips={location.highlights.slice(0, 3)}
                 actions={<HeroActions primary={{ href: '/book-demo', label: L('Book a Demo') }} secondary={{ href: '/solutions', label: L('Explore solutions') }} />}
-                visual={<ProductShot shot="portfolio" priority sizes="(max-width: 959px) 100vw, 620px" />}
+                visual={<ProductShot shot="portfolio" />}
             />
 
             <Section id="why-local" labelledBy="why-title">

@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: Props) {
                 title={t('title')}
                 lead={t('subtitle')}
                 actions={<HeroActions primary={{ href: '/book-demo', label: t('cta') }} secondary={{ href: '/solutions', label: L('Explore the platform') }} />}
-                visual={<ProductShot shot="estateDashboard" priority sizes="(max-width: 959px) 100vw, 620px" />}
+                visual={<ProductShot shot="estateDashboard" />}
             />
 
             {/* Context: mission */}

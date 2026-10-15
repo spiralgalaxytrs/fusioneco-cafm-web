@@ -1,14 +1,15 @@
 import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/routing';
-import { industries } from '@/data/industries';
+import Image from 'next/image';
+import { industries, INDUSTRY_PHOTOS } from '@/data/industries';
 import { INDUSTRY_STORIES, MODULE_LINKS } from '@/data/stories';
 import { KEY_POINTS } from '@/data/platform';
 import { absoluteUrl, buildMetadata } from '@/lib/seo';
 import { localizer } from '@/i18n/content';
 import Pictogram, { INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
 import {
-    PageHero, HeroActions, Section, SectionHeading, Outcomes, CtaBand, JsonLd, ProductShot, siteStyles as s,
+    PageHero, HeroActions, Section, SectionHeading, Outcomes, CtaBand, JsonLd, siteStyles as s,
 } from '@/components/site';
 import styles from './industries.module.css';
 
@@ -20,8 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return buildMetadata({
         path: '/industries',
         locale,
-        title: L('CAFM Software by Industry — Real Estate, Malls, Healthcare, Hotels, Government | FusionEco'),
-        description: L('See how FusionEco CAFM and smart building software solves facility challenges for commercial real estate, shopping malls, hospitals, hotels, government facilities and FM companies.'),
+        title: L('CAFM Software by Industry — Real Estate, Malls, Healthcare, Hotels, Government, Banks, Residential, Education | FusionEco'),
+        description: L('See how FusionEco CAFM and smart building software solves facility challenges for commercial real estate, shopping malls, hospitals, hotels, government facilities, FM companies, banks, residential communities and educational institutions.'),
     });
 }
 
@@ -76,7 +77,9 @@ export default async function IndustriesIndexPage({ params }: Props) {
                         return (
                             <article key={ind.slug} className={`${styles.row} tone-${st.tone}`} aria-labelledby={`ind-${ind.slug}`}>
                                 <div className={styles.rowShot}>
-                                    <ProductShot shot={st.shot} chrome={false} sizes="(max-width: 959px) 100vw, 480px" />
+                                    <div className={styles.rowPhoto}>
+                                        <Image src={INDUSTRY_PHOTOS[raw.slug].src} alt={L(INDUSTRY_PHOTOS[raw.slug].alt)} fill sizes="(max-width: 959px) 100vw, 480px" />
+                                    </div>
                                 </div>
                                 <div className={styles.rowBody}>
                                     <div className={styles.rowHead}>

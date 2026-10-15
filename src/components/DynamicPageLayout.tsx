@@ -238,7 +238,7 @@ export default function DynamicPageLayout(props: DynamicPageProps) {
                             </div>
                             <div className={`split-main ${styles.faqWrapper}`} data-anim-stagger="list">
                                 {faqs.map((faq, i) => (
-                                    <details key={i} className={styles.faqItem}>
+                                    <details key={i} name="faq" className={styles.faqItem}>
                                         <summary className={styles.faqQuestion}>
                                             <h3>{faq.q}</h3>
                                             <span className={styles.faqChevron} aria-hidden="true"><IconChevronDown size={14} /></span>

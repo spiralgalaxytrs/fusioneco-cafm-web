@@ -426,6 +426,48 @@ export const INDUSTRY_STORIES: Record<string, IndustryStory> = {
             { title: 'Reports', desc: 'Scheduled client reports' },
         ],
     },
+    'banks': {
+        name: 'Banks',
+        tone: 'violet',
+        shot: 'cctv',
+        pairLinks: ['cafm-software', 'camera-health-monitoring', 'smart-building-management', 'preventive-maintenance'],
+        inPractice: { role: 'Branch operations', text: 'The branch operations team opens the CCTV page each morning to confirm every camera is online, and any camera that has dropped out becomes a work order for the security contractor.' },
+        flow: [
+            { title: 'Branches', desc: 'Every branch and ATM site' },
+            { title: 'Security', desc: 'CCTV and intrusion panels' },
+            { title: 'Critical power', desc: 'UPS, generator, IT racks' },
+            { title: 'PPM', desc: 'Planned and statutory work' },
+            { title: 'Reports', desc: 'Audit-ready packs' },
+        ],
+    },
+    'residential-communities': {
+        name: 'Residential Communities & Housing Complexes',
+        tone: 'emerald',
+        shot: 'waterPump',
+        pairLinks: ['cafm-software', 'smart-building-management', 'iot-energy-management', 'vendor-management'],
+        inPractice: { role: 'Community manager', text: 'Residents report a leak or a lift fault through a shared link. The community manager sees it as a request, converts it to a work order for the right contractor and tracks it to close.' },
+        flow: [
+            { title: 'Blocks & units', desc: 'Every building in one hierarchy' },
+            { title: 'Residents', desc: 'Public request link' },
+            { title: 'Shared plant', desc: 'Pumps, tanks and lifts' },
+            { title: 'Utilities', desc: 'Common-area energy and water' },
+            { title: 'Vendors', desc: 'Work orders with SLAs' },
+        ],
+    },
+    'educational-institutions': {
+        name: 'Educational Institutions',
+        tone: 'amber',
+        shot: 'airQuality',
+        pairLinks: ['cafm-software', 'smart-building-management', 'iot-energy-management', 'preventive-maintenance'],
+        inPractice: { role: 'Campus facilities', text: 'The campus facilities team checks the CO₂ page during the school day and sends a technician to any classroom whose air quality has gone past its limit.' },
+        flow: [
+            { title: 'Campuses', desc: 'Buildings, floors and rooms' },
+            { title: 'Classrooms', desc: 'CO₂ and comfort per room' },
+            { title: 'HVAC', desc: 'Occupancy check per unit' },
+            { title: 'Inspections', desc: 'Fire safety and statutory' },
+            { title: 'Reports', desc: 'Energy and compliance' },
+        ],
+    },
 };
 
 /** Map the module names used in industries.ts to solution pages. */

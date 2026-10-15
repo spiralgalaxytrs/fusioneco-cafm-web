@@ -9,7 +9,7 @@ import { useLocale } from 'next-intl';
 import { localizer } from '@/i18n/content';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
-import { IconArrowRight } from '@/components/Icons';
+import { IconArrowRight, IconChevronDown } from '@/components/Icons';
 import SplitWords from '@/components/SplitWords';
 import { getIcon } from '@/utils/iconMap';
 import { breadcrumbSchema } from '@/lib/seo';
@@ -18,6 +18,7 @@ import { SOLUTION_STORIES, INDUSTRY_STORIES } from '@/data/stories';
 import { getSolutionBySlug } from '@/data/solutions';
 import { getIndustryBySlug } from '@/data/industries';
 import Pictogram, { SOLUTION_PICTOGRAM, INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
+import ProductVisual from './ProductVisual';
 import s from './Site.module.css';
 
 export { s as siteStyles };
@@ -244,7 +245,7 @@ export function FeatureCard({ icon, tone, title, desc, href, linkLabel, topBorde
 
 /* ---------- Solution card: what it is · problem it solves · value ---------- */
 
-export function SolutionCard({ slug, headingLevel: H = 'h3', compact }: { slug: string; headingLevel?: 'h3' | 'h4'; compact?: boolean }) {
+export function SolutionCard({ slug, headingLevel: H = 'h3', compact, tag }: { slug: string; headingLevel?: 'h3' | 'h4'; compact?: boolean; tag?: string }) {
     const L = localizer(useLocale());
     const sol = getSolutionBySlug(slug);
     const st = SOLUTION_STORIES[slug] && L(SOLUTION_STORIES[slug]);
@@ -252,6 +253,7 @@ export function SolutionCard({ slug, headingLevel: H = 'h3', compact }: { slug: 
     return (
         <Link href={`/solutions/${slug}`} className={cx(s.card, s.solCard, toneClass(st.tone))}>
             <span className={s.pict}><Pictogram name={SOLUTION_PICTOGRAM[slug]} /></span>
+            {tag && <span className={s.solTag}>{tag}</span>}
             <H>{st.name}</H>
             <p>{st.summary}</p>
             {!compact && (
@@ -281,12 +283,11 @@ export function IndustryCard({ slug, pair = 0 }: { slug: string; pair?: number }
     const ind = raw && L(raw);
     const st = INDUSTRY_STORIES[slug] && L(INDUSTRY_STORIES[slug]);
     if (!ind || !st) return null;
-    const img = L(SHOTS[st.shot]);
     const i = Math.max(0, Math.min(pair, ind.painPoints.length - 1));
     return (
         <Link href={`/industries/${slug}`} className={cx(s.card, s.mediaCard, toneClass(st.tone))}>
             <div className={s.mediaThumb}>
-                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" />
+                <ProductVisual shot={L(SHOTS[st.shot])} tone={st.tone} />
             </div>
             <div className={s.mediaBody}>
                 <div className={s.cardHead}>
@@ -365,28 +366,19 @@ export function Architecture({ nodes }: { nodes: { title: string; items: string[
     );
 }
 
-/* ---------- Product screenshot ---------- */
+/* ---------- Product visual (original illustration in a device frame — never a real screen) ---------- */
 
-export function ProductShot({ shot, priority, sizes = '(max-width: 959px) 100vw, 620px', caption, chrome = true, parallax }: { shot: ShotKey; priority?: boolean; sizes?: string; caption?: boolean; chrome?: boolean; parallax?: boolean }) {
-    const img = localizer(useLocale())(SHOTS[shot]);
+export function ProductShot({ shot, chrome = true, parallax, tone, caption }: { shot: ShotKey; chrome?: boolean; parallax?: boolean; tone?: Tone; caption?: boolean }) {
+    const visual = localizer(useLocale())(SHOTS[shot]);
     return (
         <figure className={s.shot}>
             <div className={s.shotFrame}>
                 {chrome && <div className={s.shotBar} aria-hidden="true"><span /><span /><span /></div>}
                 <div className={s.shotImgWrap}>
-                    <Image
-                        src={img.src}
-                        alt={img.alt}
-                        width={1600}
-                        height={900}
-                        sizes={sizes}
-                        priority={priority}
-                        className={s.shotImg}
-                        data-parallax={parallax ? 'float' : undefined}
-                    />
+                    <ProductVisual shot={visual} tone={tone} parallax={parallax} />
                 </div>
             </div>
-            {caption && <figcaption className={s.shotCaption}>{img.caption}</figcaption>}
+            {caption && <figcaption className={s.shotCaption}>{visual.caption}</figcaption>}
         </figure>
     );
 }
@@ -481,14 +473,14 @@ export function PathRows({ rows }: { rows: { problem: string; capability: string
     );
 }
 
-/* ---------- Media card (screenshot thumbnail on top) ---------- */
+/* ---------- Media card (product visual on top) ---------- */
 
 export function MediaCard({ shot, tag, title, desc, href, linkLabel, tone, chips }: { shot: ShotKey; tag?: string; title: string; desc?: string; href: string; linkLabel: string; tone?: Tone; chips?: string[] }) {
-    const img = localizer(useLocale())(SHOTS[shot]);
+    const visual = localizer(useLocale())(SHOTS[shot]);
     return (
         <Link href={href} className={cx(s.card, s.mediaCard, toneClass(tone))}>
             <div className={s.mediaThumb}>
-                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" />
+                <ProductVisual shot={visual} tone={tone} />
             </div>
             <div className={s.mediaBody}>
                 {tag && <span className={s.mediaTag}>{tag}</span>}
@@ -499,6 +491,26 @@ export function MediaCard({ shot, tag, title, desc, href, linkLabel, tone, chips
                         {chips.map((c) => <li key={c} className={s.moduleChip}>{c}</li>)}
                     </ul>
                 )}
+                <span className={s.cardLink}>{linkLabel} <IconArrowRight size={14} /></span>
+            </div>
+        </Link>
+    );
+}
+
+/* ---------- Photo card (real photo on top, pictogram + copy below) ---------- */
+
+export function PhotoCard({ photo, pictogram, title, desc, href, linkLabel, tone }: { photo: { src: string; alt: string }; pictogram: string; title: string; desc?: string; href: string; linkLabel: string; tone?: Tone }) {
+    return (
+        <Link href={href} className={cx(s.card, s.mediaCard, s.photoCard, toneClass(tone))}>
+            <div className={s.mediaThumb}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px" />
+            </div>
+            <div className={s.mediaBody}>
+                <div className={s.cardHead}>
+                    <span className={s.pict}><Pictogram name={pictogram} tone={tone} /></span>
+                </div>
+                <h3>{title}</h3>
+                {desc && <p>{desc}</p>}
                 <span className={s.cardLink}>{linkLabel} <IconArrowRight size={14} /></span>
             </div>
         </Link>
@@ -557,12 +569,15 @@ export function FaqCards({ title, faqs, sub, tint = 'light' }: { title: string; 
     return (
         <Section tint={tint === 'light' ? 'light' : undefined} id="faq" labelledBy="faq-title">
             <SectionHeading id="faq-title" eyebrow={L('Common questions')} title={title} sub={sub} align="start" />
-            <div className={s.faqGrid} data-anim-stagger="rise">
-                {faqs.map((f) => (
-                    <div key={f.q} className={s.faqCard}>
-                        <h3>{f.q}</h3>
-                        <p>{f.a}</p>
-                    </div>
+            <div className={s.faqList} data-anim-stagger="rise">
+                {faqs.map((f, i) => (
+                    <details key={f.q} name="faq" className={s.faqItem} open={i === 0}>
+                        <summary className={s.faqQ}>
+                            <h3>{f.q}</h3>
+                            <span className={s.faqChevron} aria-hidden="true"><IconChevronDown size={14} /></span>
+                        </summary>
+                        <p className={s.faqA}>{f.a}</p>
+                    </details>
                 ))}
             </div>
         </Section>

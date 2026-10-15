@@ -967,36 +967,74 @@ a.card:hover .cardLink svg,
     box-shadow: 0 16px 32px -14px rgba(0, 0, 0, 0.7);
 }
 
-/* ---- FAQ cards ---- */
-.faqGrid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+/* ---- FAQ accordion ---- */
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 880px;
 }
 
-.faqCard {
-    padding: 20px 22px;
+.faqItem {
     border-radius: 12px;
     background: #fff;
     border: var(--hairline);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
-.faqCard h3 {
+.faqItem[open] {
+    border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    box-shadow: var(--shadow-sm);
+}
+
+.faqQ {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faqQ::-webkit-details-marker {
+    display: none;
+}
+
+.faqQ:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+.faqQ h3 {
     font-size: 1rem;
     line-height: 1.35;
-    margin: 0 0 8px;
-}
-
-.faqCard p {
-    font-size: 0.93rem;
-    line-height: 1.6;
     margin: 0;
 }
 
-@media (max-width: 767px) {
-    .faqGrid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+.faqChevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-primary-50);
+    color: var(--color-primary);
+    transition: transform var(--transition-base);
+}
+
+.faqItem[open] .faqChevron {
+    transform: rotate(180deg);
+}
+
+.faqA {
+    margin: 0;
+    padding: 0 20px 18px;
+    font-size: 0.93rem;
+    line-height: 1.6;
 }
 
 /* ---- Ticker (hero foot) ---- */
@@ -1096,6 +1134,10 @@ a.card:hover .cardLink svg,
 
 a.mediaCard:hover .mediaThumb img {
     transform: scale(1.04);
+}
+
+.photoCard .mediaThumb img {
+    object-position: center;
 }
 
 .mediaBody {
@@ -1247,6 +1289,20 @@ a.card:hover .pict,
 .solCard,
 .pictCard {
     border-top: 0;
+}
+
+.solTag {
+    align-self: flex-start;
+    color: var(--tone, var(--color-primary));
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+[dir='rtl'] .solTag {
+    letter-spacing: 0;
 }
 
 .solCard::before,

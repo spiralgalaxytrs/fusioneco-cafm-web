@@ -79,6 +79,9 @@ export default function Footer() {
                             <li><Link href="/industries/hotels-hospitality">{tIndustries('hospitality')}</Link></li>
                             <li><Link href="/industries/government-facilities">{tIndustries('government')}</Link></li>
                             <li><Link href="/industries/fm-companies">{tIndustries('fmCompanies')}</Link></li>
+                            <li><Link href="/industries/banks">{tIndustries('banks')}</Link></li>
+                            <li><Link href="/industries/residential-communities">{tIndustries('residential')}</Link></li>
+                            <li><Link href="/industries/educational-institutions">{tIndustries('education')}</Link></li>
                         </ul>
                     </nav>
 

@@ -14,6 +14,19 @@ import styles from './solutions.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
 
+const solutionSlugs = [
+    'cafm-software',
+    'iot-energy-management',
+    'asset-management',
+    'vendor-management',
+    'smart-building-management',
+    'digital-twin',
+    'ai-agents',
+    'construction-to-operations',
+];
+
+const partOf = (slug: string) => SOLUTION_GROUPS.find((g) => g.slugs.includes(slug))?.part;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale } = await params;
     const L = localizer(locale);
@@ -40,7 +53,7 @@ export default async function SolutionsIndexPage({ params }: Props) {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: L('FusionEco solutions'),
-        itemListElement: SOLUTION_GROUPS.flatMap((g) => g.slugs).map((slug, i) => ({
+        itemListElement: solutionSlugs.map((slug, i) => ({
             '@type': 'ListItem',
             position: i + 1,
             name: L(SOLUTION_STORIES[slug].name),
@@ -57,9 +70,9 @@ export default async function SolutionsIndexPage({ params }: Props) {
                 crumbs={crumbs}
                 eyebrow={L('FusionEco solutions')}
                 title={<>{L('Facility management software for')} <em>{L('every part of building operations')}</em></>}
-                lead={L('Thirteen solutions on one platform — from preventive maintenance and asset management to live BMS readings, a 3D digital twin and construction handover. They share one building record, so you can start with one and add the rest without moving data.')}
+                lead={L('Eight solutions on one platform — from preventive maintenance and asset management to live BMS readings, a 3D digital twin and construction handover. They share one building record, so you can start with one and add the rest without moving data.')}
                 actions={<HeroActions secondary={{ href: '#catalogue', label: L('Browse solutions') }} />}
-                visual={<ProductShot shot="portfolio" priority sizes="(max-width: 959px) 100vw, 620px" />}
+                visual={<ProductShot shot="portfolio" />}
                 strip={[
                     { label: L('Facility management'), value: L('Work, assets & PPM') },
                     { label: L('Facility utilities'), value: L('Live BMS readings') },
@@ -91,23 +104,12 @@ export default async function SolutionsIndexPage({ params }: Props) {
                     eyebrow={L('Solution catalogue')}
                     title={L('Choose the problem.')}
                     accent={L('Find the solution.')}
-                    sub={L('Solutions are grouped by the part of the platform they belong to.')}
+                    sub={L('Eight solutions, one platform. Each card names the part it belongs to.')}
                 />
-                <div className={styles.groups}>
-                    {L(SOLUTION_GROUPS).map((g) => {
-                        const meta = L(PART_META[g.part]);
-                        return (
-                            <section key={g.part} className={`${styles.group} tone-${meta.tone}`} aria-labelledby={`group-${g.part}`}>
-                                <header className={styles.groupHead}>
-                                    <span className={s.pill}>{meta.label}</span>
-                                    <h3 id={`group-${g.part}`}>{g.title}</h3>
-                                    <p>{g.desc}</p>
-                                </header>
-                                <div className={s.grid3} data-anim-stagger="rise">
-                                    {g.slugs.map((slug) => <SolutionCard key={slug} slug={slug} headingLevel="h4" />)}
-                                </div>
-                            </section>
-                        );
+                <div className={s.grid4} data-anim-stagger="rise">
+                    {solutionSlugs.map((slug) => {
+                        const part = partOf(slug);
+                        return <SolutionCard key={slug} slug={slug} headingLevel="h3" compact tag={part ? L(PART_META[part].label) : undefined} />;
                     })}
                 </div>
             </Section>

@@ -36,7 +36,10 @@
     "healthcare": "Hospitals & Healthcare",
     "hospitality": "Hotels & Hospitality",
     "government": "Government Facilities",
-    "fmCompanies": "FM Companies"
+    "fmCompanies": "FM Companies",
+    "banks": "Banks",
+    "residential": "Residential Communities & Housing Complexes",
+    "education": "Educational Institutions"
   },
   "hero": {
     "title": "The Smart CAFM & IoT Platform Built for Middle East Enterprise",
