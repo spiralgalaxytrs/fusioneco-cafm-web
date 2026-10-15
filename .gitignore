@@ -52,3 +52,4 @@ next-env.d.ts
 # overview film intermediates (scripts/overview-video/build.mjs)
 /scripts/overview-video/.clips/
 /scripts/overview-video/.preview/
+/scripts/overview-video/.preview-*.jpg

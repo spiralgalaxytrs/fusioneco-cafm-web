@@ -6,8 +6,8 @@
  *
  * Shots are composited one by one, then crossfaded, so a 4K build fits in ~4 GB of RAM.
  * Footage: Mixkit (https://mixkit.co/license/#videoFree) — free for commercial use, no attribution required.
- * Outputs in public/videos/: fusion-eco-overview-30s.mp4 (3840x2160 master) and the hero web encodes
- * overview-2160.mp4 / overview-1080.mp4 / overview-720.mp4 + overview-poster.webp.
+ * Outputs: the 3840x2160 master in .clips/master-2160.mp4 (git-ignored, too big for GitHub), and the hero
+ * web encodes in public/videos/: overview-2160.mp4 / overview-1080.mp4 / overview-720.mp4 + overview-poster.webp.
  * Needs ffmpeg (libx264, libwebp) and a Chrome that Playwright can launch.
  */
 import { chromium } from 'playwright-core';
@@ -113,7 +113,8 @@ if (preview) {
     process.exit(0);
 }
 
-const master = path.join(outDir, 'fusion-eco-overview-30s.mp4');
+// 4K master stays in the git-ignored cache: too big for git (GitHub limit 100 MB) and not served by the site
+const master = path.join(cache, 'master-2160.mp4');
 console.log('encode master 3840x2160');
 await ffTo(['-threads', '8', ...inputs, '-filter_complex', graph.join(';'), '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
     '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'], master);
