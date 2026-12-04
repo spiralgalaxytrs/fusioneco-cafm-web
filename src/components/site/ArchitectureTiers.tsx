@@ -7,6 +7,7 @@
  * The FusionEco platform node glows with the brand gradient.
  */
 import { useState } from 'react';
+import Image from 'next/image';
 import Pictogram from '@/components/Pictogram';
 import s from './ArchitectureTiers.module.css';
 
@@ -21,6 +22,17 @@ interface Props {
     nodes: Node[];
     label?: string;
 }
+
+// Product imagery per node (same order as ARCHITECTURE)
+const NODE_IMAGES = [
+    '/images/platform/solar.webp',
+    '/images/platform/energy-meters.webp',
+    '/images/platform/hvac-ahu.webp',
+    '/images/platform/integrations.webp',
+    '/images/platform/benchmarking.webp',
+    '/images/platform/work-orders.webp',
+    '/images/platform/carbon.webp',
+];
 
 // Group the 7 ARCHITECTURE nodes into 3 tiers
 const TIER_LABELS = ['Input layer', 'FusionEco platform', 'Output layer'];
@@ -77,6 +89,11 @@ export default function ArchitectureTiers({ nodes, label }: Props) {
                                     >
                                         {/* Card face */}
                                         <div className={s.cardFace}>
+                                            {NODE_IMAGES[nodeIdx] && (
+                                                <span className={s.cardImg} aria-hidden="true">
+                                                    <Image src={NODE_IMAGES[nodeIdx]} alt="" fill sizes="(max-width: 899px) 60vw, 360px" className={s.cardImgEl} />
+                                                </span>
+                                            )}
                                             <span className={`${s.cardPict} ${node.platform ? s.cardPictPlatform : ''}`}>
                                                 <Pictogram name={node.pictogram} size={node.platform ? 32 : 26} />
                                             </span>

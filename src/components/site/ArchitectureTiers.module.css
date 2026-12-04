@@ -1,6 +1,6 @@
 /* ============================================================
-   ArchitectureTiers — 3D tiered architecture diagram
-   Dark background context (used inside tint="dark" Section)
+   ArchitectureTiers — light, layered architecture diagram
+   Input layer → FusionEco platform → Output layer, each card carries product imagery.
    ============================================================ */
 
 .root {
@@ -12,21 +12,8 @@
     padding-block: 8px;
 }
 
-/* ── Decorative grid lines (background texture) ── */
-.gridLines {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: space-around;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.04;
-}
-
-.gridLine {
-    width: 1px;
-    background: linear-gradient(180deg, transparent, #5eead4 40%, #4f46e5 60%, transparent);
-}
+.gridLines { display: none; }
+.gridLine { display: none; }
 
 /* ── Tier wrapper ── */
 .tier {
@@ -34,35 +21,54 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 22px;
     z-index: 1;
-    padding: 28px 0 0;
+    padding: 6px 0 0;
 }
 
-.tierInput  { --shelf-depth: 12px; --shelf-color: rgba(255,255,255,0.04); }
-.tierPlatform { --shelf-depth: 18px; --shelf-color: rgba(79,70,229,0.15); }
-.tierOutput { --shelf-depth: 12px; --shelf-color: rgba(255,255,255,0.04); }
+.tierPlatform,
+.tierOutput {
+    margin-top: 38px;
+}
 
-/* ── Tier label ── */
+/* ── Tier label: green pill sitting on a bracket line ── */
 .tierLabel {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.35);
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.08);
+    color: #047857;
+    background: #fff;
+    border: 1px solid rgba(16, 185, 129, 0.45);
     border-radius: 99px;
-    padding: 4px 14px;
+    padding: 5px 18px;
+    box-shadow: 0 8px 18px -10px rgba(16, 185, 129, 0.6);
 }
 
+.tierLabel::before,
+.tierLabel::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    width: min(32vw, 420px);
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.45));
+    pointer-events: none;
+}
+
+.tierLabel::before { inset-inline-end: 100%; margin-inline-end: 10px; transform: scaleX(-1); }
+.tierLabel::after { inset-inline-start: 100%; margin-inline-start: 10px; }
+
+[dir='rtl'] .tierLabel::before { transform: none; }
+[dir='rtl'] .tierLabel::after { transform: scaleX(-1); }
+
 .tierLabelPlatform {
-    color: #5eead4;
-    background: rgba(94, 234, 212, 0.08);
-    border-color: rgba(94, 234, 212, 0.25);
+    color: #fff;
+    background: linear-gradient(90deg, #10b981, #059669);
+    border-color: transparent;
 }
 
 /* ── Arrow between tiers ── */
@@ -70,9 +76,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
     position: absolute;
-    bottom: -28px;
+    bottom: -34px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 2;
@@ -80,15 +85,14 @@
 
 .tierArrowLine {
     width: 2px;
-    height: 20px;
-    background: linear-gradient(180deg, rgba(94, 234, 212, 0.4), rgba(79, 70, 229, 0.7));
-    animation: flowDown 1.2s linear infinite;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.9));
+    animation: flowDown 1.4s linear infinite;
 }
 
 @keyframes flowDown {
-    0%   { opacity: 0.3; }
-    50%  { opacity: 1; }
-    100% { opacity: 0.3; }
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
 }
 
 .tierArrowHead {
@@ -96,218 +100,183 @@
     height: 0;
     border-left: 5px solid transparent;
     border-right: 5px solid transparent;
-    border-top: 7px solid rgba(79, 70, 229, 0.7);
+    border-top: 7px solid #10b981;
 }
 
-/* ── Shelf (the "raised platform" surface) ── */
+/* ── Shelf ── */
 .shelf {
     display: flex;
-    gap: 16px;
+    gap: 22px;
     align-items: stretch;
     width: 100%;
     position: relative;
 }
 
-/* ── Individual 3D cards ── */
+.tierPlatform .shelf {
+    max-width: 1020px;
+    margin-inline: auto;
+}
+
+/* ── Cards ── */
 .card {
     position: relative;
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 16px 16px 4px 4px;
-    cursor: default;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transform-style: preserve-3d;
-    perspective: 600px;
+    border-radius: 20px;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+    box-shadow: 0 18px 38px -22px rgba(30, 64, 140, 0.45);
 }
 
 .card:hover,
 .cardHovered {
-    transform: translateY(-6px) scale(1.02);
+    transform: translateY(-6px);
+    box-shadow: 0 28px 48px -22px rgba(37, 99, 235, 0.5);
     z-index: 2;
 }
 
-/* Card face (visible front) */
 .cardFace {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 20px 18px 18px;
-    border-radius: 14px 14px 4px 4px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: none;
-    backdrop-filter: blur(4px);
-    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
     flex: 1;
+    min-height: 190px;
+    padding: 22px 22px 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f7ff 100%);
+    border: 1px solid rgba(148, 197, 255, 0.45);
+    isolation: isolate;
 }
 
-.card:hover .cardFace,
-.cardHovered .cardFace {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(94, 234, 212, 0.25);
-    box-shadow:
-        0 -4px 24px -8px rgba(94, 234, 212, 0.15),
-        inset 0 1px 0 rgba(255,255,255,0.08);
-}
-
-/* 3D bottom edge — creates the "shelf depth" illusion */
-.cardEdge {
-    height: var(--shelf-depth, 12px);
-    border-radius: 0 0 6px 6px;
-    background: rgba(255,255,255,0.02);
-    border: 1px solid rgba(255,255,255,0.06);
-    border-top: none;
-    transform: perspective(200px) rotateX(20deg);
-    transform-origin: top center;
-    box-shadow: 0 6px 16px -4px rgba(0,0,0,0.4);
-    transition: background 0.25s;
-}
-
-.card:hover .cardEdge,
-.cardHovered .cardEdge {
-    background: rgba(94, 234, 212, 0.06);
-}
-
-/* ── Platform card (centre hero) ── */
-.cardPlatform .cardFace {
-    background: linear-gradient(135deg, rgba(13, 148, 136, 0.25) 0%, rgba(79, 70, 229, 0.35) 100%);
-    border-color: rgba(94, 234, 212, 0.4);
-    box-shadow:
-        0 0 0 1px rgba(94, 234, 212, 0.2),
-        0 32px 64px -24px rgba(79, 70, 229, 0.6),
-        inset 0 1px 0 rgba(255,255,255,0.12);
-}
-
-.cardEdgePlatform {
-    background: linear-gradient(90deg, rgba(13, 148, 136, 0.3), rgba(79, 70, 229, 0.5));
-    border-color: rgba(94, 234, 212, 0.3);
-    height: var(--shelf-depth, 18px);
-}
-
-/* Glowing halo beneath platform card */
-.platformGlow {
+/* Product image on the right, fading into the card */
+.cardImg {
     position: absolute;
-    bottom: -40px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80%;
-    height: 60px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(79, 70, 229, 0.5) 0%, transparent 70%);
-    filter: blur(16px);
-    pointer-events: none;
-    animation: glowPulse 3s ease-in-out infinite;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 52%;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 42%);
 }
 
-@keyframes glowPulse {
-    0%, 100% { opacity: 0.7; transform: translateX(-50%) scaleX(1); }
-    50%       { opacity: 1;   transform: translateX(-50%) scaleX(1.08); }
+[dir='rtl'] .cardImg {
+    -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 42%);
+    mask-image: linear-gradient(270deg, transparent 0, #000 42%);
 }
 
-/* ── Card icon ── */
+.cardImgEl {
+    object-fit: cover;
+    object-position: left center;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cardImgEl,
+.cardHovered .cardImgEl {
+    transform: scale(1.08);
+}
+
+.cardEdge,
+.platformGlow {
+    display: none;
+}
+
+/* ── Platform card ── */
+.cardPlatform .cardFace {
+    min-height: 170px;
+    padding: 26px 28px;
+    background: linear-gradient(120deg, #eafaf3 0%, #e6f1ff 100%);
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.cardPlatform .cardImg {
+    width: 58%;
+}
+
+/* ── Icon ── */
 .cardPict {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #10b981, #0ea5e9);
+    color: #fff;
     flex-shrink: 0;
-    color: #5eead4;
-    transition: background 0.25s, box-shadow 0.25s;
+    box-shadow: 0 8px 18px -8px rgba(16, 185, 129, 0.7);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card:hover .cardPict {
-    background: rgba(94, 234, 212, 0.12);
-    box-shadow: 0 4px 16px -6px rgba(94, 234, 212, 0.3);
-}
+.card:hover .cardPict { transform: scale(1.1) rotate(-4deg); }
 
 .cardPictPlatform {
-    background: linear-gradient(135deg, rgba(13, 148, 136, 0.4) 0%, rgba(79, 70, 229, 0.5) 100%);
-    border-color: rgba(94, 234, 212, 0.4);
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.6);
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #06b6d4, #4f46e5);
+    box-shadow: 0 14px 26px -10px rgba(79, 70, 229, 0.6);
 }
 
-/* ── Card typography ── */
+/* ── Typography ── */
 .cardTitle {
-    font-size: 0.88rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: #fff;
+    color: #0b192c;
     line-height: 1.3;
 }
 
 .cardPlatform .cardTitle {
-    font-size: 1.05rem;
-    color: #ccfbf1;
+    font-size: 1.25rem;
 }
 
 .cardItems {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     list-style: none;
     padding: 0;
-    margin: 0;
-    margin-top: 2px;
+    margin: 2px 0 0;
+    max-width: 62%;
 }
 
 .cardItem {
     display: flex;
     align-items: flex-start;
-    gap: 6px;
-    font-size: 0.76rem;
+    gap: 8px;
+    font-size: 0.8rem;
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.5);
-}
-
-.cardPlatform .cardItem {
-    color: rgba(204, 251, 241, 0.75);
+    color: #334155;
 }
 
 .dot {
     flex-shrink: 0;
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: rgba(94, 234, 212, 0.5);
-    margin-top: 5px;
+    background: #10b981;
+    margin-top: 6px;
 }
 
-.cardPlatform .dot {
-    background: #5eead4;
-}
-
-/* ── Responsive: stack vertically on narrow screens ── */
+/* ── Responsive ── */
 @media (max-width: 899px) {
-    .shelf {
-        flex-direction: column;
-    }
-
-    .tier {
-        padding-top: 20px;
-    }
-
-    .tierArrow {
-        bottom: -22px;
-    }
-
-    .cardEdge {
-        display: none;
-    }
-
-    .card:hover,
-    .cardHovered {
-        transform: translateY(-3px);
-    }
+    .shelf { flex-direction: column; }
+    .tierLabel::before,
+    .tierLabel::after { display: none; }
+    .tierArrow { bottom: -30px; }
+    .cardItems { max-width: 100%; }
+    .cardImg { width: 46%; opacity: 0.55; }
+    .cardPlatform .cardImg { width: 52%; }
+    .card:hover, .cardHovered { transform: translateY(-3px); }
 }
 
 [dir='rtl'] .tierArrow {
-    /* keep downward flow regardless of text direction */
     transform: translateX(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tierArrowLine { animation: none; }
 }

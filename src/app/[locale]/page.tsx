@@ -25,6 +25,8 @@ import { IconArrowRight } from '@/components/Icons';
 import { getIcon } from '@/utils/iconMap';
 import styles from '@/components/home/Home.module.css';
 import eco from '@/components/home/HomeEco.module.css';
+import '@/components/home/home-polish.css';
+import HomeFx from '@/components/home/HomeFx';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -51,7 +53,8 @@ export default async function HomePage({ params }: Props) {
     const L = localizer(locale);
 
     return (
-        <>
+        <div className="home-polish">
+            <HomeFx />
             <JsonLd data={faqSchema(faqs)} />
 
             {/* ===== HERO — smart energy management on existing infrastructure ===== */}
@@ -269,7 +272,7 @@ export default async function HomePage({ params }: Props) {
             </Section>
 
             {/* ===== CONNECTED ENERGY ARCHITECTURE ===== */}
-            <Section tint="dark" id="architecture" labelledBy="arch-title">
+            <Section tint="light" id="architecture" labelledBy="arch-title">
                 <SectionHeading
                     id="arch-title"
                     eyebrow={L('Connected energy architecture')}
@@ -376,6 +379,6 @@ export default async function HomePage({ params }: Props) {
                 primary={{ href: '/book-demo', label: L('Book a Demo') }}
                 secondary={{ href: '/solutions', label: L('Explore FusionEco') }}
             />
-        </>
+        </div>
     );
 }
