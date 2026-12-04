@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { HOMEPAGE_KEYWORDS } from '@/data/seo-keywords';
 import { solutions } from '@/data/solutions';
@@ -8,12 +9,12 @@ import { KEY_POINTS } from '@/data/platform';
 import { INDUSTRY_STORIES, SOLUTION_STORIES } from '@/data/stories';
 import {
     HERO_POINTS, WHAT_HIGHLIGHTS, ENERGY_PROBLEMS, VALUE_CHAIN, ENERGY_APPROACH, ENERGY_CAPABILITIES,
-    ENERGY_STEPS, ARCHITECTURE, ENERGY_OUTCOMES, INDUSTRY_ENERGY,
+    ENERGY_STEPS, ARCHITECTURE, INDUSTRY_ENERGY,
 } from '@/data/energy';
 import { buildMetadata, faqSchema } from '@/lib/seo';
 import { localizer } from '@/i18n/content';
 import {
-    SolutionCard, PictCard, PhotoCard, StepChain, Architecture, Section, SectionHeading, ProductShot,
+    SolutionCard, PictCard, PhotoCard, StepChain, Section, SectionHeading,
     PathRows, Outcomes, CtaBand, FaqCards, JsonLd, siteStyles as s,
 } from '@/components/site';
 import Pictogram, { INDUSTRY_PICTOGRAM } from '@/components/Pictogram';
@@ -21,7 +22,9 @@ import HeroVideo from '@/components/home/HeroVideo';
 import HowItWorksStepper from '@/components/site/HowItWorksStepper';
 import ArchitectureTiers from '@/components/site/ArchitectureTiers';
 import { IconArrowRight } from '@/components/Icons';
+import { getIcon } from '@/utils/iconMap';
 import styles from '@/components/home/Home.module.css';
+import eco from '@/components/home/HomeEco.module.css';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -117,51 +120,116 @@ export default async function HomePage({ params }: Props) {
             </section>
 
             {/* ===== WHAT IS FUSIONECO ===== */}
-            <Section id="what-is-fusioneco" labelledBy="what-title">
-                <div className={`${s.split} ${s.splitWide}`}>
-                    <div className={s.stack}>
-                        <span className={s.pill} data-anim="fade-in">{L('What is FusionEco?')}</span>
-                        <h2 id="what-title" data-anim="fade-up">
-                            {L('One platform to monitor, analyse and act on')} <span className="text-brand-gradient">{L('building energy')}</span>
-                        </h2>
-                        <p data-anim="fade-up">
-                            {L('FusionEco reads live values from building equipment through its BMS connections and shows them as simple pages — one per type of equipment — with alarms, history and plain-language notes on what needs attention.')}
-                        </p>
-                        <p data-anim="fade-up">
-                            {L('Because it is part of a complete CAFM platform, every reading is linked to the asset it measures, so an energy problem becomes a work order with the full history in hand.')}
-                        </p>
-                        <ul className={styles.highlights} aria-label={L('What FusionEco covers')} data-anim-stagger="fade">
-                            {L(WHAT_HIGHLIGHTS).map((h) => <li key={h}>{h}</li>)}
-                        </ul>
-                        <div className={s.actions}>
-                            <Link href="/solutions" className="btn btn-primary">{L('All solutions')}</Link>
-                            {/* <Link href="/solutions" className="btn btn-outline"></Link> */}
+            <section className={eco.whatSection} id="what-is-fusioneco" aria-labelledby="what-title">
+                <div className="container">
+                    <div className={eco.aboutSplit}>
+                        <div className={eco.aboutCopy}>
+                            <span className={eco.whatPill} data-anim="fade-in">
+                                {getIcon('bar-chart', 14)}
+                                <span>{L('What is FusionEco?')}</span>
+                            </span>
+                            <h2 id="what-title" className={eco.whatTitle} data-anim="fade-up">
+                                {L('One platform to monitor, analyse and act on')}{' '}
+                                <span className={eco.whatAccent}>{L('building energy')}</span>
+                            </h2>
+                            <p data-anim="fade-up">
+                                {L('FusionEco reads live values from building equipment through its BMS connections and shows them as simple pages — one per type of equipment — with alarms, history and plain-language notes on what needs attention.')}
+                            </p>
+                            <p data-anim="fade-up">
+                                {L('Because it is part of a complete CAFM platform, every reading is linked to the asset it measures, so an energy problem becomes a work order with the full history in hand.')}
+                            </p>
+                            <ul className={eco.whatChips} aria-label={L('What FusionEco covers')} data-anim-stagger="fade">
+                                {L(WHAT_HIGHLIGHTS).map((h) => (
+                                    <li key={h} className={eco.whatChip}>
+                                        <span className={eco.whatChipIcon} aria-hidden="true">{getIcon('cpu', 13)}</span>
+                                        <span>{h}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <Link href="/solutions" className={eco.btnBluePill}>
+                                <span>{L('All solutions')}</span>
+                                <span className={eco.btnCircleArrow} aria-hidden="true">
+                                    <IconArrowRight size={13} />
+                                </span>
+                            </Link>
+                        </div>
+
+                        <div className={eco.whatVisualWrap} data-anim="clip">
+                            <Image
+                                src="/images/home/what-fusioneco-right.jpg"
+                                alt={L('Utilities home — every building system at a glance: Main meter readings, One card per building system, Attention status')}
+                                fill
+                                loading="eager"
+                                sizes="(max-width: 900px) 100vw, 680px"
+                                className={eco.whatVisualImg}
+                            />
                         </div>
                     </div>
-                    <div data-anim="clip">
-                        <ProductShot shot="utilitiesHome" caption />
-                    </div>
                 </div>
-            </Section>
+            </section>
 
             {/* ===== THE ENERGY PROBLEM ===== */}
-            <Section tint="light" id="energy-problem" labelledBy="problem-title">
-                <SectionHeading
-                    id="problem-title"
-                    eyebrow={L('The energy problem')}
-                    title={L('Energy you can’t see is')}
-                    accent={L('energy you can’t save')}
-                    sub={L('Most buildings already have the equipment and the data. What they lack is one connected view that turns readings into decisions.')}
-                    tone="rose"
-                />
-                <div className={s.grid4} data-anim-stagger="rise">
-                    {L(ENERGY_PROBLEMS).map((p) => <PictCard key={p.title} {...p} variant="problem" />)}
+            <section className={eco.problemSection} id="energy-problem" aria-labelledby="problem-title">
+                <div className="container">
+                    <div className={eco.headCenter}>
+                        <span className={eco.problemPill} data-anim="fade-in">
+                            {getIcon('zap', 14)}
+                            <span>{L('The energy problem')}</span>
+                        </span>
+                        <h2 id="problem-title" className={eco.secTitle} data-anim="fade-up">
+                            {L('Energy you can’t see is')}<br />
+                            <span className={eco.problemTitleAccent}>{L('energy you can’t save')}</span>
+                        </h2>
+                        <div className={eco.problemDash} aria-hidden="true">
+                            <span />
+                            <span />
+                        </div>
+                        <p className={eco.secSub} data-anim="fade-up" data-anim-delay="0.1">
+                            {L('Most buildings already have the equipment and the data. What they lack is one connected view that turns readings into decisions.')}
+                        </p>
+                    </div>
+                    <div className={eco.problemGrid4} data-anim-stagger="rise">
+                        {L(ENERGY_PROBLEMS).map((p) => {
+                            const toneMap: Record<string, string> = {
+                                rose: eco.toneRose,
+                                sky: eco.toneSky,
+                                amber: eco.toneAmber,
+                                indigo: eco.toneIndigo,
+                                emerald: eco.toneEmerald,
+                                teal: eco.toneTeal,
+                            };
+                            const iconMap: Record<string, string> = {
+                                coins: 'dollar-sign',
+                                fan: 'wind',
+                                bulb: 'zap',
+                                eyeoff: 'activity',
+                                clipboard: 'clipboard',
+                                unlink: 'link',
+                                ruler: 'bar-chart',
+                                globe: 'shield',
+                            };
+                            return (
+                                <article key={p.title} className={eco.problemCard}>
+                                    <div className={eco.problemCardHead}>
+                                        <span className={`${eco.problemIconCircle} ${toneMap[p.tone ?? 'sky'] ?? eco.toneSky}`} aria-hidden="true">
+                                            {getIcon(iconMap[p.pictogram] ?? 'zap', 18)}
+                                        </span>
+                                        <h3>{p.title}</h3>
+                                    </div>
+                                    <p>{p.desc}</p>
+                                    <span className={eco.problemArrow} aria-hidden="true">
+                                        <IconArrowRight size={13} />
+                                    </span>
+                                </article>
+                            );
+                        })}
+                    </div>
+                    <div className={styles.chainWrap}>
+                        <h3 className={styles.chainTitle} data-anim="fade-up">{L('From problem to savings')}</h3>
+                        <StepChain steps={L(VALUE_CHAIN)} numbered={false} label={L('From problem to savings')} highlightLast />
+                    </div>
                 </div>
-                <div className={styles.chainWrap}>
-                    <h3 className={styles.chainTitle} data-anim="fade-up">{L('From problem to savings')}</h3>
-                    <StepChain steps={L(VALUE_CHAIN)} numbered={false} label={L('From problem to savings')} highlightLast />
-                </div>
-            </Section>
+            </section>
 
             {/* ===== HOW FUSIONECO SOLVES IT ===== */}
             <Section id="how-fusioneco-solves-it" labelledBy="solve-title">

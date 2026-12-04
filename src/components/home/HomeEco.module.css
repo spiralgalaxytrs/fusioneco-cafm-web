@@ -1,0 +1,396 @@
+/* ============================================================
+   Homepage Sections: "What is FusionEco?" & "The Energy Problem"
+   ============================================================ */
+
+/* ---- 1. WHAT IS FUSIONECO? ---- */
+.whatSection {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(44px, 5vw, 68px);
+    background:
+        radial-gradient(ellipse 55% 60% at 85% 40%, rgba(56, 189, 248, 0.22), transparent 68%),
+        linear-gradient(105deg, #f5f9ff 0%, #ecf4fe 45%, #dcebfa 100%);
+    overflow: hidden;
+}
+
+.aboutSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+}
+
+.aboutCopy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.whatPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(224, 242, 254, 0.95), rgba(209, 250, 229, 0.75));
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    color: #0284c7;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+[dir='rtl'] .whatPill {
+    letter-spacing: 0;
+}
+
+.whatTitle {
+    font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: #0b192c;
+    margin: 0;
+}
+
+.whatAccent {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(90deg, #2563eb 0%, #0284c7 65%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.whatAccent::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #2563eb 0%, #38bdf8 100%);
+    opacity: 0.75;
+}
+
+.aboutCopy p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: #334155;
+    margin: 0;
+    max-width: 54ch;
+}
+
+.whatChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.whatChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 4px 12px -6px rgba(15, 35, 70, 0.14);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.whatChipIcon {
+    display: inline-flex;
+    color: #0284c7;
+}
+
+.btnBluePill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0.68rem 1.45rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), filter 200ms ease;
+    white-space: nowrap;
+}
+
+.btnBluePill:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 16px 32px -10px rgba(14, 165, 233, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btnCircleArrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+}
+
+[dir='rtl'] .btnCircleArrow svg {
+    transform: scaleX(-1);
+}
+
+/* Right-side visual: preserve full 16:9 image with object-fit: contain (no cropping) */
+.whatVisualWrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    justify-self: stretch;
+    max-width: none;
+    overflow: hidden;
+    /* Bleed to the right edge of the viewport, like the reference design */
+    margin-inline-end: calc(-1 * max(20px, (100vw - var(--container-max)) / 2 + 32px));
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 100%);
+}
+
+.whatVisualImg {
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 900px) {
+    .whatVisualWrap {
+        justify-self: stretch;
+        margin-inline-end: 0;
+    }
+}
+
+/* ---- 2. THE ENERGY PROBLEM ---- */
+.problemSection {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(56px, 7vw, 88px);
+    background:
+        radial-gradient(ellipse 60% 45% at 85% 22%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 12% 28%, rgba(37, 99, 235, 0.12), transparent 65%),
+        linear-gradient(180deg, #d6e9fc 0%, #eaf4ff 48%, #dcebfb 100%);
+    overflow: hidden;
+}
+
+/* Clean-energy cityscape (solar, pylons, blue wave) as full-section background */
+.problemSection::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/images/home/Futuristic%20Clean%20Energy%20Cityscape.png') center bottom / cover no-repeat;
+}
+
+.problemSection::after {
+    content: none;
+}
+
+.headCenter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    max-width: 720px;
+    margin-inline: auto;
+    margin-bottom: clamp(28px, 3.6vw, 40px);
+}
+
+.problemPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.45);
+    color: #1d4ed8;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.problemPill svg {
+    color: #f59e0b;
+}
+
+.secTitle {
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #0b192c;
+    margin: 0;
+}
+
+.problemTitleAccent {
+    background: linear-gradient(90deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.problemDash {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-block: 2px 4px;
+}
+
+.problemDash span:first-child {
+    width: 22px;
+    height: 3px;
+    border-radius: 99px;
+    background: #2563eb;
+}
+
+.problemDash span:last-child {
+    width: 14px;
+    height: 3px;
+    border-radius: 99px;
+    background: #7c3aed;
+}
+
+.secSub {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+}
+
+.problemGrid4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.problemCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 20px 24px;
+    border-radius: 18px;
+    min-height: 168px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(236, 245, 255, 0.58));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 34px -14px rgba(30, 64, 140, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), border-color 200ms ease;
+}
+
+.problemCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 20px 36px -16px rgba(37, 99, 235, 0.24);
+}
+
+.problemCardHead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.problemIconCircle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+}
+
+.toneRose { background: linear-gradient(135deg, #f43f5e, #e11d48); box-shadow: 0 6px 16px -4px rgba(244, 63, 94, 0.55); }
+.toneSky { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.55); }
+.toneAmber { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.55); }
+.toneIndigo { background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55); }
+.toneEmerald { background: linear-gradient(135deg, #22c55e, #10b981); box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.55); }
+.toneTeal { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 6px 16px -4px rgba(20, 184, 166, 0.55); }
+
+.problemCardHead h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0b192c;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.problemCard p {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+    padding-inline-end: 28px;
+}
+
+.problemArrow {
+    position: absolute;
+    bottom: 14px;
+    inset-inline-end: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(219, 234, 254, 0.75);
+    color: #2563eb;
+    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.problemCard:hover .problemArrow {
+    transform: translateX(2px);
+    background: #2563eb;
+    color: #fff;
+}
+
+[dir='rtl'] .problemCard:hover .problemArrow {
+    transform: translateX(-2px);
+}
+
+[dir='rtl'] .problemArrow svg {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 1120px) {
+    .problemGrid4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .aboutSplit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .holoPanel,
+    .problemGrid4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
