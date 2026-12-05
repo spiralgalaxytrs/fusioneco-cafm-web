@@ -103,7 +103,7 @@ export default async function LocaleLayout({
                     dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema, softwareSchema]) }}
                 />
             </head>
-            <body className={`${inter.variable} ${notoArabic.variable}`}>
+            <body className={`${inter.variable} ${notoArabic.variable}`} suppressHydrationWarning>
                 <NextIntlClientProvider messages={messages}>
                     <a href="#main-content" className="skip-link">
                         {locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}
