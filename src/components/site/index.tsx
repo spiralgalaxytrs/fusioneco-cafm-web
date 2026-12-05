@@ -526,7 +526,9 @@ export function CtaBand({
     primary,
     secondary,
     trust,
+    card,
 }: {
+    card?: boolean;
     eyebrow?: string;
     title: string;
     sub?: string;
@@ -539,35 +541,40 @@ export function CtaBand({
     primary ??= { href: '/book-demo', label: L('Book a Free Demo') };
     if (secondary === undefined) secondary = { href: '/contact', label: L('Contact Us') };
     trust ??= [L('Personalized walkthrough'), L('See your exact use case'), L('No commitment required')];
+    const inner = (
+        <div className={s.ctaInner} data-anim="panel">
+            <span className={cx(s.pill, s.pillDark)}>{eyebrow}</span>
+            <h2 id="cta-title" data-anim="words"><SplitWords text={title} /></h2>
+            {sub && <p>{sub}</p>}
+            <div className={s.actions}>
+                <Link href={primary.href} className={s.btnWhite}>{primary.label} <IconArrowRight size={18} /></Link>
+                {secondary && <Link href={secondary.href} className={s.btnGhostDark}>{secondary.label}</Link>}
+            </div>
+            {trust.length > 0 && (
+                <ul className={s.ctaTrust}>
+                    {trust.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+            )}
+        </div>
+    );
+    if (card) {
+        // Rendered inside a host layout (homepage two-column band): no section/container of its own.
+        return <div className={cx(s.cta, 'on-dark')} data-cta-card>{inner}</div>;
+    }
     return (
         <section className={cx(s.dark, s.cta, 'on-dark')} aria-labelledby="cta-title">
-            <div className="container">
-                <div className={s.ctaInner} data-anim="panel">
-                    <span className={cx(s.pill, s.pillDark)}>{eyebrow}</span>
-                    <h2 id="cta-title" data-anim="words"><SplitWords text={title} /></h2>
-                    {sub && <p>{sub}</p>}
-                    <div className={s.actions}>
-                        <Link href={primary.href} className={s.btnWhite}>{primary.label} <IconArrowRight size={18} /></Link>
-                        {secondary && <Link href={secondary.href} className={s.btnGhostDark}>{secondary.label}</Link>}
-                    </div>
-                    {trust.length > 0 && (
-                        <ul className={s.ctaTrust}>
-                            {trust.map((t) => <li key={t}>{t}</li>)}
-                        </ul>
-                    )}
-                </div>
-            </div>
+            <div className="container">{inner}</div>
         </section>
     );
 }
 
 /* ---------- FAQ ---------- */
 
-export function FaqCards({ title, faqs, sub, tint = 'light' }: { title: string; faqs: { q: string; a: string }[]; sub?: string; tint?: 'light' | 'plain' }) {
+export function FaqCards({ title, faqs, sub, tint = 'light', bare }: { title: string; faqs: { q: string; a: string }[]; sub?: string; tint?: 'light' | 'plain'; bare?: boolean }) {
     const L = localizer(useLocale());
     if (!faqs.length) return null;
-    return (
-        <Section tint={tint === 'light' ? 'light' : undefined} id="faq" labelledBy="faq-title">
+    const body = (
+        <>
             <SectionHeading id="faq-title" eyebrow={L('Common questions')} title={title} sub={sub} align="start" />
             <div className={s.faqList} data-anim-stagger="rise">
                 {faqs.map((f, i) => (
@@ -580,6 +587,13 @@ export function FaqCards({ title, faqs, sub, tint = 'light' }: { title: string; 
                     </details>
                 ))}
             </div>
+        </>
+    );
+    // `bare`: rendered inside a host layout (homepage two-column band) with no section/container of its own.
+    if (bare) return <div id="faq" aria-labelledby="faq-title">{body}</div>;
+    return (
+        <Section tint={tint === 'light' ? 'light' : undefined} id="faq" labelledBy="faq-title">
+            {body}
         </Section>
     );
 }

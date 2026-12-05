@@ -280,3 +280,231 @@
 @media (prefers-reduced-motion: reduce) {
     .tierArrowLine { animation: none; }
 }
+
+/* ============================================================
+   Compact variant — three tiers side by side, dark glass, blue flow arrows
+   (homepage half-width column).
+   ============================================================ */
+.compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 26px;
+    align-items: stretch;
+    padding: clamp(14px, 1.6vw, 20px);
+    margin-top: 18px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(226, 238, 255, 0.55));
+    border: 1px solid rgba(147, 197, 253, 0.55);
+    box-shadow: 0 24px 50px -30px rgba(30, 64, 140, 0.55), inset 0 1px 0 #fff;
+}
+
+.compact .tier,
+.compact .tierPlatform,
+.compact .tierOutput {
+    margin-top: 0;
+    padding: 0;
+    gap: 12px;
+    justify-content: flex-start;
+}
+
+.compact .tierLabel {
+    font-size: 0.62rem;
+    padding: 4px 12px;
+    color: #1d4ed8;
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.6);
+}
+
+.compact .tierLabel::before,
+.compact .tierLabel::after {
+    display: none;
+}
+
+.compact .tierLabelPlatform {
+    color: #fff;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+
+/* flow arrows between the tiers: pointing sideways, with a travelling light */
+.compact .tierArrow {
+    flex-direction: row;
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    inset-inline-end: -22px;
+    transform: translateY(-50%);
+}
+
+.compact .tierArrowLine {
+    width: 14px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.2), #2563eb);
+    animation: flowSide 1.4s linear infinite;
+}
+
+.compact .tierArrowHead {
+    border: 0;
+    border-block: 5px solid transparent;
+    border-inline-start: 7px solid #2563eb;
+}
+
+[dir='rtl'] .compact .tierArrow {
+    transform: translateY(-50%) scaleX(-1);
+}
+
+@keyframes flowSide {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+.compact .shelf {
+    flex-direction: column;
+    gap: 10px;
+    max-width: none;
+    flex: 1;
+}
+
+.compact .card {
+    flex: 1;
+    border-radius: 14px;
+    box-shadow: 0 12px 26px -18px rgba(30, 64, 140, 0.6);
+}
+
+.compact .cardFace {
+    min-height: 0;
+    padding: 12px 12px 12px;
+    gap: 6px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);
+    border-color: rgba(96, 165, 250, 0.45);
+}
+
+.compact .cardImg {
+    display: none;
+}
+
+.compact .cardPict {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #38bdf8);
+    box-shadow: 0 8px 16px -8px rgba(37, 99, 235, 0.7);
+}
+
+.compact .cardTitle {
+    font-size: 0.82rem;
+}
+
+.compact .cardItems {
+    max-width: none;
+    gap: 2px;
+}
+
+.compact .cardItem {
+    font-size: 0.7rem;
+    line-height: 1.3;
+}
+
+.compact .dot {
+    background: #38bdf8;
+    margin-top: 5px;
+}
+
+/* the platform tier: glowing dark core */
+.compact .tierPlatform .shelf {
+    justify-content: center;
+}
+
+.compact .cardPlatform {
+    flex: 0 1 auto;
+    min-height: 62%;
+    animation: corePulse 4.5s ease-in-out infinite;
+}
+
+.compact .cardPlatform .cardFace {
+    min-height: 0;
+    height: 100%;
+    padding: 16px 14px;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(160deg, #0b2f8f 0%, #061a52 100%);
+    border-color: rgba(125, 211, 252, 0.65);
+    box-shadow: 0 0 34px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.compact .cardPlatform .cardTitle {
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.compact .cardPlatform .cardItem {
+    color: #cfe4ff;
+    justify-content: center;
+}
+
+.compact .cardPlatform .dot {
+    background: #22d3ee;
+}
+
+.compact .cardPictPlatform {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #22d3ee, #2563eb);
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.65);
+}
+
+@keyframes corePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    50% { box-shadow: 0 0 36px 2px rgba(56, 189, 248, 0.38); }
+}
+
+@media (max-width: 1180px) and (min-width: 960px) {
+    .compact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .compact .shelf {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .compact .tierArrow {
+        top: auto;
+        bottom: -28px;
+        inset-inline-end: auto;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+}
+
+@media (max-width: 640px) {
+    .compact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+    }
+
+    .compact .shelf {
+        flex-direction: column;
+    }
+
+    .compact .tierArrow {
+        top: auto;
+        bottom: -28px;
+        inset-inline-end: auto;
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+
+    [dir='rtl'] .compact .tierArrow {
+        transform: translateX(50%) rotate(90deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compact .cardPlatform,
+    .compact .tierArrowLine {
+        animation: none;
+    }
+}

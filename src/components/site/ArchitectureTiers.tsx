@@ -21,6 +21,8 @@ interface Node {
 interface Props {
     nodes: Node[];
     label?: string;
+    /** Three tiers side by side (Input → Platform → Output) for a half-width column. */
+    compact?: boolean;
 }
 
 // Product imagery per node (same order as ARCHITECTURE)
@@ -42,13 +44,13 @@ const TIER_INDICES = [
     [4, 5, 6],   // Analytics, Action, Outcomes
 ];
 
-export default function ArchitectureTiers({ nodes, label }: Props) {
+export default function ArchitectureTiers({ nodes, label, compact }: Props) {
     const [hovered, setHovered] = useState<number | null>(null);
 
     if (!nodes || nodes.length === 0) return null;
 
     return (
-        <div className={s.root} aria-label={label ?? 'Connected energy architecture'}>
+        <div className={`${s.root} ${compact ? s.compact : ''}`} aria-label={label ?? 'Connected energy architecture'}>
             {/* Decorative background grid lines */}
             <div className={s.gridLines} aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, i) => <span key={i} className={s.gridLine} />)}

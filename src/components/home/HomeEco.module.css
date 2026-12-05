@@ -329,7 +329,7 @@
 .toneAmber { background: linear-gradient(135deg, #fbbf24, #f59e0b); box-shadow: 0 6px 16px -4px rgba(245, 158, 11, 0.55); }
 .toneIndigo { background: linear-gradient(135deg, #8b5cf6, #6366f1); box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55); }
 .toneEmerald { background: linear-gradient(135deg, #22c55e, #10b981); box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.55); }
-.toneTeal { background: linear-gradient(135deg, #14b8a6, #0d9488); box-shadow: 0 6px 16px -4px rgba(20, 184, 166, 0.55); }
+.toneTeal { background: linear-gradient(135deg, #3b82f6, #2563eb); box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.55); }
 
 .problemCardHead h3 {
     font-size: 0.98rem;

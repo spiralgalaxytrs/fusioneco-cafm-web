@@ -10,12 +10,12 @@
 }
 
 /* ---- Section rhythm: soft ambient glows so alternating bands feel layered ---- */
-.home-polish [class*='_section__'] {
+.home-polish [class*='__section'] {
     isolation: isolate;
     overflow: hidden;
 }
 
-.home-polish [class*='_section__']::before {
+.home-polish [class*='__section']::before {
     content: '';
     position: absolute;
     inset: -20% auto auto -10%;
@@ -28,7 +28,7 @@
     animation: hp-drift 16s ease-in-out infinite alternate;
 }
 
-.home-polish [class*='_section__']:nth-of-type(even)::before {
+.home-polish [class*='__section']:nth-of-type(even)::before {
     inset: auto -10% -20% auto;
     background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 68%);
     animation-duration: 20s;
@@ -40,7 +40,7 @@
 }
 
 /* ---- Headings: accent underline bar ---- */
-.home-polish [class*='_heading__'] [class*='_headingTitle__']::after {
+.home-polish [class*='__heading'] [class*='__headingTitle']::after {
     content: '';
     display: block;
     width: 56px;
@@ -52,7 +52,7 @@
     animation: hp-bar 900ms var(--hp-ease) both;
 }
 
-.home-polish [class*='_headingCenter__'] [class*='_headingTitle__']::after {
+.home-polish [class*='__headingCenter'] [class*='__headingTitle']::after {
     margin-inline: auto;
     transform-origin: center;
 }
@@ -63,11 +63,11 @@
 }
 
 /* ---- Cards: glass surface, gradient edge, lift + glow on hover ---- */
-.home-polish [class*='_card__'],
-.home-polish [class*='_pictCard__'],
-.home-polish [class*='_mediaCard__'],
-.home-polish [class*='_outcome__'],
-.home-polish [class*='_chainStep__'] {
+.home-polish [class*='__card '],
+.home-polish [class*='__pictCard'],
+.home-polish [class*='__mediaCard'],
+.home-polish [class*='__outcome '],
+.home-polish [class*='__chainStep'] {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 255, 0.82));
     border: 1px solid rgba(148, 197, 255, 0.35);
     border-radius: 18px;
@@ -76,8 +76,8 @@
     overflow: hidden;
 }
 
-.home-polish [class*='_card__']::after,
-.home-polish [class*='_pictCard__']::after {
+.home-polish [class*='__card ']::after,
+.home-polish [class*='__pictCard']::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -87,33 +87,33 @@
     transition: opacity 320ms ease;
 }
 
-.home-polish [class*='_card__']:hover,
-.home-polish [class*='_pictCard__']:hover,
-.home-polish [class*='_mediaCard__']:hover,
-.home-polish [class*='_outcome__']:hover {
+.home-polish [class*='__card ']:hover,
+.home-polish [class*='__pictCard']:hover,
+.home-polish [class*='__mediaCard']:hover,
+.home-polish [class*='__outcome ']:hover {
     transform: translateY(-6px);
     border-color: rgba(37, 99, 235, 0.45);
     box-shadow: 0 24px 44px -20px rgba(37, 99, 235, 0.45);
 }
 
-.home-polish [class*='_card__']:hover::after,
-.home-polish [class*='_pictCard__']:hover::after {
+.home-polish [class*='__card ']:hover::after,
+.home-polish [class*='__pictCard']:hover::after {
     opacity: 1;
 }
 
 /* Icon badges: gentle pop on card hover */
-.home-polish [class*='_card__'] [class*='_icon__'],
-.home-polish [class*='_pictCard__'] [class*='_pict__'] {
+.home-polish [class*='__card '] [class*='__icon'],
+.home-polish [class*='__pictCard'] [class*='__pict'] {
     transition: transform 320ms var(--hp-ease);
 }
 
-.home-polish [class*='_card__']:hover [class*='_icon__'],
-.home-polish [class*='_pictCard__']:hover [class*='_pict__'] {
+.home-polish [class*='__card ']:hover [class*='__icon'],
+.home-polish [class*='__pictCard']:hover [class*='__pict'] {
     transform: scale(1.1) rotate(-3deg);
 }
 
 /* ---- Dark architecture band: extra colour glow (existing ::before/::after kept) ---- */
-.home-polish [class*='_dark__'] {
+.home-polish [class*='__dark '] {
     background:
         radial-gradient(ellipse 60% 50% at 80% 0%, rgba(56, 189, 248, 0.2), transparent 65%),
         radial-gradient(ellipse 50% 50% at 10% 100%, rgba(99, 102, 241, 0.2), transparent 65%),
@@ -121,12 +121,12 @@
 }
 
 /* ---- Step chains / numbered steps ---- */
-.home-polish [class*='_chainStepHi__'] {
+.home-polish [class*='__chainStepHi'] {
     box-shadow: 0 18px 40px -16px rgba(37, 99, 235, 0.6);
 }
 
 /* ---- FAQ ---- */
-.home-polish [class*='_faqItem__'] {
+.home-polish [class*='__faqItem'] {
     background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -135,18 +135,18 @@
     transition: transform 260ms var(--hp-ease), box-shadow 260ms ease, border-color 220ms ease;
 }
 
-.home-polish [class*='_faqItem__']:hover {
+.home-polish [class*='__faqItem']:hover {
     transform: translateX(4px);
     border-color: rgba(37, 99, 235, 0.4);
     box-shadow: 0 14px 30px -18px rgba(37, 99, 235, 0.45);
 }
 
-[dir='rtl'] .home-polish [class*='_faqItem__']:hover {
+[dir='rtl'] .home-polish [class*='__faqItem']:hover {
     transform: translateX(-4px);
 }
 
 /* ---- CTA band: slow shifting gradient + sheen ---- */
-.home-polish [class*='_cta__'] {
+.home-polish [class*='__cta '] {
     position: relative;
     overflow: hidden;
     background: linear-gradient(120deg, #0b2a6f, #1d4ed8, #0ea5e9, #1d4ed8, #0b2a6f);
@@ -154,7 +154,7 @@
     animation: hp-shift 18s ease-in-out infinite alternate;
 }
 
-.home-polish [class*='_cta__']::before {
+.home-polish [class*='__cta ']::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -171,40 +171,40 @@
 
 /* ---- Buttons / links: subtle press + shine ---- */
 .home-polish .btn,
-.home-polish [class*='_btnWhite__'],
-.home-polish [class*='_btnGhostDark__'] {
+.home-polish [class*='__btnWhite'],
+.home-polish [class*='__btnGhostDark'] {
     transition: transform 220ms var(--hp-ease), box-shadow 220ms ease, background-color 200ms ease;
 }
 
 .home-polish .btn:hover,
-.home-polish [class*='_btnWhite__']:hover {
+.home-polish [class*='__btnWhite']:hover {
     transform: translateY(-2px);
     box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.55);
 }
 
 .home-polish .btn:active,
-.home-polish [class*='_btnWhite__']:active {
+.home-polish [class*='__btnWhite']:active {
     transform: translateY(0) scale(0.98);
 }
 
 /* ---- Photo cards (industries): zoom image on hover ---- */
-.home-polish [class*='_mediaThumb__'] img {
+.home-polish [class*='__mediaThumb'] img {
     transition: transform 700ms var(--hp-ease);
 }
 
-.home-polish [class*='_mediaCard__']:hover [class*='_mediaThumb__'] img {
+.home-polish [class*='__mediaCard']:hover [class*='__mediaThumb'] img {
     transform: scale(1.07);
 }
 
 /* ---- Mobile: lighter effects ---- */
 @media (max-width: 720px) {
-    .home-polish [class*='_card__']:hover,
-    .home-polish [class*='_pictCard__']:hover,
-    .home-polish [class*='_mediaCard__']:hover {
+    .home-polish [class*='__card ']:hover,
+    .home-polish [class*='__pictCard']:hover,
+    .home-polish [class*='__mediaCard']:hover {
         transform: none;
     }
 
-    .home-polish [class*='_section__']::before {
+    .home-polish [class*='__section']::before {
         width: 80vw;
     }
 }
@@ -239,9 +239,9 @@
 }
 
 /* Pointer spotlight that follows the cursor inside cards */
-.home-polish [class*='_card__']::before,
-.home-polish [class*='_problemCard__']::before,
-.home-polish [class*='_mediaCard__']::before {
+.home-polish [class*='__card ']::before,
+.home-polish article[class*='__problemCard']::before,
+.home-polish [class*='__mediaCard']::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -252,16 +252,16 @@
     transition: opacity 260ms ease;
 }
 
-.home-polish [class*='_card__']:hover::before,
-.home-polish [class*='_problemCard__']:hover::before,
-.home-polish [class*='_mediaCard__']:hover::before {
+.home-polish [class*='__card ']:hover::before,
+.home-polish article[class*='__problemCard']:hover::before,
+.home-polish [class*='__mediaCard']:hover::before {
     opacity: 1;
 }
 
 /* Shimmer sweep across gradient accent words */
-.home-polish [class*='_headingTitle__'] .accent,
-.home-polish [class*='_whatAccent__'],
-.home-polish [class*='_problemTitleAccent__'] {
+.home-polish [class*='__headingTitle'] .accent,
+.home-polish [class*='__whatAccent'],
+.home-polish [class*='__problemTitleAccent'] {
     background-size: 220% 100%;
     animation: hp-shimmer 6s linear infinite;
 }
@@ -272,11 +272,11 @@
 }
 
 /* Pulse ring behind problem-card icons */
-.home-polish [class*='_problemIconCircle__'] {
+.home-polish [class*='__problemIconCircle'] {
     position: relative;
 }
 
-.home-polish [class*='_problemIconCircle__']::after {
+.home-polish [class*='__problemIconCircle']::after {
     content: '';
     position: absolute;
     inset: -4px;
@@ -286,8 +286,8 @@
     animation: hp-ring 3.2s ease-out infinite;
 }
 
-.home-polish [class*='_problemCard__']:nth-child(2n) [class*='_problemIconCircle__']::after { animation-delay: 0.8s; }
-.home-polish [class*='_problemCard__']:nth-child(3n) [class*='_problemIconCircle__']::after { animation-delay: 1.6s; }
+.home-polish article[class*='__problemCard']:nth-child(2n) [class*='__problemIconCircle']::after { animation-delay: 0.8s; }
+.home-polish article[class*='__problemCard']:nth-child(3n) [class*='__problemIconCircle']::after { animation-delay: 1.6s; }
 
 @keyframes hp-ring {
     0% { transform: scale(0.85); opacity: 0.55; }
@@ -295,17 +295,17 @@
 }
 
 /* Problem-card arrow nudges on hover; cards lift */
-.home-polish [class*='_problemCard__'] {
+.home-polish article[class*='__problemCard'] {
     transition: transform 320ms var(--hp-ease), box-shadow 320ms var(--hp-ease), border-color 240ms ease;
 }
 
 /* What-is chips: gentle staggered float */
-.home-polish [class*='_whatChip__'] {
+.home-polish [class*='__whatChip'] {
     animation: hp-float 5s ease-in-out infinite;
 }
 
-.home-polish [class*='_whatChip__']:nth-child(2n) { animation-delay: -1.4s; }
-.home-polish [class*='_whatChip__']:nth-child(3n) { animation-delay: -2.8s; }
+.home-polish [class*='__whatChip']:nth-child(2n) { animation-delay: -1.4s; }
+.home-polish [class*='__whatChip']:nth-child(3n) { animation-delay: -2.8s; }
 
 @keyframes hp-float {
     0%, 100% { transform: translateY(0); }
@@ -313,7 +313,7 @@
 }
 
 /* What-is image: slow breathing float */
-.home-polish [class*='_whatVisualWrap__'] {
+.home-polish [class*='__whatVisualWrap'] {
     animation: hp-breathe 9s ease-in-out infinite;
 }
 
@@ -323,9 +323,9 @@
 }
 
 /* Pill eyebrow: soft glow pulse */
-.home-polish [class*='_pill__'],
-.home-polish [class*='_problemPill__'],
-.home-polish [class*='_whatPill__'] {
+.home-polish [class*='__pill'],
+.home-polish [class*='__problemPill'],
+.home-polish [class*='__whatPill'] {
     animation: hp-glow 4s ease-in-out infinite;
 }
 
@@ -357,10 +357,10 @@
 }
 
 /* Ticker items: lift on hover */
-.home-polish [class*='_tickerItem__'] {
+.home-polish [class*='__tickerItem'] {
     transition: transform 240ms var(--hp-ease), color 200ms ease;
 }
 
-.home-polish [class*='_tickerItem__']:hover {
+.home-polish [class*='__tickerItem']:hover {
     transform: translateY(-2px);
 }

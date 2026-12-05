@@ -31,7 +31,7 @@
     width: min(600px, 90vw);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, transparent 65%);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 65%);
     filter: blur(40px);
     pointer-events: none;
 }

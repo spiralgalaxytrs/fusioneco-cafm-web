@@ -33,7 +33,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const categoryColors: Record<string, string> = {
-    guide: '#0d9488',
+    guide: '#2563eb',
     'case-study': '#f59e0b',
     comparison: '#6366f1',
     industry: '#ec4899',

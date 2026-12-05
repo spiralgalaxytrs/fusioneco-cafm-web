@@ -5,7 +5,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #04191a;
+    background: #061a45;
     color: var(--color-text-on-dark);
     padding-top: var(--header-height);
 }
@@ -23,12 +23,12 @@
 
 .eheroCopy {
     /* no side veil behind the copy, so a shadow keeps it readable over the film */
-    text-shadow: 0 2px 18px rgba(4, 25, 26, 0.85), 0 1px 3px rgba(4, 25, 26, 0.6);
+    text-shadow: 0 2px 18px rgba(6, 26, 69, 0.85), 0 1px 3px rgba(6, 26, 69, 0.6);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
-    width: min(100%, 610px);
+    width: min(100%, 700px);
     pointer-events: auto;
 }
 
@@ -39,11 +39,11 @@
     padding: 7px 14px 7px 10px;
     border-radius: var(--radius-full);
     /* solid dark-teal chip: the translucent version vanished over bright parts of the film */
-    border: 1px solid rgba(94, 234, 212, 0.5);
-    background: rgba(4, 25, 26, 0.68);
+    border: 1px solid rgba(125, 211, 252, 0.5);
+    background: rgba(6, 26, 69, 0.68);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
-    color: #99f6e4;
+    color: #bae6fd;
     text-shadow: none;
     font-size: 0.72rem;
     font-weight: 700;
@@ -68,7 +68,7 @@
     color: transparent;
     /* a text-shadow would show through the clipped gradient; drop-shadow sits behind it instead */
     text-shadow: none;
-    filter: drop-shadow(0 2px 14px rgba(4, 25, 26, 0.9));
+    filter: drop-shadow(0 2px 14px rgba(6, 26, 69, 0.9));
 }
 
 .eheroLead {
@@ -106,7 +106,7 @@
     height: 46px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 10px 22px -12px rgba(20, 184, 166, 0.8);
+    box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.35), 0 10px 22px -12px rgba(59, 130, 246, 0.8);
 }
 
 .eheroActions {
@@ -157,8 +157,8 @@
     z-index: 2;
     pointer-events: none;
     background:
-        linear-gradient(180deg, rgba(4, 25, 26, 0.6) 0%, rgba(4, 25, 26, 0) 16%),
-        linear-gradient(0deg, rgba(4, 25, 26, 0.85) 0%, rgba(4, 25, 26, 0) 18%);
+        linear-gradient(180deg, rgba(6, 26, 69, 0.6) 0%, rgba(6, 26, 69, 0) 16%),
+        linear-gradient(0deg, rgba(6, 26, 69, 0.85) 0%, rgba(6, 26, 69, 0) 18%);
 }
 
 .heroMedia {
@@ -195,7 +195,7 @@ video.heroVideoOn {
     height: 34px;
     border-radius: 50%;
     color: #dff7f3;
-    background: rgba(4, 25, 26, 0.6);
+    background: rgba(6, 26, 69, 0.6);
     border: 1px solid rgba(204, 251, 241, 0.28);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -203,12 +203,12 @@ video.heroVideoOn {
 }
 
 .heroToggle:hover {
-    background: rgba(13, 148, 136, 0.45);
-    border-color: #2dd4bf;
+    background: rgba(37, 99, 235, 0.45);
+    border-color: #38bdf8;
 }
 
 .heroToggle:focus-visible {
-    outline: 2px solid #2dd4bf;
+    outline: 2px solid #38bdf8;
     outline-offset: 3px;
 }
 
@@ -228,7 +228,7 @@ video.heroVideoOn {
     .slider::before,
     [dir='rtl'] .slider::before {
         background:
-            linear-gradient(180deg, rgba(4, 25, 26, 0.82) 0%, rgba(4, 25, 26, 0.9) 45%, rgba(4, 25, 26, 0.78) 80%, rgba(4, 25, 26, 0.6) 100%);
+            linear-gradient(180deg, rgba(6, 26, 69, 0.82) 0%, rgba(6, 26, 69, 0.9) 45%, rgba(6, 26, 69, 0.78) 80%, rgba(6, 26, 69, 0.6) 100%);
     }
 
     .heroMedia {
@@ -275,7 +275,7 @@ video.heroVideoOn {
     padding: 6px 12px;
     border-radius: var(--radius-full);
     background: #fff;
-    border: 1px solid rgba(13, 148, 136, 0.25);
+    border: 1px solid rgba(37, 99, 235, 0.25);
     font-size: 0.8rem;
     font-weight: 500;
     color: var(--color-primary-darker);

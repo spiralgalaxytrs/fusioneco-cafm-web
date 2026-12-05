@@ -9,11 +9,11 @@ import type { CSSProperties, ReactNode } from 'react';
 type Palette = { main: string; soft: string; accent: string };
 
 const P: Record<string, Palette> = {
-    teal: { main: '#0f766e', soft: '#99f6e4', accent: '#f59e0b' },
-    sky: { main: '#0369a1', soft: '#bae6fd', accent: '#14b8a6' },
+    teal: { main: '#1d4ed8', soft: '#bae6fd', accent: '#f59e0b' },
+    sky: { main: '#0369a1', soft: '#bae6fd', accent: '#3b82f6' },
     indigo: { main: '#4338ca', soft: '#c7d2fe', accent: '#38bdf8' },
     violet: { main: '#6d28d9', soft: '#ddd6fe', accent: '#f472b6' },
-    amber: { main: '#b45309', soft: '#fde68a', accent: '#0d9488' },
+    amber: { main: '#b45309', soft: '#fde68a', accent: '#2563eb' },
     emerald: { main: '#047857', soft: '#a7f3d0', accent: '#84cc16' },
     rose: { main: '#be123c', soft: '#fecdd3', accent: '#f59e0b' },
 };

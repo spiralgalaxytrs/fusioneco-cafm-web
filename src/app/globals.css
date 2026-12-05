@@ -1,20 +1,20 @@
 /* ============================================================
    FusionEco Design System — Premium CAFM Website
    Layout language: editorial bands, hairline borders, pill controls,
-   numbered sequences, eyebrow labels. Brand: teal + amber, Outfit/Jakarta.
+   numbered sequences, eyebrow labels. Brand: blue + cyan, Outfit/Jakarta.
    ============================================================ */
 
 /* ---- CSS Custom Properties (Design Tokens) ---- */
 :root {
   /* Primary Colors — Dark Teal/Emerald */
-  --color-primary: #0d9488;
-  --color-primary-dark: #0f766e;
-  --color-primary-darker: #115e59;
-  --color-primary-light: #14b8a6;
-  --color-primary-50: #f0fdfa;
-  --color-primary-100: #ccfbf1;
-  --color-primary-200: #99f6e4;
-  --color-primary-900: #042f2e;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-darker: #1e40af;
+  --color-primary-light: #3b82f6;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bae6fd;
+  --color-primary-900: #0b1f4d;
 
   /* Accent — Gold/Amber */
   --color-accent: #f59e0b;
@@ -28,9 +28,9 @@
   --color-bg-tertiary: #f1f5f9;
   --color-bg-dark: #0f172a;
   --color-bg-dark-secondary: #1e293b;
-  --color-ink: #06201f;
-  --color-ink-2: #0a2c2a;
-  --color-ink-line: rgba(204, 251, 241, 0.12);
+  --color-ink: #071d4d;
+  --color-ink-2: #0c2a66;
+  --color-ink-line: rgba(147, 197, 253, 0.16);
   --color-text: #0f172a;
   --color-text-primary: #0f172a;
   --color-text-secondary: #475569;
@@ -45,8 +45,8 @@
   /* Controlled accent palette — each tone has a text/icon colour (AA on white and on its
      soft tint) and a soft tint. Teal + amber are the brand; the rest are supporting accents.
      Violet is reserved for AI (as in the product UI); rose for safety and alerts. */
-  --tone-teal: #0f766e;
-  --tone-teal-soft: #ccfbf1;
+  --tone-teal: #1d4ed8;
+  --tone-teal-soft: #dbeafe;
   --tone-sky: #0369a1;
   --tone-sky-soft: #e0f2fe;
   --tone-indigo: #4338ca;
@@ -62,15 +62,15 @@
 
   /* Brand gradient — teal (brand) → sky → indigo, all from the palette above.
      Every stop keeps white text at AA contrast; text gradients use the same stops. */
-  --gradient-brand: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #4f46e5 100%);
-  --gradient-brand-hover: linear-gradient(135deg, #115e59 0%, #075985 55%, #4338ca 100%);
-  --gradient-text: linear-gradient(90deg, #0f766e 0%, #0369a1 50%, #4f46e5 100%);
-  --gradient-text-dark: linear-gradient(90deg, #5eead4 0%, #7dd3fc 50%, #c4b5fd 100%);
+  --gradient-brand: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0284c7 100%);
+  --gradient-text: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+  --gradient-text-dark: linear-gradient(90deg, #22d3ee 0%, #38bdf8 45%, #3b82f6 100%);
   /* Light surfaces: never flat white — a faint teal / sky / lavender wash */
-  --surface-page: #f6f9fb;
-  --surface-a: linear-gradient(180deg, #f7fbfb 0%, #f5f8fd 100%);
+  --surface-page: #f2f7fe;
+  --surface-a: linear-gradient(180deg, #f6faff 0%, #eef5fe 100%);
   --surface-b:
-    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(13, 148, 136, 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(37, 99, 235, 0.08), transparent 70%),
     radial-gradient(ellipse 60% 60% at 100% 100%, rgba(79, 70, 229, 0.07), transparent 70%),
     #f3f6fd;
 
@@ -128,7 +128,7 @@
   --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
   --shadow-xl: 0 30px 60px -20px rgba(15, 23, 42, 0.25);
-  --shadow-glow: 0 0 30px rgba(13, 148, 136, 0.15);
+  --shadow-glow: 0 0 30px rgba(37, 99, 235, 0.15);
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -140,7 +140,7 @@
   --container-max: 1240px;
   --radius-panel: 14px;
   --header-height: 76px;
-  --focus-ring: 0 0 0 3px rgba(20, 184, 166, 0.45);
+  --focus-ring: 0 0 0 3px rgba(59, 130, 246, 0.45);
 }
 
 /* ---- Global Reset & Base ---- */
@@ -390,21 +390,21 @@ p {
 .btn-accent {
   background: var(--gradient-brand);
   color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(3, 105, 161, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 24px -10px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .btn-primary:hover,
 .btn-accent:hover {
   background: var(--gradient-brand-hover);
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px -12px rgba(67, 56, 202, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 30px -12px rgba(14, 165, 233, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Secondary: light surface + brand border */
 .btn-outline {
-  border-color: rgba(13, 148, 136, 0.4);
+  border-color: rgba(37, 99, 235, 0.4);
   color: var(--color-primary-darker);
-  background: #f0fdfa;
+  background: #eff6ff;
 }
 
 .btn-outline:hover {
@@ -466,7 +466,7 @@ p {
 }
 
 .card:hover {
-  border-color: rgba(13, 148, 136, 0.35);
+  border-color: rgba(37, 99, 235, 0.35);
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
 }
@@ -505,7 +505,7 @@ p {
 }
 
 .gradient-hero {
-  background: linear-gradient(160deg, #042f2e 0%, #0f766e 40%, #0d9488 70%, #14b8a6 100%);
+  background: linear-gradient(160deg, #0b1f4d 0%, #1d4ed8 40%, #2563eb 70%, #3b82f6 100%);
 }
 
 .gradient-text {
@@ -739,7 +739,7 @@ main {
 }
 
 .ui-card:hover {
-  border-color: rgba(13, 148, 136, 0.35);
+  border-color: rgba(37, 99, 235, 0.35);
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
 }
@@ -981,7 +981,7 @@ main {
 .form-input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.14);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
 }
 
 .form-input::placeholder {
@@ -1231,7 +1231,7 @@ main {
 
 /* ---- Decorative Elements ---- */
 .dot-pattern {
-  background-image: radial-gradient(circle, rgba(13, 148, 136, 0.15) 1px, transparent 1px);
+  background-image: radial-gradient(circle, rgba(37, 99, 235, 0.15) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -1240,7 +1240,7 @@ main {
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
   filter: blur(40px);
   pointer-events: none;
 }
@@ -1380,7 +1380,7 @@ main {
 
 /* Visible focus on dark bands */
 .on-dark :focus-visible {
-  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.7);
+  box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.7);
 }
 
 /* Page data is English on /ar too: let each text block take its direction from its own
