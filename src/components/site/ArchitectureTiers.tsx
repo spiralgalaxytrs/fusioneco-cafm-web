@@ -7,6 +7,7 @@
  * The FusionEco platform node glows with the brand gradient.
  */
 import { useState } from 'react';
+import Image from 'next/image';
 import Pictogram from '@/components/Pictogram';
 import s from './ArchitectureTiers.module.css';
 
@@ -20,7 +21,20 @@ interface Node {
 interface Props {
     nodes: Node[];
     label?: string;
+    /** Three tiers side by side (Input → Platform → Output) for a half-width column. */
+    compact?: boolean;
 }
+
+// Product imagery per node (same order as ARCHITECTURE)
+const NODE_IMAGES = [
+    '/images/platform/solar.webp',
+    '/images/platform/energy-meters.webp',
+    '/images/platform/hvac-ahu.webp',
+    '/images/platform/integrations.webp',
+    '/images/platform/benchmarking.webp',
+    '/images/platform/work-orders.webp',
+    '/images/platform/carbon.webp',
+];
 
 // Group the 7 ARCHITECTURE nodes into 3 tiers
 const TIER_LABELS = ['Input layer', 'FusionEco platform', 'Output layer'];
@@ -30,13 +44,13 @@ const TIER_INDICES = [
     [4, 5, 6],   // Analytics, Action, Outcomes
 ];
 
-export default function ArchitectureTiers({ nodes, label }: Props) {
+export default function ArchitectureTiers({ nodes, label, compact }: Props) {
     const [hovered, setHovered] = useState<number | null>(null);
 
     if (!nodes || nodes.length === 0) return null;
 
     return (
-        <div className={s.root} aria-label={label ?? 'Connected energy architecture'}>
+        <div className={`${s.root} ${compact ? s.compact : ''}`} aria-label={label ?? 'Connected energy architecture'}>
             {/* Decorative background grid lines */}
             <div className={s.gridLines} aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, i) => <span key={i} className={s.gridLine} />)}
@@ -77,6 +91,11 @@ export default function ArchitectureTiers({ nodes, label }: Props) {
                                     >
                                         {/* Card face */}
                                         <div className={s.cardFace}>
+                                            {NODE_IMAGES[nodeIdx] && (
+                                                <span className={s.cardImg} aria-hidden="true">
+                                                    <Image src={NODE_IMAGES[nodeIdx]} alt="" fill sizes="(max-width: 899px) 60vw, 360px" className={s.cardImgEl} />
+                                                </span>
+                                            )}
                                             <span className={`${s.cardPict} ${node.platform ? s.cardPictPlatform : ''}`}>
                                                 <Pictogram name={node.pictogram} size={node.platform ? 32 : 26} />
                                             </span>

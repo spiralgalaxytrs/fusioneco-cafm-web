@@ -49,7 +49,7 @@
     width: min(640px, 90vw);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.18) 0%, transparent 65%);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 65%);
     filter: blur(40px);
     pointer-events: none;
 }
@@ -199,7 +199,7 @@
 
 .solutionSide {
     background: var(--color-primary-50);
-    border-color: rgba(13, 148, 136, 0.2);
+    border-color: rgba(37, 99, 235, 0.2);
 }
 
 .splitHeader {
@@ -212,7 +212,7 @@
 
 .solutionSide .splitHeader,
 .solutionSide .splitList li {
-    border-color: rgba(13, 148, 136, 0.18);
+    border-color: rgba(37, 99, 235, 0.18);
 }
 
 .splitHeader h2 {
@@ -243,7 +243,7 @@
 .splitIconGood {
     color: var(--color-primary);
     background: #fff;
-    border: 1px solid rgba(13, 148, 136, 0.2);
+    border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 .splitList {
@@ -345,7 +345,7 @@
     height: 52px;
     border-radius: 50%;
     background: #fff;
-    border: 1px solid rgba(13, 148, 136, 0.35);
+    border: 1px solid rgba(37, 99, 235, 0.35);
     color: var(--color-primary);
     font-family: var(--font-mono);
     font-weight: 600;
@@ -378,11 +378,11 @@
     inset-block-end: 0;
     inset-inline: 0;
     height: 1px;
-    background: linear-gradient(90deg, rgba(13, 148, 136, 0.45), var(--color-border));
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.45), var(--color-border));
 }
 
 [dir='rtl'] .stepConnector {
-    background: linear-gradient(-90deg, rgba(13, 148, 136, 0.45), var(--color-border));
+    background: linear-gradient(-90deg, rgba(37, 99, 235, 0.45), var(--color-border));
 }
 
 /* ===== Chips ===== */
@@ -474,7 +474,7 @@
 
 .faqItem[open] .faqChevron {
     transform: rotate(180deg);
-    border-color: rgba(13, 148, 136, 0.35);
+    border-color: rgba(37, 99, 235, 0.35);
     background: var(--color-primary-50);
     color: var(--color-primary);
 }
@@ -550,7 +550,7 @@
     width: min(620px, 100%);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, transparent 62%);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 62%);
     filter: blur(30px);
     pointer-events: none;
 }

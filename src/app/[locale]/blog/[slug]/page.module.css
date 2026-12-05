@@ -13,8 +13,8 @@
     inset: 0;
     z-index: -1;
     background:
-        radial-gradient(ellipse 50% 60% at 85% 0%, rgba(20, 184, 166, 0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 50% at 5% 100%, rgba(20, 184, 166, 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 85% 0%, rgba(59, 130, 246, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 5% 100%, rgba(59, 130, 246, 0.1) 0%, transparent 70%),
         var(--color-ink);
     pointer-events: none;
 }
@@ -264,7 +264,7 @@
     color: var(--color-primary-dark);
     font-weight: 500;
     text-decoration: underline;
-    text-decoration-color: rgba(13, 148, 136, 0.4);
+    text-decoration-color: rgba(37, 99, 235, 0.4);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
@@ -279,7 +279,7 @@
 .articleContent code {
     padding: 0.12em 0.4em;
     background: var(--color-primary-50);
-    border: 1px solid rgba(13, 148, 136, 0.15);
+    border: 1px solid rgba(37, 99, 235, 0.15);
     border-radius: 6px;
     font-family: var(--font-mono);
     font-size: 0.88em;
@@ -606,7 +606,7 @@
     justify-content: center;
     width: 32px;
     height: 32px;
-    border: 1px solid rgba(13, 148, 136, 0.25);
+    border: 1px solid rgba(37, 99, 235, 0.25);
     border-radius: 50%;
     color: var(--color-primary-dark);
     transition: transform var(--transition-base), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);

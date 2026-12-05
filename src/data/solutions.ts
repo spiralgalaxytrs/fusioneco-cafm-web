@@ -30,7 +30,7 @@ export const solutions: SolutionData[] = [
         slug: 'cafm-software',
         translationKey: 'cafm',
         icon: 'wrench',
-        gradient: 'linear-gradient(135deg, #0d9488, #14b8a6)',
+        gradient: 'linear-gradient(135deg, #2563eb, #3b82f6)',
         keywords: ['cafm software', 'cafm software UAE', 'cafm system', 'computer aided facility management', 'facility management software dubai', 'cafm platform middle east', 'cafm software KSA', 'building maintenance software', 'facility management system GCC', 'cafm solution'],
         metaTitle: 'CAFM Software UAE & Middle East — #1 Facility Management Platform | FusionEco',
         metaDescription: 'FusionEco CAFM software automates PPM scheduling, asset tracking, vendor management & IoT monitoring for enterprise facilities in UAE, KSA & GCC. Book a free demo.',

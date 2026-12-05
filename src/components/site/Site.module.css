@@ -19,7 +19,7 @@
 .sectionWarm {
     background:
         radial-gradient(ellipse 50% 60% at 100% 0%, rgba(245, 158, 11, 0.08), transparent 70%),
-        linear-gradient(180deg, #f0fdfa 0%, #f5f8fd 100%);
+        linear-gradient(180deg, #eff6ff 0%, #f5f8fd 100%);
     border-block: 1px solid rgba(15, 23, 42, 0.05);
 }
 
@@ -56,7 +56,7 @@
     inset-inline-end: -12vw;
     top: -20vw;
     background:
-        radial-gradient(circle at 60% 40%, rgba(20, 184, 166, 0.22) 0%, transparent 60%),
+        radial-gradient(circle at 60% 40%, rgba(59, 130, 246, 0.22) 0%, transparent 60%),
         radial-gradient(circle at 20% 90%, rgba(99, 102, 241, 0.16) 0%, transparent 55%);
     pointer-events: none;
 }
@@ -295,9 +295,9 @@
 }
 
 .pillDark {
-    border-color: rgba(94, 234, 212, 0.35);
-    background: rgba(20, 184, 166, 0.12);
-    color: #99f6e4;
+    border-color: rgba(125, 211, 252, 0.35);
+    background: rgba(59, 130, 246, 0.12);
+    color: #bae6fd;
 }
 
 [dir='rtl'] .pill {
@@ -366,9 +366,9 @@
 }
 
 .iconOnDark {
-    background: color-mix(in srgb, var(--tone-soft, #ccfbf1) 14%, transparent);
-    color: var(--tone-soft, #ccfbf1);
-    border: 1px solid color-mix(in srgb, var(--tone-soft, #ccfbf1) 25%, transparent);
+    background: color-mix(in srgb, var(--tone-soft, #dbeafe) 14%, transparent);
+    color: var(--tone-soft, #dbeafe);
+    border: 1px solid color-mix(in srgb, var(--tone-soft, #dbeafe) 25%, transparent);
 }
 
 /* ---- Cards ---- */
@@ -749,7 +749,7 @@ a.card:hover .cardLink svg,
 }
 
 .dark .quote cite {
-    color: #99f6e4;
+    color: #bae6fd;
 }
 
 /* ---- Outcome tiles ---- */
@@ -942,7 +942,7 @@ a.card:hover .cardLink svg,
     content: '';
     width: 14px;
     height: 14px;
-    background: #5eead4;
+    background: #7dd3fc;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -1064,7 +1064,7 @@ a.card:hover .cardLink svg,
     padding: 12px 22px;
     font-size: 0.82rem;
     font-weight: 600;
-    color: #ccfbf1;
+    color: #dbeafe;
     white-space: nowrap;
 }
 
@@ -1399,7 +1399,7 @@ a.card:hover .pict,
     inset-inline-end: -18px;
     width: 18px;
     height: 2px;
-    background: repeating-linear-gradient(90deg, #0d9488 0 5px, transparent 5px 9px);
+    background: repeating-linear-gradient(90deg, #2563eb 0 5px, transparent 5px 9px);
     background-size: 18px 2px;
     animation: chainFlow 1.2s linear infinite;
 }
@@ -1467,7 +1467,7 @@ a.card:hover .pict,
         inset-inline-start: 42px;
         width: 2px;
         height: 22px;
-        background: repeating-linear-gradient(180deg, #0d9488 0 5px, transparent 5px 9px);
+        background: repeating-linear-gradient(180deg, #2563eb 0 5px, transparent 5px 9px);
         background-size: 2px 18px;
         animation-name: chainFlowY;
     }
@@ -1540,7 +1540,7 @@ a.card:hover .pict,
 .archPlatform {
     background: var(--gradient-brand);
     border-color: rgba(204, 251, 241, 0.4);
-    box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15), 0 24px 48px -20px rgba(79, 70, 229, 0.7);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), 0 24px 48px -20px rgba(79, 70, 229, 0.7);
     transform: translateY(-6px);
 }
 
@@ -1554,7 +1554,7 @@ a.card:hover .pict,
     inset-inline-end: -14px;
     width: 14px;
     height: 2px;
-    background: repeating-linear-gradient(90deg, #5eead4 0 4px, transparent 4px 7px);
+    background: repeating-linear-gradient(90deg, #7dd3fc 0 4px, transparent 4px 7px);
     background-size: 14px 2px;
     animation: archFlow 1s linear infinite;
     z-index: 1;
@@ -1617,7 +1617,7 @@ a.card:hover .pict,
         inset-inline-start: 36px;
         width: 2px;
         height: 20px;
-        background: repeating-linear-gradient(180deg, #5eead4 0 4px, transparent 4px 7px);
+        background: repeating-linear-gradient(180deg, #7dd3fc 0 4px, transparent 4px 7px);
         background-size: 2px 14px;
         animation-name: archFlowY;
     }

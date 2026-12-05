@@ -1,0 +1,366 @@
+/* ============================================================
+   Homepage visual polish (UI only). Scoped to .home-polish so other pages are untouched.
+   Shared CSS-module classes are matched by their stable local-name segment.
+   ============================================================ */
+
+.home-polish {
+    --hp-blue: #2563eb;
+    --hp-sky: #38bdf8;
+    --hp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Section rhythm: soft ambient glows so alternating bands feel layered ---- */
+.home-polish [class*='__section'] {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.home-polish [class*='__section']::before {
+    content: '';
+    position: absolute;
+    inset: -20% auto auto -10%;
+    width: 46vw;
+    max-width: 640px;
+    aspect-ratio: 1;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 68%);
+    animation: hp-drift 16s ease-in-out infinite alternate;
+}
+
+.home-polish [class*='__section']:nth-of-type(even)::before {
+    inset: auto -10% -20% auto;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 68%);
+    animation-duration: 20s;
+}
+
+@keyframes hp-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(3%, 4%, 0) scale(1.08); }
+}
+
+/* ---- Headings: accent underline bar ---- */
+.home-polish [class*='__heading'] [class*='__headingTitle']::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 14px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--hp-blue), var(--hp-sky));
+    transform-origin: left center;
+    animation: hp-bar 900ms var(--hp-ease) both;
+}
+
+.home-polish [class*='__headingCenter'] [class*='__headingTitle']::after {
+    margin-inline: auto;
+    transform-origin: center;
+}
+
+@keyframes hp-bar {
+    from { transform: scaleX(0); opacity: 0; }
+    to { transform: scaleX(1); opacity: 1; }
+}
+
+/* ---- Cards: glass surface, gradient edge, lift + glow on hover ---- */
+.home-polish [class*='__card '],
+.home-polish [class*='__pictCard'],
+.home-polish [class*='__mediaCard'],
+.home-polish [class*='__outcome '],
+.home-polish [class*='__chainStep'] {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(244, 249, 255, 0.82));
+    border: 1px solid rgba(148, 197, 255, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px -18px rgba(30, 64, 140, 0.35);
+    transition: transform 320ms var(--hp-ease), box-shadow 320ms var(--hp-ease), border-color 240ms ease;
+    overflow: hidden;
+}
+
+.home-polish [class*='__card ']::after,
+.home-polish [class*='__pictCard']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at 100% 0%, rgba(56, 189, 248, 0.16), transparent 55%);
+    opacity: 0;
+    transition: opacity 320ms ease;
+}
+
+.home-polish [class*='__card ']:hover,
+.home-polish [class*='__pictCard']:hover,
+.home-polish [class*='__mediaCard']:hover,
+.home-polish [class*='__outcome ']:hover {
+    transform: translateY(-6px);
+    border-color: rgba(37, 99, 235, 0.45);
+    box-shadow: 0 24px 44px -20px rgba(37, 99, 235, 0.45);
+}
+
+.home-polish [class*='__card ']:hover::after,
+.home-polish [class*='__pictCard']:hover::after {
+    opacity: 1;
+}
+
+/* Icon badges: gentle pop on card hover */
+.home-polish [class*='__card '] [class*='__icon'],
+.home-polish [class*='__pictCard'] [class*='__pict'] {
+    transition: transform 320ms var(--hp-ease);
+}
+
+.home-polish [class*='__card ']:hover [class*='__icon'],
+.home-polish [class*='__pictCard']:hover [class*='__pict'] {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* ---- Dark architecture band: extra colour glow (existing ::before/::after kept) ---- */
+.home-polish [class*='__dark '] {
+    background:
+        radial-gradient(ellipse 60% 50% at 80% 0%, rgba(56, 189, 248, 0.2), transparent 65%),
+        radial-gradient(ellipse 50% 50% at 10% 100%, rgba(99, 102, 241, 0.2), transparent 65%),
+        var(--color-ink);
+}
+
+/* ---- Step chains / numbered steps ---- */
+.home-polish [class*='__chainStepHi'] {
+    box-shadow: 0 18px 40px -16px rgba(37, 99, 235, 0.6);
+}
+
+/* ---- FAQ ---- */
+.home-polish [class*='__faqItem'] {
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(148, 197, 255, 0.35);
+    border-radius: 16px;
+    transition: transform 260ms var(--hp-ease), box-shadow 260ms ease, border-color 220ms ease;
+}
+
+.home-polish [class*='__faqItem']:hover {
+    transform: translateX(4px);
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 14px 30px -18px rgba(37, 99, 235, 0.45);
+}
+
+[dir='rtl'] .home-polish [class*='__faqItem']:hover {
+    transform: translateX(-4px);
+}
+
+/* ---- CTA band: slow shifting gradient + sheen ---- */
+.home-polish [class*='__cta '] {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #0b2a6f, #1d4ed8, #0ea5e9, #1d4ed8, #0b2a6f);
+    background-size: 240% 100%;
+    animation: hp-shift 18s ease-in-out infinite alternate;
+}
+
+.home-polish [class*='__cta ']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.3), transparent 45%);
+}
+
+@keyframes hp-shift {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+/* ---- Buttons / links: subtle press + shine ---- */
+.home-polish .btn,
+.home-polish [class*='__btnWhite'],
+.home-polish [class*='__btnGhostDark'] {
+    transition: transform 220ms var(--hp-ease), box-shadow 220ms ease, background-color 200ms ease;
+}
+
+.home-polish .btn:hover,
+.home-polish [class*='__btnWhite']:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -12px rgba(37, 99, 235, 0.55);
+}
+
+.home-polish .btn:active,
+.home-polish [class*='__btnWhite']:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* ---- Photo cards (industries): zoom image on hover ---- */
+.home-polish [class*='__mediaThumb'] img {
+    transition: transform 700ms var(--hp-ease);
+}
+
+.home-polish [class*='__mediaCard']:hover [class*='__mediaThumb'] img {
+    transform: scale(1.07);
+}
+
+/* ---- Mobile: lighter effects ---- */
+@media (max-width: 720px) {
+    .home-polish [class*='__card ']:hover,
+    .home-polish [class*='__pictCard']:hover,
+    .home-polish [class*='__mediaCard']:hover {
+        transform: none;
+    }
+
+    .home-polish [class*='__section']::before {
+        width: 80vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-polish *,
+    .home-polish *::before,
+    .home-polish *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   Round 2: scroll progress, pointer spotlight, new motion
+   ============================================================ */
+
+.hp-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 1000;
+    transform: scaleX(0);
+    transform-origin: left center;
+    background: linear-gradient(90deg, #22c55e, #38bdf8, #6366f1);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    pointer-events: none;
+}
+
+[dir='rtl'] .hp-progress {
+    transform-origin: right center;
+}
+
+/* Pointer spotlight that follows the cursor inside cards */
+.home-polish [class*='__card ']::before,
+.home-polish article[class*='__problemCard']::before,
+.home-polish [class*='__mediaCard']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.22), transparent 62%);
+    opacity: 0;
+    transition: opacity 260ms ease;
+}
+
+.home-polish [class*='__card ']:hover::before,
+.home-polish article[class*='__problemCard']:hover::before,
+.home-polish [class*='__mediaCard']:hover::before {
+    opacity: 1;
+}
+
+/* Shimmer sweep across gradient accent words */
+.home-polish [class*='__headingTitle'] .accent,
+.home-polish [class*='__whatAccent'],
+.home-polish [class*='__problemTitleAccent'] {
+    background-size: 220% 100%;
+    animation: hp-shimmer 6s linear infinite;
+}
+
+@keyframes hp-shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 220% 50%; }
+}
+
+/* Pulse ring behind problem-card icons */
+.home-polish [class*='__problemIconCircle'] {
+    position: relative;
+}
+
+.home-polish [class*='__problemIconCircle']::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: hp-ring 3.2s ease-out infinite;
+}
+
+.home-polish article[class*='__problemCard']:nth-child(2n) [class*='__problemIconCircle']::after { animation-delay: 0.8s; }
+.home-polish article[class*='__problemCard']:nth-child(3n) [class*='__problemIconCircle']::after { animation-delay: 1.6s; }
+
+@keyframes hp-ring {
+    0% { transform: scale(0.85); opacity: 0.55; }
+    70%, 100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Problem-card arrow nudges on hover; cards lift */
+.home-polish article[class*='__problemCard'] {
+    transition: transform 320ms var(--hp-ease), box-shadow 320ms var(--hp-ease), border-color 240ms ease;
+}
+
+/* What-is chips: gentle staggered float */
+.home-polish [class*='__whatChip'] {
+    animation: hp-float 5s ease-in-out infinite;
+}
+
+.home-polish [class*='__whatChip']:nth-child(2n) { animation-delay: -1.4s; }
+.home-polish [class*='__whatChip']:nth-child(3n) { animation-delay: -2.8s; }
+
+@keyframes hp-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* What-is image: slow breathing float */
+.home-polish [class*='__whatVisualWrap'] {
+    animation: hp-breathe 9s ease-in-out infinite;
+}
+
+@keyframes hp-breathe {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.012); }
+}
+
+/* Pill eyebrow: soft glow pulse */
+.home-polish [class*='__pill'],
+.home-polish [class*='__problemPill'],
+.home-polish [class*='__whatPill'] {
+    animation: hp-glow 4s ease-in-out infinite;
+}
+
+@keyframes hp-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.09); }
+}
+
+/* Primary button: light sweep */
+.home-polish .btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.home-polish .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    animation: hp-sweep 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes hp-sweep {
+    0%, 55% { left: -60%; }
+    100% { left: 130%; }
+}
+
+/* Ticker items: lift on hover */
+.home-polish [class*='__tickerItem'] {
+    transition: transform 240ms var(--hp-ease), color 200ms ease;
+}
+
+.home-polish [class*='__tickerItem']:hover {
+    transform: translateY(-2px);
+}
