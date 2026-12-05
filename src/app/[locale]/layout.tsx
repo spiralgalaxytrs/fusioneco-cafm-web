@@ -82,16 +82,17 @@ export default async function LocaleLayout({
         operatingSystem: 'Web',
         url: SITE_URL,
         publisher: { '@id': `${SITE_URL}/#organization` },
-        description: 'CAFM and smart building platform with five connected parts: facility utilities (BMS), facility management, 3D digital twin, asset tagging and construction-to-operations handover.',
+        // description: 'CAFM and smart building platform with five connected parts: facility utilities (BMS), facility management, 3D digital twin, asset tagging and construction-to-operations handover.',
+        description: 'CAFM and smart building platform with connected parts: facility utilities (BMS), facility management and asset tagging.',
         featureList: [
             'Live BMS readings for energy, water, HVAC, fire, security and indoor air',
             'Asset register and Asset 360',
             'Service requests, work orders and preventive maintenance',
             'Permit to work and isolation register',
             'Inventory, purchasing and invoices',
-            '3D digital twin from BIM models',
+            // '3D digital twin from BIM models',
             'Asset-to-device tagging',
-            'Construction-to-operations handover with readiness scoring',
+            // 'Construction-to-operations handover with readiness scoring',
         ],
     };
 

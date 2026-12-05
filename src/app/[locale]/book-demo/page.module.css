@@ -516,3 +516,31 @@
         width: 100%;
     }
 }
+
+.backHome {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary, #2563eb);
+    text-decoration: none;
+    transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.backHome:hover,
+.backHome:focus-visible {
+    gap: 12px;
+    opacity: 0.85;
+}
+
+.backIcon {
+    display: inline-flex;
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .backIcon {
+    transform: none;
+}

@@ -190,6 +190,7 @@ export const SOLUTION_STORIES: Record<string, SolutionStory> = {
             { title: 'Safe controls', desc: 'Only on/off points can be controlled, and every change is logged.' },
         ],
     },
+    /* Hidden module — uncomment to restore
     'digital-twin': {
         part: 'dt',
         tone: 'indigo',
@@ -212,6 +213,7 @@ export const SOLUTION_STORIES: Record<string, SolutionStory> = {
             { title: 'AR on site', desc: 'Positioning boards line the model up with the real room.' },
         ],
     },
+    */
     'ai-agents': {
         part: 'ai',
         tone: 'violet',
@@ -278,6 +280,7 @@ export const SOLUTION_STORIES: Record<string, SolutionStory> = {
             { title: 'Money in view', desc: 'Billed, collected, outstanding and overdue at the top of invoices.' },
         ],
     },
+    /* Hidden module — uncomment to restore
     'construction-to-operations': {
         part: 'c2o',
         tone: 'emerald',
@@ -300,6 +303,7 @@ export const SOLUTION_STORIES: Record<string, SolutionStory> = {
             { title: 'Honest handover', desc: 'Any waived exception is printed on the certificate.' },
         ],
     },
+    */
     'access-control': {
         part: 'bms',
         tone: 'rose',
@@ -499,6 +503,6 @@ export function industriesForSolution(slug: string): string[] {
 export const SOLUTION_GROUPS: { part: PartKey; title: string; desc: string; slugs: string[] }[] = [
     { part: 'fm', title: 'Facility management', desc: 'The asset register and everything done to it — requests, work orders, planned maintenance, permits, stock, buying and reports.', slugs: ['cafm-software', 'preventive-maintenance', 'asset-management', 'vendor-management', 'permit-to-work', 'procurement-management'] },
     { part: 'bms', title: 'Facility utilities & security', desc: 'Live readings from building equipment through BMS connections, with alarms, history and safe controls.', slugs: ['smart-building-management', 'iot-energy-management', 'camera-health-monitoring', 'access-control'] },
-    { part: 'dt', title: 'Digital twin & AI', desc: 'The building as a 3D model with live layers, and AI that drafts, ranks and explains while people decide.', slugs: ['digital-twin', 'ai-agents'] },
-    { part: 'c2o', title: 'Construction to operations', desc: 'Checks contractor data against agreed rules and hands the building to operations only when it is ready.', slugs: ['construction-to-operations'] },
+    { part: 'dt', title: 'Digital twin & AI', desc: 'The building as a 3D model with live layers, and AI that drafts, ranks and explains while people decide.', slugs: [/* 'digital-twin', */ 'ai-agents'] },
+    // { part: 'c2o', title: 'Construction to operations', desc: 'Checks contractor data against agreed rules and hands the building to operations only when it is ready.', slugs: ['construction-to-operations'] },
 ];

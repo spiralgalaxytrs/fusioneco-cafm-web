@@ -51,7 +51,7 @@ export default async function HomePage({ params }: Props) {
     const { locale } = await params;
     setRequestLocale(locale);
     const t = await getTranslations();
-    const faqs = t.raw('faq.items') as { q: string; a: string }[];
+    const faqs = (t.raw('faq.items') as { q: string; a: string }[]).filter((_, i) => i !== 6); // item 6 = digital-twin FAQ (module hidden)
     const L = localizer(locale);
 
     return (
@@ -111,8 +111,8 @@ export default async function HomePage({ params }: Props) {
                                 {solutions
                                     .filter((sol) => [
                                         'cafm-software', 'iot-energy-management', 'asset-management',
-                                        'vendor-management', 'smart-building-management', 'digital-twin',
-                                        'ai-agents', 'construction-to-operations',
+                                        'vendor-management', 'smart-building-management', /* 'digital-twin', */
+                                        'ai-agents', /* 'construction-to-operations', */
                                     ].includes(sol.slug))
                                     .map((sol) => (
                                         <li key={sol.slug}>
@@ -316,7 +316,8 @@ export default async function HomePage({ params }: Props) {
                             <span className={ref.eyebrow} data-anim="fade-in">{L('Beyond energy')}</span>
                             <h2 id="solutions-title" className={ref.duoTitle} data-anim="fade-up">{t('modules.title')}</h2>
                             <p className="ref-sub" data-anim="fade-up">
-                                {L('Energy is one part. The same building record runs maintenance, assets, permits, purchasing, a 3D digital twin and construction handover.')}
+                                {L('Energy is one part. The same building record runs maintenance, assets, permits, and purchasing.')}
+                                {/* Hidden: L('Energy is one part. The same building record runs maintenance, assets, permits, purchasing, a 3D digital twin and construction handover.') */}
                             </p>
                             <div className={`${ref.solGrid} ref-solgrid`} data-anim-stagger="rise">
                                 {solutions
@@ -326,9 +327,9 @@ export default async function HomePage({ params }: Props) {
                                         'asset-management',
                                         'vendor-management',
                                         'smart-building-management',
-                                        'digital-twin',
+                                        // 'digital-twin',
                                         'ai-agents',
-                                        'construction-to-operations',
+                                        // 'construction-to-operations',
                                     ].includes(sol.slug))
                                     .map((sol) => <SolutionCard key={sol.slug} slug={sol.slug} />)}
                             </div>

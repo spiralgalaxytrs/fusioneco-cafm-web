@@ -71,11 +71,11 @@ export default function Header() {
         { href: '/solutions/vendor-management', label: tSolutions('vendor'), icon: <IconUsers size={20} />, desc: tc('desc_vendor') },
         // { href: '/solutions/camera-health-monitoring', label: tSolutions('camera'), icon: <IconCamera size={20} />, desc: tc('desc_camera') },
         { href: '/solutions/smart-building-management', label: tSolutions('smartBuilding'), icon: <IconCpu size={20} />, desc: tc('desc_smartBuilding') },
-        { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: tc('desc_digitalTwin') },
+        // { href: '/solutions/digital-twin', label: tSolutions('digitalTwin'), icon: <IconBox size={20} />, desc: tc('desc_digitalTwin') },
         { href: '/solutions/ai-agents', label: tSolutions('ai'), icon: <IconSparkles size={20} />, desc: tc('desc_ai') },
         // { href: '/solutions/permit-to-work', label: tSolutions('ptw'), icon: <IconFileCheck size={20} />, desc: tc('desc_ptw') },
         // { href: '/solutions/procurement-management', label: tSolutions('procurement'), icon: <IconShoppingCart size={20} />, desc: tc('desc_procurement') },
-        { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: tc('desc_c2o') },
+        // { href: '/solutions/construction-to-operations', label: tSolutions('c2o'), icon: <IconHardHat size={20} />, desc: tc('desc_c2o') },
         // { href: '/solutions/access-control', label: tSolutions('accessControl'), icon: <IconKey size={20} />, desc: tc('desc_accessControl') },
     ];
 
