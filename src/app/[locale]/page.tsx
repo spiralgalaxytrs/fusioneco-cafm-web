@@ -305,6 +305,7 @@ export default async function HomePage({ params }: Props) {
                             <h2 id="arch-title" className={ref.duoTitle} data-anim="fade-up">
                                 {L('Fits into the building')} <span className="accent">{L('you already run')}</span>
                             </h2>
+                            
                             <p className="ref-sub" data-anim="fade-up">
                                 {L('FusionEco sits on top of existing meters, sensors and building systems — integration-friendly, not rip-and-replace.')}
                             </p>
