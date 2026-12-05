@@ -162,7 +162,7 @@ export default function Header() {
                             </div>
                         </div>
                     </div>
-{/* 
+                    {/* 
                     <Link href="/pricing" className={`${styles.navLink} ${pathname === '/pricing' ? styles.active : ''}`} aria-current={pathname === '/pricing' ? 'page' : undefined}>
                         {t('pricing')}
                     </Link> */}
