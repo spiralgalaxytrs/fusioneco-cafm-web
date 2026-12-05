@@ -288,11 +288,11 @@ export const SOLUTION_PICTOGRAM: Record<string, string> = {
     'vendor-management': 'people',
     'camera-health-monitoring': 'camera',
     'smart-building-management': 'chip',
-    'digital-twin': 'cube',
+    // 'digital-twin': 'cube',
     'ai-agents': 'brain',
     'permit-to-work': 'warning',
     'procurement-management': 'cart',
-    'construction-to-operations': 'crane',
+    // 'construction-to-operations': 'crane',
     'access-control': 'key',
 };
 

@@ -61,7 +61,7 @@ export default async function LocationPage({ params }: Props) {
         provider: { '@id': `${SITE_URL}/#organization` },
     };
 
-    const featured = ['cafm-software', 'preventive-maintenance', 'iot-energy-management', 'asset-management', 'digital-twin', 'construction-to-operations'];
+    const featured = ['cafm-software', 'preventive-maintenance', 'iot-energy-management', 'asset-management' /* , 'digital-twin', 'construction-to-operations' */];
 
     return (
         <>

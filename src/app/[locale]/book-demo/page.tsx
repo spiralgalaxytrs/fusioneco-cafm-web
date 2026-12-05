@@ -3,11 +3,12 @@ import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import {
     IconBarChart, IconZap, IconWrench, IconPackage,
-    IconCheckCircle, IconMessageCircle, IconShield, IconUsers
+    IconCheckCircle, IconMessageCircle, IconShield, IconUsers, IconArrowRight
 } from '@/components/Icons';
 import { buildMetadata } from '@/lib/seo';
 import { localizer } from '@/i18n/content';
 import { useLocale } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import styles from './page.module.css';
 
 type Props = {
@@ -34,6 +35,7 @@ export default async function BookDemoPage({ params }: Props) {
 function BookDemoClient() {
     const L = localizer(useLocale());
     const t = useTranslations('demoForm');
+    const tc = useTranslations('notFound');
 
     const eventSchema = {
         '@context': 'https://schema.org',
@@ -58,6 +60,10 @@ function BookDemoClient() {
                 </div>
 
                 <div className={`container ${styles.demoContainer}`}>
+                    <Link href="/" className={styles.backHome}>
+                        <span className={styles.backIcon} aria-hidden="true"><IconArrowRight size={16} /></span>
+                        {tc('home')}
+                    </Link>
                     <div className={styles.headerSection} data-hero-intro>
                         <span className={styles.badge}><span className={styles.inlineIcon} aria-hidden="true"><IconZap size={14} /></span> {L('Live Platform Tour')}</span>
                         <h1 className={styles.formTitle}>{t('title')}</h1>

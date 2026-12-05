@@ -26,9 +26,9 @@ export const WHAT_HIGHLIGHTS = [
     'Asset Management',
     'Vendor Management',
     'Smart Building Management',
-    'Digital Twin',
+    // 'Digital Twin',
     'Ai Agents',
-    'Construction to Operations'
+    // 'Construction to Operations'
 ];
 
 /** The energy problem — existing site copy + deck "in practice" situations. */
@@ -144,6 +144,7 @@ export const PART_ARCHITECTURE: Record<string, { title: string; desc: string }[]
         { title: 'Publish', desc: 'One permanent binding code' },
         { title: 'Live everywhere', desc: 'Asset page, utilities, 3D twin' },
     ],
+    /* Hidden module — uncomment to restore
     dt: [
         { title: 'BIM model', desc: 'Architecture, structure, MEP' },
         { title: 'Asset links', desc: 'Model objects ↔ register' },
@@ -151,6 +152,8 @@ export const PART_ARCHITECTURE: Record<string, { title: string; desc: string }[]
         { title: 'Tours & AR', desc: 'Routes and on-site overlay' },
         { title: 'Action', desc: 'Work orders from the model' },
     ],
+    */
+    /* Hidden module — uncomment to restore
     c2o: [
         { title: 'Contractor model', desc: 'IFC submissions per package' },
         { title: 'Rule packs', desc: 'QA/QC validation runs' },
@@ -158,6 +161,7 @@ export const PART_ARCHITECTURE: Record<string, { title: string; desc: string }[]
         { title: 'Verify', desc: 'QR checks on site' },
         { title: 'Hand over', desc: 'Certificate, then operations' },
     ],
+    */
     ai: [
         { title: 'Your records', desc: 'Assets, readings, work orders' },
         { title: 'AI drafts', desc: 'Forms, notes, triage, checks' },

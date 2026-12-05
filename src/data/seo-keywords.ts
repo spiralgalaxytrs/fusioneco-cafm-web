@@ -254,6 +254,7 @@ export const SOLUTION_KEYWORDS: Record<string, string[]> = {
         'cloud building management', 'edge computing building',
         'إدارة المباني الذكية', 'نظام أتمتة المباني', 'تكامل BMS',
     ],
+    /* Hidden module — uncomment to restore
     'digital-twin': [
         ...geoExpand('digital twin facility management'),
         ...geoExpand('BIM facility management'),
@@ -264,6 +265,7 @@ export const SOLUTION_KEYWORDS: Record<string, string[]> = {
         'occupancy intelligence', 'footfall analytics building',
         'التوأم الرقمي للمباني', 'نمذجة معلومات البناء BIM',
     ],
+    */
     'ai-agents': [
         ...geoExpand('AI facility management'),
         ...geoExpand('AI CAFM software'),
@@ -292,6 +294,7 @@ export const SOLUTION_KEYWORDS: Record<string, string[]> = {
         'supplier portal RFQ', 'procure to pay facility management',
         'إدارة المشتريات', 'إدارة المخزون وقطع الغيار',
     ],
+    /* Hidden module — uncomment to restore
     'construction-to-operations': [
         ...geoExpand('construction to operations handover'),
         ...geoExpand('building handover software'),
@@ -301,6 +304,7 @@ export const SOLUTION_KEYWORDS: Record<string, string[]> = {
         'BIM handover FM', 'soft landings handover',
         'تسليم المباني من الإنشاء إلى التشغيل', 'بيانات تسليم الأصول',
     ],
+    */
     'access-control': [
         ...geoExpand('access control integration'),
         ...geoExpand('building access management'),

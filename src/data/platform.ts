@@ -119,6 +119,7 @@ export const PLATFORM_PARTS: PlatformPart[] = [
         points: ['Assets and the Asset 360 page', 'Requests, work orders and preventive maintenance', 'Permits, isolations and snags', 'Stock, purchasing, invoices and reports'],
         href: '/solutions/cafm-software',
     },
+    /* Hidden module — uncomment to restore
     {
         key: 'dt',
         label: 'Part 3 · DT',
@@ -130,6 +131,7 @@ export const PLATFORM_PARTS: PlatformPart[] = [
         points: ['3D model with live layers', 'Guided tours built from live data', 'Model version compare', 'AR markers for site use'],
         href: '/solutions/digital-twin',
     },
+    */
     {
         key: 'tagging',
         label: 'Part 4 · Asset tagging',
@@ -141,6 +143,7 @@ export const PLATFORM_PARTS: PlatformPart[] = [
         points: ['A three-step device mapping wizard', 'Standard parameters for each asset type', 'One permanent binding code per asset', 'QR labels for the physical asset'],
         href: '/solutions/asset-management',
     },
+    /* Hidden module — uncomment to restore
     {
         key: 'c2o',
         label: 'Part 5 · C2O',
@@ -152,15 +155,16 @@ export const PLATFORM_PARTS: PlatformPart[] = [
         points: ['Plan, deliver, validate, register, verify, hand over', 'Rule packs from the asset information strategy', 'Readiness score with the reasons behind it', 'COBie export and a handover certificate'],
         href: '/solutions/construction-to-operations',
     },
+    */
 ];
 
 /** How the five parts connect (deck slide 3). */
 export const CONNECT_FLOW = [
-    { title: 'C2O', desc: 'The contractor’s model is checked against the rules, and the elements that pass become the asset register.' },
+    // { title: 'C2O', desc: 'The contractor’s model is checked against the rules, and the elements that pass become the asset register.' },
     { title: 'FM', desc: 'Each asset gets maintenance plans, work orders, documents, warranty dates and a running cost history.' },
     { title: 'Asset tagging', desc: 'Each asset is linked to the BMS device points that measure it, with one permanent binding code.' },
     { title: 'BMS', desc: 'Live readings and alarms now arrive for those assets and the rooms they serve.' },
-    { title: 'Digital twin', desc: 'Status, faults and open work orders appear on the 3D model, at the asset’s real place.' },
+    // { title: 'Digital twin', desc: 'Status, faults and open work orders appear on the 3D model, at the asset’s real place.' },
 ];
 
 /** The maintenance loop (deck slide 29). */
@@ -177,7 +181,7 @@ export const KEY_POINTS: { title: string; desc: string; icon: string; tone: Tone
     { title: 'One building record', desc: 'All five parts read the same buildings, spaces and assets, so data is entered once and used everywhere.', icon: 'layers', tone: 'teal' },
     { title: 'Live where it matters', desc: 'Once tagged, BMS readings reach the asset page, the utility pages and the 3D model.', icon: 'activity', tone: 'sky' },
     { title: 'Work tracked end to end', desc: 'From request to closed work order, with cost and history kept on the asset.', icon: 'clipboard', tone: 'indigo' },
-    { title: 'Handover is checked', desc: 'C2O scores readiness from data and holds the handover until the criteria are met.', icon: 'check-circle', tone: 'emerald' },
+    // { title: 'Handover is checked', desc: 'C2O scores readiness from data and holds the handover until the criteria are met.', icon: 'check-circle', tone: 'emerald' },
     { title: 'AI suggests, people decide', desc: 'AI features draft, rank and explain. They do not change records on their own.', icon: 'sparkles', tone: 'violet' },
     { title: 'Every change is recorded', desc: 'Controls, binding codes and approvals are logged with who made them and when.', icon: 'shield', tone: 'amber' },
     { title: 'Energy performance insights', desc: 'Track electricity, water and energy consumption to identify inefficiencies and reduce operating costs.', icon: 'zap', tone: 'amber' },
@@ -193,7 +197,7 @@ export const HOME_CHALLENGES: { title: string; desc: string; icon: string; tone:
     { title: 'Records scattered everywhere', desc: 'Spreadsheets, manual logs and WhatsApp groups for maintenance requests — nothing shares one version of the building.', icon: 'file-text', tone: 'rose' },
     { title: 'No live view of the building', desc: 'An asset in the register and a device in the BMS are two separate records, so readings never reach the equipment they describe.', icon: 'monitor', tone: 'amber' },
     { title: 'Maintenance stays reactive', desc: 'Delayed response to equipment failures, and work that is lost between people when it is not recorded step by step.', icon: 'bell', tone: 'indigo' },
-    { title: 'Handover starts with gaps', desc: 'New buildings reach operations with missing serial numbers and lost warranties instead of a clean asset register.', icon: 'hard-hat', tone: 'sky' },
+    // { title: 'Handover starts with gaps', desc: 'New buildings reach operations with missing serial numbers and lost warranties instead of a clean asset register.', icon: 'hard-hat', tone: 'sky' },
 ];
 
 export const HOME_APPROACH: { problem: string; capability: string; result: string; href: string; tone: Tone }[] = [
@@ -218,6 +222,7 @@ export const HOME_APPROACH: { problem: string; capability: string; result: strin
         href: '/solutions/preventive-maintenance',
         tone: 'indigo',
     },
+    /* Hidden module — uncomment to restore
     {
         problem: 'Incomplete construction handover',
         capability: 'C2O validates the contractor’s model against rule packs and scores readiness from live data.',
@@ -225,6 +230,7 @@ export const HOME_APPROACH: { problem: string; capability: string; result: strin
         href: '/solutions/construction-to-operations',
         tone: 'emerald',
     },
+    */
 ];
 
 /** "In practice" scenarios quoted from the deck, used as use cases. */
@@ -237,6 +243,7 @@ export const USE_CASES: { role: string; title: string; text: string; shot: ShotK
         href: '/solutions/smart-building-management',
         tone: 'sky',
     },
+    /* Hidden module — uncomment to restore
     {
         role: 'Supervisor · Digital twin',
         title: 'Plan one route that covers every open job',
@@ -245,6 +252,8 @@ export const USE_CASES: { role: string; title: string; text: string; shot: ShotK
         href: '/solutions/digital-twin',
         tone: 'indigo',
     },
+    */
+    /* Hidden module — uncomment to restore
     {
         role: 'BIM manager · Handover',
         title: 'Work on the gap that adds the most',
@@ -253,4 +262,5 @@ export const USE_CASES: { role: string; title: string; text: string; shot: ShotK
         href: '/solutions/construction-to-operations',
         tone: 'emerald',
     },
+    */
 ];

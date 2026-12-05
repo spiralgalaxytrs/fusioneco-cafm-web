@@ -90,20 +90,20 @@ function ContactClient({ locale }: { locale: string }) {
                                         <p>info@fusionaitechnologies.com</p>
                                     </div>
                                 </div>
-                                <div className={styles.infoCard}>
+                                <a className={styles.infoCard} href="tel:+919791597993">
                                     <span className={`icon-tile ${styles.infoIcon}`} aria-hidden="true"><IconPhone size={24} /></span>
                                     <div className={styles.infoBody}>
                                         <h3 className={styles.infoLabel}>{t('phoneLabel')}</h3>
-                                        <p>+971-XX-XXXXXXX</p>
+                                        <p>+91-9791597993</p>
                                     </div>
-                                </div>
-                                <div className={styles.infoCard}>
+                                </a>
+                                <a className={styles.infoCard} href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer">
                                     <span className={`icon-tile ${styles.infoIcon}`} aria-hidden="true"><IconMessageCircle size={24} /></span>
                                     <div className={styles.infoBody}>
                                         <h3 className={styles.infoLabel}>{t('whatsappLabel')}</h3>
-                                        <p>+971-XX-XXXXXXX</p>
+                                        <p>+91-9791597993</p>
                                     </div>
-                                </div>
+                                </a>
                             </div>
                         </div>
                     </div>

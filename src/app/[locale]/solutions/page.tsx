@@ -20,9 +20,9 @@ const solutionSlugs = [
     'asset-management',
     'vendor-management',
     'smart-building-management',
-    'digital-twin',
+    // 'digital-twin',
     'ai-agents',
-    'construction-to-operations',
+    // 'construction-to-operations',
 ];
 
 const partOf = (slug: string) => SOLUTION_GROUPS.find((g) => g.slugs.includes(slug))?.part;
@@ -76,8 +76,8 @@ export default async function SolutionsIndexPage({ params }: Props) {
                 strip={[
                     { label: L('Facility management'), value: L('Work, assets & PPM') },
                     { label: L('Facility utilities'), value: L('Live BMS readings') },
-                    { label: L('Digital twin'), value: L('3D with live layers') },
-                    { label: L('Handover'), value: L('C2O readiness score') },
+                    // { label: L('Digital twin'), value: L('3D with live layers') },
+                    // { label: L('Handover'), value: L('C2O readiness score') },
                 ]}
             />
 

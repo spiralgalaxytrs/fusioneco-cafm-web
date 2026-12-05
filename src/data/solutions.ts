@@ -271,6 +271,7 @@ export const solutions: SolutionData[] = [
         ],
         relatedSolutions: ['cafm-software', 'iot-energy-management', 'asset-management'],
     },
+    /* Hidden module — uncomment to restore
     {
         slug: 'digital-twin',
         translationKey: 'digitalTwin',
@@ -306,6 +307,7 @@ export const solutions: SolutionData[] = [
         ],
         relatedSolutions: ['asset-management', 'smart-building-management', 'ai-agents'],
     },
+    */
     {
         slug: 'ai-agents',
         translationKey: 'ai',
@@ -339,7 +341,7 @@ export const solutions: SolutionData[] = [
             { q: 'What is NORA?', a: 'NORA is FusionEco\'s voice assistant. Describe a problem out loud and NORA creates the work order for you.' },
             { q: 'How does FusionEco predict equipment failures?', a: 'The Intelligence suite combines anomaly detection, forecasting, and predictive maintenance to estimate which assets are likely to fail soon, then ranks what to fix first with risk scoring.' },
         ],
-        relatedSolutions: ['cafm-software', 'preventive-maintenance', 'digital-twin'],
+        relatedSolutions: ['cafm-software', 'preventive-maintenance' /* , 'digital-twin' */],
     },
     {
         slug: 'permit-to-work',
@@ -404,6 +406,7 @@ export const solutions: SolutionData[] = [
         ],
         relatedSolutions: ['vendor-management', 'cafm-software', 'asset-management'],
     },
+    /* Hidden module — uncomment to restore
     {
         slug: 'construction-to-operations',
         translationKey: 'c2o',
@@ -436,6 +439,7 @@ export const solutions: SolutionData[] = [
         ],
         relatedSolutions: ['asset-management', 'digital-twin', 'cafm-software'],
     },
+    */
     {
         slug: 'access-control',
         translationKey: 'accessControl',
