@@ -680,26 +680,31 @@
 }
 
 .home-polish .ref-solgrid > [class*='__card '] {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
     grid-template-rows: auto auto;
+    grid-auto-rows: min-content;
     column-gap: 14px;
     row-gap: 2px;
     align-content: start;
     align-self: start;
-    max-height: 104px;
-    overflow: hidden;
+    height: 104px;
+    overflow: visible;
     padding: 14px 14px;
     background: linear-gradient(150deg, rgba(255, 255, 255, 0.92), rgba(226, 238, 255, 0.78));
     border: 1px solid rgba(96, 165, 250, 0.45);
-    transition: max-height 0.45s var(--r-ease), transform 0.3s var(--r-ease), box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s var(--r-ease), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
+/* hovered card rises above its grid cell and its own neighbours — z-index wins the stack,
+   but the card's own box never grows, so the fixed-height grid track never has to move. */
 .home-polish .ref-solgrid > [class*='__card ']:hover,
 .home-polish .ref-solgrid > [class*='__card ']:focus-visible {
-    max-height: 460px;
-    z-index: 6;
+    z-index: 20;
     background: linear-gradient(150deg, #ffffff, #e6f0ff);
+    box-shadow: 0 24px 44px -20px rgba(37, 99, 235, 0.5);
 }
 
 .home-polish .ref-solgrid > [class*='__card '] > [class*='__pict'] {
@@ -730,51 +735,85 @@
     overflow: hidden;
 }
 
-.home-polish .ref-solgrid > [class*='__card ']:hover > p,
-.home-polish .ref-solgrid > [class*='__card ']:focus-visible > p {
-    -webkit-line-clamp: unset;
-    line-clamp: unset;
-}
-
+/* Detail reveal: SOLVES/VALUE + the card link. Left in normal flow (auto-placed in the card's
+   own inner grid, below the header row) rather than each absolutely positioned to the same
+   spot — two children both pinned to `top: 100%` of the card paint on top of EACH OTHER, not
+   one above the next, which was the first bug. Kept out of the outer grid's row sizing because
+   the card itself stays a fixed 104px with overflow: visible: this content spills past that
+   box, but the fixed-height grid track never grows, so the row below never gets pushed or
+   clipped — the hovered card's own higher z-index then paints it over whatever sits beneath. */
 .home-polish .ref-solgrid > [class*='__card '] > [class*='__solMeta'],
 .home-polish .ref-solgrid > [class*='__card '] > [class*='__cardLink'] {
     grid-column: 1 / -1;
+    align-self: start;
+    max-height: 0;
+    overflow: hidden;
     opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.35s ease 0.08s, transform 0.35s var(--r-ease) 0.08s;
-}
-
-.home-polish .ref-solgrid > [class*='__card ']:hover > [class*='__solMeta'],
-.home-polish .ref-solgrid > [class*='__card ']:hover > [class*='__cardLink'],
-.home-polish .ref-solgrid > [class*='__card ']:focus-visible > [class*='__solMeta'],
-.home-polish .ref-solgrid > [class*='__card ']:focus-visible > [class*='__cardLink'] {
-    opacity: 1;
-    transform: none;
+    pointer-events: none;
+    transition: max-height 0.35s var(--r-ease), opacity 0.3s ease, margin-top 0.35s var(--r-ease);
 }
 
 .home-polish .ref-solgrid > [class*='__card '] > [class*='__solMeta'] {
+    margin-top: 0;
+    padding: 0 12px;
+    background: #fff;
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 20px 38px -20px rgba(37, 99, 235, 0.5);
+}
+
+.home-polish .ref-solgrid > [class*='__card '] > [class*='__cardLink'] {
+    margin-top: 0;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 20px 38px -20px rgba(37, 99, 235, 0.5);
+}
+
+.home-polish .ref-solgrid > [class*='__card ']:hover > [class*='__solMeta'],
+.home-polish .ref-solgrid > [class*='__card ']:focus-visible > [class*='__solMeta'] {
+    max-height: 280px;
     margin-top: 8px;
+    padding-block: 10px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.home-polish .ref-solgrid > [class*='__card ']:hover > [class*='__cardLink'],
+.home-polish .ref-solgrid > [class*='__card ']:focus-visible > [class*='__cardLink'] {
+    max-height: 70px;
+    margin-top: 6px;
+    padding-block: 10px;
+    opacity: 1;
+    pointer-events: auto;
 }
 
 @media (max-width: 719px), (hover: none) {
-    /* no hover on touch / small screens: show everything */
+    /* no hover on touch / small screens: show everything, in normal flow */
     .home-polish .ref-solgrid {
         grid-auto-rows: auto;
     }
 
     .home-polish .ref-solgrid > [class*='__card '] {
-        max-height: none;
-    }
-
-    .home-polish .ref-solgrid > [class*='__card '] > [class*='__solMeta'],
-    .home-polish .ref-solgrid > [class*='__card '] > [class*='__cardLink'] {
-        opacity: 1;
-        transform: none;
+        height: auto;
     }
 
     .home-polish .ref-solgrid > [class*='__card '] > p {
         -webkit-line-clamp: unset;
         line-clamp: unset;
+    }
+
+    .home-polish .ref-solgrid > [class*='__card '] > [class*='__solMeta'],
+    .home-polish .ref-solgrid > [class*='__card '] > [class*='__cardLink'] {
+        position: static;
+        max-height: none;
+        opacity: 1;
+        pointer-events: auto;
+        padding: 10px 0 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
     }
 }
 
@@ -1207,4 +1246,10 @@
     .home-polish .ref-dark article[class*='__problemCard']:hover::after {
         animation: none !important;
     }
+}
+
+/* Architecture band: let the last solution tiles' hover details extend past the band edge instead of being clipped. */
+.home-polish #architecture {
+    overflow: visible;
+    z-index: 5;
 }
